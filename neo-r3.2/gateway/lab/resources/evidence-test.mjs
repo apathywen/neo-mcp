@@ -41,10 +41,18 @@ const complete=await compareSources(clientFor({
   {device:'north',status:'searched',partial:false},
   {device:'south',status:'searched',partial:false}
  ],items:[file('north'),file('south','b'.repeat(64))]}),
- neo_resource_read:({id})=>response(read(id==='a'.repeat(64)?'north':'south',id))
+ neo_resource_read:({id})=>response({...read(id==='a'.repeat(64)?'north':'south',id),resume:{token:'c'.repeat(64),expiresAtMs:1700000300000}})
 }),{query:'A17',expected:['north','south']})
 assert.equal(complete.searchStatus,'searched')
 assert.equal(complete.complete,true)
 assert.deepEqual(complete.rows.map(row=>row.status),['read','read'])
+assert(complete.rows.every(row=>row.resume?.token==='c'.repeat(64)))
+
+const badResume=await compareSources(clientFor({
+ neo_resource_search:()=>response({ok:true,status:'searched',partial:false,devices:[{device:'north',status:'searched',partial:false},{device:'south',status:'searched',partial:false}],items:[file('north'),file('south','b'.repeat(64))]}),
+ neo_resource_read:({id})=>response({...read(id==='a'.repeat(64)?'north':'south',id),resume:{token:'not-a-token',expiresAtMs:'later'}})
+}),{query:'A17',expected:['north','south']})
+assert(badResume.complete)
+assert(badResume.rows.every(row=>!row.resume))
 
 console.log('Evidence comparison passed: unavailable and malformed searches stay incomplete, partial sources never become complete, verified sources remain citeable')

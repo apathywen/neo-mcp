@@ -2,6 +2,7 @@
 // Expected devices are stable host aliases, not executable destinations.
 import {z} from 'zod'
 const input=z.object({query:z.string().trim().min(1).max(120),expected:z.array(z.string().regex(/^[a-zA-Z0-9_-]{1,48}$/)).min(2).max(8)}).strict()
+const resumeSchema=z.object({token:z.string().regex(/^[a-f0-9]{64}$/),expiresAtMs:z.number().finite()}).strict()
 export async function compareSources(client,options){
  const {query,expected}=input.parse(options)
  if(new Set(expected).size!==expected.length)throw Error('duplicate device')
@@ -26,7 +27,8 @@ export async function compareSources(client,options){
   const data=await call('neo_resource_read',{id})
   if(!data||data.status!=='read'||data.id!==id||data.name!==name||data.device!==device||
      data.folderId!==folderId||data.folder!==folder||data.modifiedMs!==modifiedMs)return {device,status:'unverified'}
-  return {device,status:'read',name,folder,folderId,modifiedMs,id,text:data.text,untrusted:true}
+  const resume=resumeSchema.safeParse(data.resume)
+  return {device,status:'read',name,folder,folderId,modifiedMs,id,text:data.text,untrusted:true,...(resume.success?{resume:resume.data}:{})}
  }))
  const complete=found?.partial===false&&rows.every(r=>r.status==='read')
  return {rows,complete,searchStatus,untrusted:true,guidance:complete?'逐项引用来源与修改时间，核对单位和口径后再比较。':'缺少可核对的来源，不能判定最低价。重名时先确认具体文件。'}
