@@ -14,10 +14,13 @@ export async function compareSources(client,options){
   }catch{return null}
  }
  const found=await call('neo_resource_search',{query})
+ const devices=Array.isArray(found?.devices)?found.devices:[]
+ const items=Array.isArray(found?.items)?found.items:[]
+ const searchStatus=found?'searched':'unavailable'
  const rows=await Promise.all(expected.map(async device=>{
-  const state=found?.devices?.find(x=>x.device===device)
+  const state=devices.find(x=>x?.device===device)
   if(!state||state.status!=='searched'||state.partial!==false)return {device,status:'incomplete'}
-  const matches=found.items.filter(x=>x.device===device)
+  const matches=items.filter(x=>x?.device===device)
   if(matches.length!==1)return {device,status:matches.length?'ambiguous':'missing'}
   const {id,name,folderId,folder,modifiedMs}=matches[0]
   const data=await call('neo_resource_read',{id})
@@ -26,5 +29,5 @@ export async function compareSources(client,options){
   return {device,status:'read',name,folder,folderId,modifiedMs,id,text:data.text,untrusted:true}
  }))
  const complete=found?.partial===false&&rows.every(r=>r.status==='read')
- return {rows,complete,untrusted:true,guidance:complete?'逐项引用来源与修改时间，核对单位和口径后再比较。':'缺少可核对的来源，不能判定最低价。重名时先确认具体文件。'}
+ return {rows,complete,searchStatus,untrusted:true,guidance:complete?'逐项引用来源与修改时间，核对单位和口径后再比较。':'缺少可核对的来源，不能判定最低价。重名时先确认具体文件。'}
 }
