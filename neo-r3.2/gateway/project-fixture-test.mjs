@@ -27,7 +27,7 @@ try{
  assert.equal(jobs(g,input,valid).status,'running')
  let receipt
  for(let i=0;i<200;i++){
-  receipt=jobs(g,{operation:'status',requestId},valid)
+  receipt=await jobs(g,{operation:'status',requestId},valid)
   if(receipt.status!=='running')break
   await wait(20)
  }
