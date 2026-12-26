@@ -10,6 +10,17 @@ The current developer preview is in [`neo-r3.2/`](neo-r3.2/). It includes the Ma
 
 Start with [`neo-r3.2/README.md`](neo-r3.2/README.md) and read the release checklist before connecting an AI client.
 
+## Join the 20-person pilot
+
+Neo is looking for developers who already use MCP with Muse, Codex, Claude, ChatGPT, or Cursor. The first task is a small, repeatable workflow with fictional files. [Join the pilot](https://github.com/apathywen/neo-mcp/issues/new?template=pilot.yml) and tell us which AI client and task you want to try.
+
+See the [growth kit](growth/README.md) for the 30-second demo, five-minute quick start, privacy statement, and community post drafts. [Watch the demo video](growth/neo-demo-30s.mp4).
+
+**Positioning**
+
+Neo lets any AI client use approved Mac and iPhone files and apps through MCP, then returns a verifiable receipt.
+
+
 ## Try it locally
 
 Use Node.js 22.14 or newer and npm. In the repository root run

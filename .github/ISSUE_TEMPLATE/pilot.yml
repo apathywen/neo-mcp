@@ -1,0 +1,64 @@
+name: Join the Neo 20-person pilot
+description: Apply to test Neo with a real AI workflow
+title: "[Pilot] "
+labels: [pilot]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Neo is a developer preview. The pilot is for 20 people who use an AI client with a Mac and want that AI to access approved files or apps through Neo.
+
+        This issue is public. Do not include passwords, tokens, private file names, customer data, screenshots with personal data, or full logs.
+  - type: dropdown
+    id: operating_system
+    attributes:
+      label: Main computer
+      options:
+        - macOS
+        - Windows
+        - Linux
+    validations:
+      required: true
+  - type: dropdown
+    id: ai_client
+    attributes:
+      label: AI client you want to connect
+      options:
+        - Muse
+        - Codex
+        - Claude / Claude Code
+        - ChatGPT
+        - Cursor
+        - Other MCP client
+    validations:
+      required: true
+  - type: textarea
+    id: first_task
+    attributes:
+      label: First real task
+      description: Use a fictional example. For example, ask AI to compare two approved Mac quote files and return the source and version.
+      placeholder: I want my AI to ...
+    validations:
+      required: true
+  - type: dropdown
+    id: testing_window
+    attributes:
+      label: Can you test for seven days?
+      options:
+        - Yes, I can run at least one task per day
+        - I can test once or twice
+        - I am only exploring
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Public contact handle (optional)
+      description: A GitHub, Discord, or X handle. Do not post your email or phone number.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: I will use fictional or non-sensitive files during the pilot and will revoke access after testing.
+          required: true

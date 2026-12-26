@@ -19,3 +19,13 @@ The iPhone simulator archive is unsigned and intended for local testing. A real-
 ## Scope
 
 This is a developer preview. It does not claim formal support for every application or operating system. App actions remain subject to macOS, iOS, and application permissions. Read the release checklist before connecting an AI client.
+
+## Join the 20-person pilot
+
+Neo is looking for developers who already use MCP with Muse, Codex, Claude, ChatGPT, or Cursor. [Join the pilot](https://github.com/apathywen/neo-mcp/issues/new?template=pilot.yml) with a fictional first task.
+
+**Positioning**
+
+Neo lets any AI client use approved Mac and iPhone files and apps through MCP, then returns a verifiable receipt.
+
+Use the [five-minute quick start](QUICKSTART-5-MIN.md) and the [growth kit](../growth/README.md) when preparing a pilot.
