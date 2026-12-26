@@ -4,6 +4,6 @@ import {windowsAgent} from './windows-agent.mjs'
 export function linuxAgent({adapter,deviceId='linux',clock=Date.now}={}){
  const node=windowsAgent({adapter,deviceId,clock})
  const original=node.discover
- node.discover=()=>({...original(),device:{...original().device,platform:'linux'}})
+ node.discover=()=>{const current=original();return {...current,device:{...current.device,platform:'linux'}}}
  return node
 }
