@@ -28,9 +28,10 @@ cd neo-r3.2/gateway
 npm ci --ignore-scripts
 npm run test:phone-controls
 npm run test:protocol
+npm run test:platform-agents
 ```
 
-These checks use local fixtures. The full Gateway integration test additionally needs the Neo Mac app executable and macOS permissions.
+These checks use local fixtures. The platform-agent command covers the Windows and Linux adapters without shell access. The full Gateway integration test additionally needs the Neo Mac app executable and macOS permissions.
 
 ## 4. Try one AI task
 
