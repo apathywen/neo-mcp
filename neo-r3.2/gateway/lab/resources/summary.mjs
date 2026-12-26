@@ -59,7 +59,7 @@ export function projectSummary(server,{dir,grant,valid}){
   const result=await inspect()
   if(!result.ok)return {isError:true,content:[{type:'text',text:JSON.stringify(result)}]}
   const last=result.lastCheck
-  if(last?.id!==receiptId)return {isError:true,content:[{type:'text',text:JSON.stringify({ok:false,status:last?.status==='stale'?'stale_receipt':'not_found'})}]}
+  if(last?.id!==receiptId)return {isError:true,content:[{type:'text',text:JSON.stringify({ok:false,status:'not_found'})}]}
   if(last.status!=='snapshot_match')return {isError:true,content:[{type:'text',text:JSON.stringify({ok:false,status:'stale_receipt'})}]}
   const verified={ok:true,status:'verified',receiptId,kind:last.kind,check:last.check,result:last.result,at:last.at,
    files:result.files,changesSinceGrant:result.changesSinceGrant,basis:result.basis,untrusted:true}

@@ -71,6 +71,7 @@ try{
  assert(!history.result)
  assert(!history.receiptId)
  assert.equal((await receipt(receiptId)).status,'stale_receipt')
+ assert.equal((await receipt('33333333-3333-4333-8333-333333333333')).status,'not_found')
  const changed=await inspect()
  assert.equal(changed.evidence,'stale')
  assert.deepEqual(changed.delta,{status:'compared',since:initial.delta.at,added:1,removed:1,modified:1})

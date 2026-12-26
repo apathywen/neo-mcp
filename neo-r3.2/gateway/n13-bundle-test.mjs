@@ -9,6 +9,7 @@ const tests=[
  ['R5 app sessions','app-session-test.mjs'],
  ['N12 config adapters','connectors/config-adapter-test.mjs'],
  ['N11 session host','connectors/session-host-test.mjs'],
+ ['N17 project receipt isolation','lab/resources/project-receipt-isolation-test.mjs'],
  ['Windows Agent','windows-agent-test.mjs'],
  ['Linux Agent','linux-agent-test.mjs'],
 ]
