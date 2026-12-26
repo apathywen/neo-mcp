@@ -31,6 +31,6 @@ ditto "$prior" "$stage/previous.app"
 node "$stage/src/candidate-upgrade-test.mjs" "$stage/previous.app" "$NEO_DEST"
 if [[ -n "${NEO_ARTIFACT_DIR:-}" ]]; then
  ditto -c -k --norsrc --keepParent "$NEO_DEST" "$NEO_ARTIFACT_DIR/Neo-Mac.zip"
- ditto -x -k "$NEO_ARTIFACT_DIR/Neo-Mac.zip" "$stage/extract"
+ ditto --norsrc -x -k "$NEO_ARTIFACT_DIR/Neo-Mac.zip" "$stage/extract"
  codesign --verify --strict "$stage/extract/Neo.app"
 fi

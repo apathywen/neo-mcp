@@ -8,7 +8,7 @@ stage=$(mktemp -d "${TMPDIR:-/tmp}/neo-check.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 cd "$bundle"
 shasum -a 256 Neo-Mac.zip | diff - SHA256SUMS
-ditto -x -k Neo-Mac.zip "$stage"
+ditto --norsrc -x -k Neo-Mac.zip "$stage"
 codesign --verify --strict "$stage/Neo.app"
 cd "$stage/Neo.app/Contents"
 actual=$(plutil -extract CFBundleShortVersionString raw Info.plist)
