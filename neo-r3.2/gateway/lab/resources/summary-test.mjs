@@ -31,6 +31,11 @@ try{
   assert(!raw.includes(root)&&!/PRIVATE|secret.js|delete.txt|team|branch|commit/.test(raw))
   return JSON.parse(raw)
  }
+ async function receipt(receiptId){
+  const raw=(await client.callTool({name:'neo_project_receipt',arguments:{receiptId}})).content[0].text
+  assert(!raw.includes(root)&&!/PRIVATE|secret.js|delete.txt|team|branch|commit/.test(raw))
+  return JSON.parse(raw)
+ }
  const initialProgress=await progress()
  assert.equal(initialProgress.repository,'no_repository')
  assert.equal(initialProgress.state,'no_record')
@@ -48,6 +53,12 @@ try{
  assert.equal(recorded.result,'passed')
  assert.equal(recorded.check,'js_syntax')
  assert.match(recorded.receiptId,/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/)
+ const receiptId=recorded.receiptId
+ const verifiedReceipt=await receipt(receiptId)
+ assert.equal(verifiedReceipt.status,'verified')
+ assert.equal(verifiedReceipt.receiptId,receiptId)
+ assert.equal(verifiedReceipt.result,'passed')
+ assert.equal((await receipt('22222222-2222-4222-8222-222222222222')).status,'not_found')
  const verified=await inspect()
  assert.equal(verified.git.branch,'team/sample')
  assert.equal(verified.evidence,'snapshot_match')
@@ -59,6 +70,7 @@ try{
  assert.equal(history.state,'historical')
  assert(!history.result)
  assert(!history.receiptId)
+ assert.equal((await receipt(receiptId)).status,'stale_receipt')
  const changed=await inspect()
  assert.equal(changed.evidence,'stale')
  assert.deepEqual(changed.delta,{status:'compared',since:initial.delta.at,added:1,removed:1,modified:1})
@@ -72,6 +84,7 @@ try{
  enabled=false
  assert(!(await progress()).ok)
  assert(!(await inspect()).ok)
+ assert.equal((await receipt(receiptId)).status,'scope_denied')
  enabled=true
  assert(!(await inspect()).ok)
  console.log('N08 passed: missing Git, branch, detached, filtered counts, stale checks, partial scan, no source, session revocation')
