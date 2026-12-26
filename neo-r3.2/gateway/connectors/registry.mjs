@@ -3,7 +3,15 @@ import {defaultDrafts,extraDrafts} from '../catalog.mjs'
 // Registration accepts data only. Adapters are installed by the host, not uploaded by clients.
 export function registry(adapters){
  const entries=new Map()
+ const receipts=new Map()
  const fail=status=>({ok:false,status})
+ const requestKey=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(value)
+ const forget=id=>{for(const key of receipts.keys())if(key.startsWith(id+':'))receipts.delete(key)}
+ const remember=(key,value)=>{
+  if(!key)return
+  if(receipts.size>=256)receipts.delete(receipts.keys().next().value)
+  receipts.set(key,value)
+ }
  function add({type,name}){
   const source=adapters.get(type)
   if(!source||typeof name!=='string'||!name.trim()||name.length>48||/[\x00-\x1f]/.test(name))return fail('invalid_input')
@@ -19,6 +27,7 @@ export function registry(adapters){
   if(!item||!principal||!Array.isArray(actions)||actions.some(key=>!item.adapter.actions.has(key)))return fail('invalid_input')
   if(actions.length)item.permissions.set(principal,new Set(actions))
   else item.permissions.delete(principal)
+  forget(id)
   return {ok:true}
  }
  function remove(id){
@@ -26,6 +35,7 @@ export function registry(adapters){
   if(!item)return fail('not_found')
   entries.delete(id)
   item.permissions.clear()
+  forget(id)
   item.adapter.dispose?.()
   return {ok:true}
  }
@@ -39,9 +49,12 @@ export function registry(adapters){
    })
    return [{id:x.id,name:x.name,type:x.type,online:x.adapter.online(),busy:x.busy,actions}]
   })
-  async function invoke(id,key,value){
+  async function invoke(id,key,value,requestId){
+   if(requestId!==undefined&&!requestKey(requestId))return fail('invalid_input')
    const item=entries.get(id),grant=item?.permissions.get(principal)
    if(!grant?.has(key))return fail('scope_denied')
+   const cacheKey=requestId===undefined?undefined:id+':'+requestId
+   if(cacheKey&&receipts.has(cacheKey))return {...receipts.get(cacheKey),replayed:true}
    const spec=item.adapter.actions.get(key)
    if(!spec?.valid(value))return fail('invalid_input')
    if(!item.adapter.online())return fail('offline')
@@ -51,7 +64,10 @@ export function registry(adapters){
    try{
     const r=await item.adapter.run(key,value,stillAllowed)
     if(!stillAllowed())return fail('revoked_during_execution')
-    return r&&typeof r.ok==='boolean'&&typeof r.status==='string'?r:fail('unconfirmed')
+    const result=r&&typeof r.ok==='boolean'&&typeof r.status==='string'?r:fail('unconfirmed')
+    const receipt={...result,...(requestId===undefined?{}:{requestId})}
+    remember(cacheKey,receipt)
+    return receipt
    }catch{return fail('unconfirmed')}
    finally{item.busy=false}
   }
