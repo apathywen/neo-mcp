@@ -1,0 +1,26 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const b=await chromium.launch({channel:'chrome'})
+try{
+ const p=await b.newPage({viewport:{width:375,height:812}})
+ p.setDefaultTimeout(4000)
+ await p.goto(new URL('../Neo-Connectors.html',import.meta.url).href)
+ await p.fill('[type=range]','62')
+ await p.click('#work button')
+ await p.selectOption('#source','AI')
+ assert.match(await p.textContent('#state'),/暂无/)
+ await p.getByLabel('AI',{exact:true}).check()
+ assert.match(await p.textContent('#state'),/62%/)
+ await p.click('#add')
+ await p.fill('#name','新设备')
+ await p.click('#new button')
+ assert.match(await p.textContent('#state'),/暂无/)
+ await p.click('#remove')
+ await p.selectOption('#source','电脑')
+ await p.selectOption('#objects',{label:'工作草稿'})
+ await p.fill('textarea','测试')
+ await p.click('#work button')
+ assert.match(await p.textContent('#receipt'),/未发送/)
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ console.log('Mobile-width demo: add, grant, switch, shared state, remove and draft passed')
+}finally{await b.close()}

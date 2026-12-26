@@ -1,0 +1,4 @@
+[
+  {"type":"north_store","name":"北仓样例","action":"order.status","input":"orderId","permission":"orders.read","receipt":"order_state","lookupField":"orderId","stateField":"state"},
+  {"type":"south_store","name":"南仓样例","action":"order.status","input":"orderId","permission":"orders.read","receipt":"order_state","lookupField":"reference","stateField":"fulfillment"}
+]

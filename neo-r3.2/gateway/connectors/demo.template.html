@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neo · 连接器实验室</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6f1;color:#193932;font:16px/1.6 -apple-system,"PingFang SC",sans-serif;margin:auto;width:min(720px,92%);padding:28px 0}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header b{font-size:30px;letter-spacing:-1px}small{font-size:14px;color:#576e68}h1{font-size:clamp(25px,5vw,34px);margin:25px 0 4px}h2{margin:0;font-size:19px}section,details{border:1px solid #dce6df;border-radius:20px;background:white;padding:20px;margin:16px 0}
+button,select,input,textarea{font:inherit;color:inherit;padding:10px;border:1px solid #c7d5cf;border-radius:12px;min-width:0;background:white}button,summary,select{cursor:pointer}button{padding:10px 16px}button:not(.alt){background:#125f4a;color:white;border-color:#125f4a}button:hover{filter:brightness(.94)}.row>*{max-width:100%}input[type=text],textarea{flex:1;min-width:130px}input{accent-color:#125f4a}input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+label{display:block;padding:8px 0}form,.line{margin-top:16px}#grants{display:flex;flex-wrap:wrap;gap:16px}output{display:block;margin-top:14px;color:#245c4c;white-space:pre-wrap;overflow-wrap:anywhere}#state{background:#eff6ef;padding:16px;border-radius:14px;margin-top:15px;overflow-wrap:anywhere}#lamp{display:inline-block;border-radius:50%;width:18px;height:18px;background:#fcb728;margin-right:10px}#work:empty{display:none}textarea{width:100%;resize:vertical}#objects{flex:1;max-width:100%}#admin{border-top:1px solid #e3ebe5;margin-top:16px;padding-top:16px}
+</style>
+<header><b>neo</b><small>连接器实验室 · 离线演示</small></header>
+<h1>接入一次，分别授权</h1>
+<small>这里用模拟灯和模拟草稿箱演示。所有数据只在本页内存中，刷新后重置，不连接真实设备或发消息。</small>
+<section><div class="row"><h2>我的连接</h2><button id="add" class="alt">＋ 添加</button></div>
+<form id="new" hidden><div class="row"><select id="type" aria-label="连接类型"><option value="lamp">设备 · 灯</option><option value="draft">应用 · 草稿箱</option></select><input required id="name" type="text" maxlength="48" placeholder="起个名字"><button>接入</button></div></form>
+<div id="admin"><div class="row"><select id="objects" aria-label="已连接对象"></select><button id="remove" class="alt">移除</button></div>
+<label>允许哪些控制端操作这个对象？</label><div id="grants"></div><small>新连接默认关闭全部权限。移除后，同名对象不会继承权限。</small></div>
+<output id="notice" role="status"></output></section>
+<section><div class="row"><h2>试一试</h2><select id="source" aria-label="模拟控制端"><option>手机</option><option>电脑</option><option>AI</option></select></div>
+<div id="state"></div><div id="work" class="line"></div><output id="receipt" role="status"></output></section>
+<small>建议先用手机调亮度，再切换到 AI。勾选 AI 权限后，试着调暗同一盏灯。</small>
+<script>
+__CORE__
+const $=id=>document.getElementById(id)
+const clients=['手机','电脑','AI']
+const g=registry(new Map([['lamp',simulatedLamp],['draft',draftAdapter('Gmail',async input=>({ok:true,status:'simulated',characters:input.value.length}))]]))
+const objects=new Map()
+function add(name,type,initial=[]){
+ const r=g.add({name,type})
+ if(!r.ok){$('notice').textContent='名称不能为空或重复，最多添加 100 个对象。';return}
+ const permissions=new Set(initial)
+ objects.set(r.id,{type,permissions})
+ for(const c of initial)g.configure(r.id,c,type==='lamp'?['read','level']:['create'])
+ $('objects').add(new Option(name.trim(),r.id,true,true))
+ $('new').hidden=true;$('name').value='';$('notice').textContent='';render()
+}
+$('add').onclick=()=>{$('new').hidden=!$('new').hidden;if(!$('new').hidden)$('name').focus()}
+$('new').onsubmit=e=>{e.preventDefault();add($('name').value,$('type').value)}
+$('remove').onclick=()=>{const id=$('objects').value;g.remove(id);objects.delete(id);$('objects').remove($('objects').selectedIndex);render()}
+$('objects').onchange=$('source').onchange=render
+let version=0
+async function render(){
+ const v=++version,id=$('objects').value,item=objects.get(id),source=$('source').value
+ const work=$('work'),state=$('state')
+ $('admin').hidden=!item;work.replaceChildren();$('grants').replaceChildren();$('receipt').textContent=''
+ if(!item){state.textContent='添加一个应用或设备开始体验。';return}
+ const lamp=item.type==='lamp'
+ for(const c of clients){
+  const label=document.createElement('label'),box=document.createElement('input')
+  box.type='checkbox';box.checked=item.permissions.has(c)
+  box.onchange=()=>{if(box.checked)item.permissions.add(c);else item.permissions.delete(c);g.configure(id,c,box.checked?(lamp?['read','level']:['create']):[]);render()}
+  label.append(box,' '+c);$('grants').append(label)
+ }
+ const client=g.bind(source)
+ if(!client.discover().some(o=>o.id===id)){state.textContent=source+' 暂无操作权限。';return}
+ const button=document.createElement('button')
+ if(lamp){
+  const r=await client.invoke(id,'read')
+  if(v!==version)return
+  const dot=document.createElement('span');dot.id='lamp';dot.style.opacity=.18+.82*r.brightness/100
+  state.replaceChildren(dot,'当前亮度 '+r.brightness+'%')
+  const range=document.createElement('input')
+  range.type='range';range.value=r.brightness;range.setAttribute('aria-label','亮度')
+  const update=()=>button.textContent='设为 '+range.value+'%'
+  range.oninput=update;update()
+  button.onclick=async()=>{const result=await client.invoke(id,'level',Number(range.value));if(v!==version)return;await render();$('receipt').textContent=result.ok?source+' · 模拟调节完成':'操作未确认'}
+  work.className='row line';work.append(range,button)
+ }else{
+  state.textContent='模拟草稿箱 · 限写入，其他控制端无法读取正文'
+  const body=document.createElement('textarea')
+  body.placeholder='输入一条测试草稿';body.maxLength=1500;button.textContent='模拟写入'
+  button.onclick=async()=>{const r=await client.invoke(id,'create',body.value);if(v!==version)return;$('receipt').textContent=r.ok?source+' · 已模拟接收 '+r.characters+' 字符，未发送':'请先输入草稿';if(r.ok)body.value=''}
+  work.append(body,button)
+ }
+}
+add('工作草稿','draft',['电脑']);add('书房灯','lamp',['手机','电脑'])
+</script></html>

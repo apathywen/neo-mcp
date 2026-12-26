@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neo · 连接微信</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f7;color:#15231e;font:15px/1.6 -apple-system,sans-serif}main{width:min(440px,94%);margin:4vh auto;text-align:center}header{font:700 28px Arial;letter-spacing:-1.5px;color:#08775b;margin-bottom:14px}article{background:white;border:1px solid #e1e7e3;border-radius:26px;padding:20px 24px;box-shadow:0 10px 40px #1c332409}h1{font-size:22px;margin:2px 0 5px}p{white-space:pre-line;margin:8px 0;color:#50635a}img{max-width:100%;width:256px;margin:0 auto;image-rendering:pixelated}small{display:block;font-size:13px;text-align:left;color:#606e68;margin:15px 8px}button,input{font:inherit;border-radius:13px;border:0;padding:10px 16px}button{cursor:pointer;background:#08775b;color:white}input{width:100%;text-align:center;background:#f2f5f3;margin:10px 0;letter-spacing:5px}#stop{background:none;color:#576962;font-size:13px}#time{color:#08775b;font-variant-numeric:tabular-nums}form{margin:16px 0}
+#activity{text-align:left;padding:16px 6px}h2{font-size:15px;margin:14px 0 8px}#activity ul{list-style:none;padding:0;margin:0;font-size:14px;color:#364b43}#activity li{padding:8px 0;border-bottom:1px solid #dfe6e1;font-variant-numeric:tabular-nums}#activity a{color:#08775b}#activity p{font-size:13px}#activity code{display:block;background:white;padding:9px 15px;border-radius:12px;margin:5px 0;font:15px -apple-system,sans-serif}#activity[hidden]{display:none}
+</style>
+<main><header>neo</header><article><h1 id="title">正在连接微信…</h1><p id="info"></p>
+<img id="qr" alt="用手机微信扫一扫" hidden><div id="time"></div>
+<form hidden><input type="password" inputmode="numeric" autocomplete="off" placeholder="微信配对数字" required pattern="[0-9]{1,12}" aria-label="微信配对数字"><button>确认配对</button></form>
+<button id="retry" hidden>重新获取二维码</button></article>
+<section hidden id="activity">
+<h2>在微信机器人单聊里试试</h2>
+<code>可用应用</code><code>更多应用</code><code>打开腾讯会议</code><code>在B站搜露营</code><code>打开Gmail</code><code>调研 便携咖啡机</code><code>记一下：明天下午三点确认样品。</code><code>打开网站 example.com</code><code>网页搜索 露营装备</code><code>刷新网页</code><code>返回上一页</code><code>在微信找文件传输助手</code><code>在抖音搜露营</code><code>打开推特 @OpenAI</code>
+<p>仅操作 Mac。文稿和部分网页内容可在 Neo 共享对话里看到，搜索词提交至 Google。选择会话可能标记已读。抖音和 X 仅打开网页。可在 <a href="http://127.0.0.1:18742/" target="_blank" rel="noreferrer">Neo 设备菜单</a> 管理授权。</p>
+<h2>本次运行记录</h2><ul id="events"></ul>
+<p>只显示最近 12 个事件，不含正文。微信返回编号表示已接受回复，无法确认手机是否收到。</p>
+</section>
+<small>仅用自己的微信扫码。确认后，绑定账号可通过机器人单聊调用 Mac 已授权的操作，Neo 会向该账号回复状态。指令可能出现在 Neo 共享对话中。<br><br>已有其他机器人时，请留意微信的替换提示。请勿分享二维码或配对数字。</small>
+<button id="stop">停止微信入口</button></main>
+<script>
+const $=s=>document.querySelector(s)
+let stopped=false
+async function update(action='state',value=''){
+ if(stopped)return
+ try{
+ const r=await fetch('/'+action,{method:'POST',headers:{'X-Neo-Panel':'1'},body:value,signal:AbortSignal.timeout(5000)})
+ if(!r.ok)throw Error()
+ const s=await r.json()
+ if(stopped)return
+ $('#activity').hidden=!s.connected
+ $('small').hidden=!!s.connected
+ const items=s.events?.length?s.events:['等待第一条指令']
+ if($('#events').dataset.last!==JSON.stringify(items)){
+  $('#events').replaceChildren(...items.map(line=>{const li=document.createElement('li');li.textContent=line;return li}))
+  $('#events').dataset.last=JSON.stringify(items)
+ }
+ $('#title').textContent=s.title
+ $('#info').textContent=s.info||''
+ $('#time').textContent=s.until?'剩余 '+Math.max(0,Math.ceil((s.until-Date.now())/1000))+' 秒':''
+ $('#qr').hidden=!s.qr
+ if(s.qr){if($('#qr').src!==s.qr)$('#qr').src=s.qr}else $('#qr').removeAttribute('src')
+ $('form').hidden=!s.verify
+ $('#retry').hidden=!s.retry
+ if(s.stop){stopped=true;$('#stop').hidden=true}
+ }catch{
+ if(stopped)return
+ $('#activity').hidden=true
+ $('#title').textContent='本机连接已断开'
+ $('#qr').hidden=true;$('form').hidden=true;$('#time').textContent=''
+ $('#info').textContent='请检查 Mac 上的微信入口。'
+ }
+}
+$('form').onsubmit=e=>{e.preventDefault();const code=$('input').value;$('input').value='';update('verify',code)}
+$('#retry').onclick=()=>update('retry')
+$('#stop').onclick=()=>update('stop')
+update();setInterval(()=>update(),1000)
+</script></html>

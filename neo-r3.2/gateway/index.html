@@ -1,0 +1,790 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Neo · 对话</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/neo-180.png">
+<link rel="icon" href="/neo-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Neo">
+<meta name="theme-color" content="#fefefd">
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:light;--ink:#192320;--gray:#6b7571;--line:#e5e9e6;--pale:#f3f6f4;--accent:#08775b}
+body{margin:0;background:#fefefd;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+button,a,input,textarea{font:inherit;color:inherit}button,a{cursor:pointer;border:none;text-decoration:none;background:var(--pale);padding:9px 16px;border-radius:22px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;transition:background .15s}button:hover,a:hover{background:#e6ede9}button:disabled{opacity:.45;cursor:default}.primary{background:var(--ink);color:white}.primary:hover{background:#34433e}svg{height:21px;width:21px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#app{height:100dvh;display:flex;flex-direction:column}header,.row,.brand{display:flex;align-items:center;gap:10px}header{padding:16px 26px;justify-content:space-between}.brand{font:650 26px/1 Arial;letter-spacing:-1.6px}.brand svg{width:31px;height:31px}.brand small{font:13px -apple-system,sans-serif;letter-spacing:0;color:var(--gray);border-left:1px solid var(--line);padding-left:12px}
+.icon{height:40px;width:40px;padding:0;background:none}#devices{background:transparent;border:1px solid var(--line);height:38px}#devices:hover{background:var(--pale)}.dot{display:inline-block;border-radius:50%;width:8px;height:8px;background:#a6aeaa}.online{background:#10ad7b;box-shadow:0 0 0 4px #10ad7b12}
+main{min-height:0;flex:1;display:flex;flex-direction:column}#feed{overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0}#thread,#dock{width:min(740px,calc(100% - 40px));margin:auto}#thread{padding:32px 0 15px}#dock{position:relative;padding:10px 0 max(12px,env(safe-area-inset-bottom));margin:0 auto}
+main.empty{justify-content:center;padding-bottom:11vh}.empty #feed{display:none}#welcome{text-align:center;margin:0 0 18px}#welcome svg{width:62px;height:62px}h1{font-size:32px;letter-spacing:-1px;font-weight:560;margin:9px 0}#ask{padding:14px 14px 11px;background:white;border:1px solid #dce2df;border-radius:27px;box-shadow:0 5px 24px #203a2e0a,0 2px 5px #203a2e06}#ask:focus-within{border-color:#afbeb7}textarea{display:block;width:100%;border:none;background:none;resize:none;outline:none;padding:3px 7px 10px;font-size:16px;line-height:1.55;max-height:24vh;min-height:54px}textarea::placeholder{color:#909995}#bar{display:flex;align-items:center;gap:9px}#submitAI{margin-left:auto;width:38px;height:38px;padding:0}#plus{border:1px solid var(--line);width:36px;height:36px}#mode{font-size:13px;color:var(--gray)}#tips{font-size:12px;color:var(--gray);text-align:center;margin:11px auto 0}
+#menu{max-height:55dvh;overflow:auto;position:absolute;bottom:90px;left:6px;background:white;border-radius:18px;box-shadow:0 8px 35px #17281f20;border:1px solid var(--line);padding:6px;z-index:3;min-width:186px}#menu button{background:none;display:flex;width:100%;justify-content:flex-start;border-radius:12px;padding:11px}#menu button:hover{background:var(--pale)}
+.msg{margin-bottom:25px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:16px;line-height:1.8}.mine{margin-left:auto;background:#f0f3f1;width:fit-content;max-width:85%;padding:10px 18px;border-radius:21px}.meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray);margin-bottom:8px}.meta svg{width:22px;height:22px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.item{border-left:3px solid #a8d6c6;padding:4px 0 4px 16px}.muted,small{color:var(--gray);font-size:13px}pre{overflow:auto;background:#f4f6f5;border-radius:12px;padding:14px;font-size:14px}code{font-size:.92em;background:#f1f4f2;border-radius:5px;padding:2px 4px}
+dialog{border:none;border-radius:24px;background:white;color:inherit;padding:26px;width:min(390px,92vw);text-align:center;box-shadow:0 12px 60px #12291f1a}dialog::backdrop{background:#13261e40;backdrop-filter:blur(3px)}h2{font-size:20px;margin:0}#qr{display:block;width:min(230px,100%);margin:4px auto}#pin{letter-spacing:3px;font-size:18px}#hint{display:block;margin:12px 0}dialog .row{justify-content:center;flex-wrap:wrap}#close{position:absolute;right:10px;top:10px}#digits{padding:10px;font-size:16px;max-width:100%;text-align:center;border:1px solid var(--line);border-radius:14px}#toast{position:fixed;z-index:5;left:50%;transform:translateX(-50%);top:76px;background:#20312b;color:white;border-radius:16px;padding:10px 16px;width:max-content;max-width:88vw;font-size:14px}#jump{position:absolute;top:-42px;left:50%;transform:translateX(-50%);box-shadow:0 1px 8px #15291920;background:white}
+@media(max-width:600px){header{padding:12px 14px}.brand small{display:none}.brand{font-size:23px}#thread{width:calc(100% - 32px);padding-top:14px}#dock{width:calc(100% - 22px)}#devices{font-size:13px;padding:7px 12px}h1{font-size:26px}#welcome svg{width:50px;height:50px}.empty #dock{margin-top:auto}main.empty{padding:0}#welcome{margin-top:auto}#tips{font-size:11px}.msg{font-size:15px}#menu{bottom:100px}#ask{padding:10px}}
+#choices{display:flex;align-items:center;gap:3px;min-width:0;flex:1}
+#choices button{padding:7px 10px;font-size:14px;min-width:0;color:#54625c;background:transparent;border-radius:18px}
+#choices span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#choices button:hover{background:#f1f5f3}
+#choices button.chosen{background:#e7f5ee;color:#066a50}
+#choices svg{width:16px;height:16px}
+#choices button:after{content:'';width:5px;height:5px;border-bottom:1.4px solid;border-right:1.4px solid;transform:rotate(45deg);margin:-2px 1px 0 2px}
+#picker{padding:0;text-align:left;overflow:hidden;width:min(410px,94vw)}
+#pickerTitle{padding:20px 22px 10px;font-size:18px}
+#dismiss{position:absolute;right:10px;top:12px}
+#choicesList{overflow-y:auto;max-height:min(62dvh,490px);padding:4px 10px 14px}
+#choicesList button{width:100%;text-align:left;justify-content:space-between;background:transparent;padding:11px 14px;border-radius:14px;font-size:15px}
+#choicesList button:hover{background:#f6f7f6}
+#choicesList button.selected{color:var(--accent);background:#edf7f1}
+#choicesList small{display:block;font-size:12px;margin-top:2px}
+.group{font-size:12px;color:var(--gray);padding:13px 14px 5px;border-top:1px solid var(--line);margin-top:6px}
+@media(max-width:550px){#bar{gap:5px}#choices{gap:1px}#choices button{font-size:13px;padding:9px 6px;gap:4px}#choices svg{display:none}#choices button:after{flex-shrink:0}#picker{margin:auto auto 10px}#plus,#submitAI{flex-shrink:0}}
+.steps{border-left:2px solid #e0ebe6;padding-left:14px;margin:10px 0 16px}.step{display:grid;grid-template-columns:20px 1fr;font-size:14px;color:#77817c;line-height:1.6;padding:4px 0}.step small{grid-column:2}.step.done{color:#236c53}.step.running{color:#142d24;font-weight:600}.step.failed{color:#b84226}#menu{max-height:46dvh;overflow:auto}
+
+header{padding-top:max(14px,env(safe-area-inset-top))}
+#homeSetup{color:var(--accent);background:#edf7f1;font-weight:550;padding:8px 14px}
+#homeDialog{padding:28px;width:min(410px,94vw);max-height:90dvh}
+#homeDialog img{display:block;margin:auto}
+#homeDialog h2{margin:8px 0 12px}
+#homeClose{position:absolute;top:10px;right:10px}
+#homeLogo{width:54px;border-radius:14px}
+#homeQR{width:min(198px,62vw)}
+#homeURL{display:block;overflow-wrap:anywhere;font-size:12px;color:var(--gray)}
+#homeSteps{padding:0 0 0 23px;margin:14px 0;text-align:left}
+#homeSteps li{padding:3px 0}
+#homeSteps li::marker{color:var(--accent);font-weight:650}
+#homeCode{letter-spacing:5px;font:600 27px ui-monospace,monospace;color:var(--accent)}
+#homeStatus{display:block;font-size:13px;color:var(--gray);margin:10px auto}
+#homeActions{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px}
+#homeIP,#homeRemove{background:none;font-size:13px;padding:6px;color:var(--accent)}
+#homeRemove{color:#b94232}
+@media(max-width:560px){#homeSetup{font-size:13px;padding:8px}header,header .row{gap:5px}#digits,textarea{font-size:16px}#homeDialog{padding:24px 18px}}
+#remote{padding:8px 11px;background:#e9f6ef;color:var(--accent);font-size:13px}
+#choicesList .remoteGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 10px}
+#choicesList .remoteGrid button{background:#f3f6f4;justify-content:center;padding:12px 5px;text-align:center;overflow-wrap:anywhere;font-size:14px}
+#choicesList .remoteGrid button:disabled{opacity:.55;cursor:default}
+@media(max-width:360px){header{padding-inline:7px}#devices,#remote{font-size:12px;padding:6px}}
+
+.webList{display:grid;gap:7px;margin-top:12px;max-height:42dvh;overflow:auto}
+.webList button{border-radius:14px;display:flex;justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
+.webList small{color:var(--accent);white-space:nowrap}
+#webValue{font-size:16px;min-height:95px;width:100%;border-radius:14px;border:1px solid var(--line);padding:12px;margin-bottom:14px}
+#webTarget{overflow-wrap:anywhere}#webConfirm .row{justify-content:center}
+</style>
+<svg style="display:none"><symbol id="mark" viewBox="0 0 40 40"><g stroke="none" fill="currentColor"><path d="M3 27C3 17 9 6 17 6c6 0 7 5 7 12v7c0 4 3 4 5-1l4-12a3 3 0 1 1 6 2l-4 12c-4 12-17 12-17 0v-9c0-7-6-5-9 11a3 3 0 0 1-6-1Z"/></g></symbol></svg>
+<div id="app"><header><div class="brand"><svg style="color:var(--accent)"><use href="#mark"/></svg>neo</div><div class="row"><a id="gatewayNav" hidden href="/gateway" style="color:var(--accent);font-weight:600">Gateway</a><button id="remote" hidden>控制 Mac</button><button id="homeSetup" hidden>手机 App</button><button id="devices"></button><button class="icon" id="clearAI" title="清空 AI 对话" aria-label="清空 AI 对话"><svg viewBox="0 0 24 24"><path d="M13 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-7M17 4l3 3M10 14l1-4 8-8 3 3-8 8z"/></svg></button></div></header>
+<main class="empty"><div id="welcome"><svg style="color:var(--accent)"><use href="#mark"/></svg><h1>今天想做点什么？</h1></div>
+<div id="feed"><div id="thread" role="log"></div></div>
+<div id="dock"><button id="jump" hidden>↓ 新消息</button><div id="menu" hidden></div>
+<form id="ask"><textarea id="question" rows="1" maxlength="2000" placeholder="给 Neo 发消息" aria-label="消息"></textarea>
+<div id="bar"><button type="button" id="plus" class="icon" aria-label="添加附件或操作"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><span hidden id="mode"></span><div id="choices"><button type="button" id="agent" aria-label="选择 Agent"></button><button type="button" id="device" aria-label="选择设备"></button><button type="button" id="appChoice" aria-label="选择应用"></button></div><button class="primary" id="submitAI" aria-label="发送"></button></div></form><div id="tips"></div></div></main></div>
+<dialog id="webConfirm" aria-labelledby="webTarget">
+<small class="muted" id="webHost"></small><h2 id="webTarget"></h2>
+<p id="webWarning" class="muted"></p>
+<textarea id="webValue" maxlength="500" placeholder="填写普通文本" aria-label="网页输入内容"></textarea>
+<div class="row"><button id="webCancel">取消</button><button class="primary" id="webApply"></button></div>
+</dialog>
+<dialog id="homeDialog"  aria-labelledby="homeTitle">
+<button id="homeClose" aria-label="关闭" class="icon">✕</button>
+<img id="homeLogo" src="/neo-180.png" alt="">
+<h2 id="homeTitle">把 Neo 加到主屏幕</h2>
+<img id="homeQR" hidden alt="手机 App 入口二维码"><small id="homeURL"></small>
+<ol id="homeSteps"></ol><div id="homeCode"></div><span id="homeStatus" role="status"></span>
+<div id="homeActions"></div></dialog>
+<dialog id="picker"><div><button id="dismiss" class="icon" aria-label="关闭">✕</button><h2 id="pickerTitle"></h2><div id="choicesList"></div></div></dialog><dialog id="modal"><button id="close" class="icon" aria-label="关闭">✕</button><h2 id="title"></h2><p id="desc" class="muted"></p><img hidden id="qr" alt="手机配对二维码"><div id="pin"></div><form id="join" hidden><input id="digits" inputmode="numeric" required maxlength="8" placeholder="输入 8 位配对码"><button class="primary">配对</button></form><small id="hint"></small><div class="row" id="options"></div></dialog>
+<input multiple id="file" type="file" hidden><input id="album" type="file" accept="image/*" hidden multiple><input id="photo" type="file" capture="environment" accept="image/*" hidden><div id="toast" role="status" hidden></div>
+<script>
+const admin=__ADMIN__, $=id=>document.getElementById(id)
+$('gatewayNav').hidden=!admin
+const q=$('question'),feed=$('feed'),thread=$('thread'),modal=$('modal')
+let key=localStorage.neo,alt=true,version=0,state,mode='chat',sending=false,last='',sequence=0,timer,offline=false
+const icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
+const mark='<svg style="color:var(--accent)"><use href="#mark"/></svg>'
+function toast(t){clearTimeout(timer);$('toast').onclick=null;$('toast').textContent=t;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,3800)}
+function el(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}
+function btn(parent,text,fn,id,cls){
+ const n=el('button',text,cls);n.type='button';if(id)n.id=id
+ n.onclick=async()=>{try{await fn()}catch(e){toast(e.message)}}
+ parent.append(n);return n
+}
+const standalone=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches
+const home=$('homeDialog')
+let homeTimer,issued=false
+$('homeClose').onclick=()=>home.close()
+home.onclose=()=>{
+ clearInterval(homeTimer)
+ $('homeCode').textContent=''
+ if(issued)api('home/cancel').catch(()=>{})
+ issued=false
+ if(!admin&&!key&&!modal.open)showSettings()
+}
+async function homeGuide(useIP=false){
+ if(admin&&!state?.device)return showSettings()
+ if(modal.open)modal.close()
+ const steps=$('homeSteps'),actions=$('homeActions'),status=$('homeStatus'),qr=$('homeQR')
+ actions.replaceChildren();steps.replaceChildren()
+ const step=t=>steps.append(el('li',t))
+ if(!home.open)home.showModal()
+ if(!admin){
+  step('在 iPhone 的 Safari 中点「分享」，选择「添加到主屏幕」。')
+  step('打开「作为网页 App 打开」，点「添加」。')
+  step('从主屏幕启动 Neo。如果需要接入码，在 Mac 的「手机 App」中生成。')
+  status.textContent='Mac 需要保持运行。请使用同一个可信 Wi-Fi。'
+  btn(actions,key?'回到对话':'输入接入码',()=>home.close(),'homeDone','primary')
+  return
+ }
+ step('手机连接同一 Wi-Fi，扫码后用 Safari 打开。')
+ step('点「分享」→「添加到主屏幕」，再从主屏幕打开 Neo。')
+ step('如需接入码，点下方按钮，在手机上输入。')
+ status.textContent='正在生成入口…'
+ const data=await api('home/address',{useIP})
+ if(!home.open)return
+ qr.src=data.qr;qr.hidden=false;$('homeURL').textContent=data.url.split('#')[0]
+ status.textContent=state.homeLinked?'已接入一个主屏幕客户端。新接入将替换它。':'仅向自己的设备提供接入码。接入后共享对话、文件和已有授权。'
+ const issue=btn(actions,'生成接入码',async()=>{
+  if(state.homeLinked&&!confirm('接入后会替换原主屏幕客户端，并共享对话、文件和已有授权。继续吗？'))return
+  issue.disabled=true
+  const data=await api('home/issue').finally(()=>issue.disabled=false)
+  if(!home.open){await api('home/cancel');return}
+  ++sequence // Ignore state polls started before this code was issued.
+  issued=true
+  $('homeCode').textContent=data.pin
+  issue.hidden=true
+  $('homeIP').hidden=true
+  clearInterval(homeTimer)
+  const tick=()=>{
+   const seconds=Math.ceil((data.until-Date.now())/1000)
+   status.textContent='仅限自己的手机使用 · '+seconds+' 秒内有效 · 关闭后失效'
+   if(seconds<=0){
+    clearInterval(homeTimer);issued=false;$('homeCode').textContent='';issue.hidden=false
+    status.textContent='接入码已过期，请重新生成。'
+   }
+  }
+  tick();homeTimer=setInterval(tick,1000)
+ },'homeIssue','primary')
+ btn(actions,useIP?'改用主机名':'扫码超时？改用 IP',()=>homeGuide(!useIP),'homeIP')
+ if(state.homeLinked)btn(actions,'撤销主屏幕接入',async()=>{
+  if(!confirm('撤销接入后，原 Safari 配对和微信绑定仍然保留。'))return
+  await action('home/revoke');home.close();toast('已撤销主屏幕接入')
+ },'homeRemove')
+}
+$('homeSetup').onclick=()=>homeGuide().catch(e=>{$('homeStatus').textContent=e.message})
+const route={agent:'auto',device:'auto',app:''}
+const agents={auto:'自动',codex:'Codex',direct:'仅操作'}
+const devices={auto:'设备',mac:'Mac',phone:'手机'}
+const paths={agent:'M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z',device:'M14 16H3V4h17v5M7 20h6M10 16v4M16 10h6v11h-6z',app:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'}
+function describe(){
+ if(!route.app||route.agent==='codex')return ''
+ if(route.device==='phone'&&Object.hasOwn(state?.phoneSites||{},route.app))return '打开'+route.app
+ if(['抖音','X','Muse'].includes(route.app))return '打开'+route.app
+ if(route.device==='phone')return {相机:'拍照',文件:'选择文件',照片:'选择照片',微信:'打开微信'}[route.app]
+ return '打开'+route.app
+}
+function refreshChoices(){
+ $('choices').hidden=mode!=='chat';$('mode').hidden=mode==='chat'
+ for(const [id,label] of Object.entries({agent:agents[route.agent],device:devices[route.device],app:route.app||'应用'})){
+  const b=$(id==="app"?"appChoice":id),active=!!route[id]&&route[id]!=='auto'
+  b.classList.toggle('chosen',active)
+  if(b.dataset.value!==label){
+   b.dataset.value=label;b.innerHTML=icon(paths[id])
+   b.append(el('span',label))
+  }
+ }
+}
+function choose(id){
+ const dlg=$('picker'),box=$('choicesList')
+ box.replaceChildren()
+ const paired=!admin||!!state?.device
+ $('pickerTitle').textContent={agent:'选择执行方式',device:'选择目标设备',app:'选择应用'}[id]
+ const item=(value,label,detail='',target='')=>{
+  const checked=route[id]===value&&(!target||route.device===target)
+  const b=btn(box,'',()=>{
+   if(id==='device'&&value==='phone'&&!paired){dlg.close();showSettings();return}
+   if(id==='device'&&route.device!==value)route.app=''
+   route[id]=value
+   if(target)route.device=target
+   dlg.close();controls()
+  })
+  b.dataset.choice=value;b.dataset.target=target
+  const body=el('span',label)
+  if(detail)body.append(el('small',detail))
+  b.append(body)
+  if(checked){b.className='selected';b.append('✓')}
+ }
+ const group=text=>box.append(el('div',text,'group'))
+ if(id==='agent'){
+  item('auto','自动','设备指令交给 Neo，其余问题由 Codex 回答')
+  item('codex','Codex','只向 Codex 提问，不启动应用')
+  item('direct','仅设备操作','打开网页、微信会话或新建文稿，不调用 AI')
+ }else if(id==='device'){
+  item('auto','自动选择','根据指令判断目标设备')
+  item('mac','Mac','启动已授权的应用，或分析图库照片')
+  item('phone',state?.device||'手机',paired?(state.receiverOnline?'微信接收器在线':admin&&!state.online?'已配对 · 微信接收器未运行':'微信、拍照、选照片和传文件'):'扫码连接手机')
+ }else{
+  const filter=el('input')
+  filter.placeholder='查找应用，例如淘宝、地图'
+  filter.style.cssText='width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:16px'
+  filter.oninput=()=>{
+   const term=filter.value.trim().toLowerCase()
+   for(const b of box.querySelectorAll('button'))b.hidden=!b.dataset.choice.toLowerCase().includes(term)
+   for(const g of box.querySelectorAll('.group')){
+    let next=g.nextElementSibling
+    while(next&&next.tagName==='BUTTON'&&next.hidden)next=next.nextElementSibling
+    g.hidden=next?.tagName!=='BUTTON'
+   }
+  }
+  box.append(filter)
+  item('','不指定应用')
+  if(route.device!=='mac'&&paired){
+   group('手机 · 点链接打开')
+   item('Muse','Muse','打开对话，或输入文字准备草稿，不自动发送','phone')
+   for(const name of ['抖音','X'])item(name,name,'手机点链接打开首页或搜索','phone')
+   for(const [name,info] of Object.entries(state?.phoneSites||{}))item(name,name,info.search?'打开首页，或输入「搜索 关键词」':'打开首页，可能需要登录','phone')
+   group('手机 · 微信使用快捷指令，其余需手机确认')
+   for(const name of ['微信','相机','照片','文件'])item(name,name,'','phone')
+  }
+  if(route.device!=='phone'){
+   group('Mac · 常用平台')
+   for(const name of ['抖音','X'])item(name,name,'默认浏览器 · 输入「搜索」加关键词','mac')
+   group('Mac · 独立 Chrome')
+   for(const [name,info] of Object.entries(state?.phoneSites||{}))item(name,name,info.search?'打开首页，或输入「搜索 关键词」':'打开首页，可能需要登录','mac')
+   group('Mac · 应用和操作')
+   for(const [name,desc] of Object.entries(state?.labels||{})){
+    if(desc.startsWith('启动'))item(name,name,({Chrome:'打开网址、搜索、读取网页、点击链接',微信:'尝试选择已有会话，不发送消息',文本编辑:'创建并打开新文稿'})[name]||(state.rights[name]?'可启动':'首次启动需要授权'),'mac')
+   }
+  }
+ }
+ dlg.showModal();box.scrollTop=0
+}
+for(const id of Object.keys(route))$(id==="app"?"appChoice":id).onclick=()=>choose(id)
+$('dismiss').onclick=()=>$('picker').close()
+$('picker').onclick=e=>{if(e.target===$('picker'))$('picker').close()}
+
+async function api(path,data={},file){
+ const headers={'X-Neo':'1','X-Key':key||''}
+ if(file)headers['X-Name']=encodeURIComponent(file.name)
+ const r=await fetch('/'+path,{method:'POST',headers,body:file||JSON.stringify({...data,key,alt,session:state?.version,paired:!!state?.device}),signal:AbortSignal.timeout(file||path==='download'?90000:8000)})
+ if(r.ok&&path==='download')return r.blob()
+ const result=await r.json()
+ if(!r.ok)throw Error(result.error||'请重试')
+ return result
+}
+async function sync(){
+ const ticket=++sequence
+ const s=await api('state',{version})
+ if(ticket!==sequence)return
+ const changed=admin&&state&&state.device!==s.device
+ if(changed){webConfirm.close();$('picker').close();route.device='auto';route.app='';modal.close();setMode('chat');q.value='';$('menu').hidden=true}
+ if(s.qr){$('qr').src=s.qr;version=s.version}
+ const old=state
+ state=s;offline=false
+ $('remote').hidden=admin
+ $('homeSetup').hidden=!admin||!s.device
+ if(admin&&home.open&&(!s.device||issued&&!s.homePending)){
+  issued=false;home.close()
+  if(s.device)toast(s.homeLinked&&s.online?'手机 App 已连接':'接入码已失效')
+ }
+ if($('receiverStatus'))$('receiverStatus').textContent=s.receiverOnline?'接收器在线':'已配对 · 暂未收到接收器信号'
+ if(old&&!changed){
+  const recent=s.ai.history.at(-1),prior=old.ai.history.at(-1)
+  let notice=''
+  if(admin&&s.note&&old.note?.id!==s.note.id)notice='手机发来便签，请确认保存'
+  if(!admin&&s.task&&old.task?.id!==s.task.id)notice='Mac 发来了一条请求'
+  if(s.files.some(f=>f.from===(admin?'手机':'Mac')&&!old.files.some(o=>o.id===f.id)))notice='收到新文件'
+  if(!admin&&recent?.socialURL&&recent.time!==prior?.time)notice='收到 '+recent.socialName+' 链接'
+  if(!admin&&recent?.action&&recent.action!=='none'&&(prior?.time!==recent.time||!prior?.action))notice=({wechat:'请在手机上打开微信',camera:'请在手机上拍照',photos:'请在手机上选择照片',file:'请选择要传输的文件'})[recent.action]
+  if(notice){toast(notice+' ↓');$('toast').onclick=()=>{down();$('toast').hidden=true}}
+ }
+ const paired=!admin||!!s.device
+ $('devices').replaceChildren()
+ if(paired)$('devices').append(el('span','',s.receiverOnline||s.online||!admin?'dot online':'dot'))
+ else $('devices').innerHTML=icon('M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2M11 18h2')
+ $('devices').append(admin?s.device?(s.device+(s.receiverOnline?' 接收器在线':s.online?' 网页在线':' 已配对')):'连接手机':'Mac 已连接')
+ $('tips').textContent=paired&&s.rights.images?'已传图片允许 AI 读取 · 局域网明文传输':paired?'两端共享 · 局域网明文传输，请勿发送敏感信息':'仅在 Mac 上对话 · 使用当前 Codex 账号'
+ if(modal.open&&admin&&(JSON.stringify(old?.rights)!==JSON.stringify(s.rights)||$('pin').textContent!==String(s.pin||'')||old?.ai.enabled!==s.ai.enabled||old?.lan!==s.lan))settings()
+ controls()
+ const signature=JSON.stringify([s.device,s.ai,s.task,s.files,s.note,s.rights,s.receiverOnline])
+ if(signature===last)return
+ last=signature
+ const bottom=feed.scrollHeight-feed.scrollTop-feed.clientHeight<90||!thread.childElementCount
+ render(s)
+ if(bottom||changed)down()
+ else $('jump').hidden=false
+}
+async function action(path,data,file){await api(path,data,file);await sync()}
+function down(){feed.scrollTop=feed.scrollHeight;$('jump').hidden=true}
+$('jump').onclick=down
+feed.onscroll=()=>{if(feed.scrollHeight-feed.scrollTop-feed.clientHeight<50)$('jump').hidden=true}
+async function permit(id,enable){
+ await action('permission',{id,enable})
+ if(modal.open)settings()
+}
+function runReceiver(box){
+ const link=el('a','运行 Neo-WeChat','primary')
+ link.href='shortcuts://run-shortcut?name=Neo-WeChat'
+ box.append(link)
+}
+function receiverPanel(){
+ const dlg=$('picker'),box=$('choicesList')
+ if(modal.open)modal.close()
+ $('pickerTitle').textContent='微信接收器'
+ box.replaceChildren()
+ const status=el('p',state.receiverOnline?'接收器在线':'已配对 · 暂未收到接收器信号')
+ status.id='receiverStatus'
+ status.style.cssText='margin:8px 14px;color:#08775b'
+ box.append(status)
+ const info=el('p','已添加过就不用重装。在 iPhone 的「快捷指令」中点 Neo-WeChat，保持解锁。每次最多约 5 分钟，切换应用也可能中断。','muted')
+ info.style.cssText='margin:12px 14px;line-height:1.65'
+ box.append(info)
+ if(!admin)runReceiver(box)
+ const help=el('details')
+ help.style.cssText='margin:16px 14px;cursor:pointer'
+ help.append(el('summary','首次设置或更换了配对设备'))
+ btn(help,'获取快捷指令',installIOS)
+ box.append(help)
+ if(!dlg.open)dlg.showModal()
+}
+let installTimer
+async function installIOS(useName=false){
+ clearInterval(installTimer)
+ const result=await api('install-ios',{useName:useName===true})
+ const dlg=$('picker'),box=$('choicesList')
+ $('pickerTitle').textContent='Neo 微信接收器 · 实验版'
+ box.replaceChildren()
+ const status=el('div')
+ status.style.cssText='text-align:center;color:#08775b;font-size:14px;padding:6px 0'
+ if(admin){
+  const img=el('img');img.src=result.qr;img.alt='使用 iPhone 相机扫码打开安装页';img.style.cssText='width:210px;max-width:90%;display:block;margin:auto'
+  box.append(img,status)
+  const info=el('div','用系统相机扫码，在 Safari 打开。白屏时切换下方地址，或用隔空投送。')
+  info.style.cssText='padding:5px 14px;font-size:14px';box.append(info)
+  const controls=el('div',null,'row')
+  btn(controls,useName?'切换到 IP 地址':'切换到 .local 地址',()=>installIOS(!useName))
+  const a=el('a','下载到 Mac');a.href=result.url+'/Neo-WeChat.shortcut';a.target='_blank';a.rel='noreferrer';a.style.cssText='white-space:nowrap;margin-right:8px'
+  controls.append(a);box.append(controls)
+  const tick=()=>{
+   if(!dlg.open||!status.isConnected){clearInterval(installTimer);return}
+   const seconds=Math.ceil((result.until-Date.now())/1000)
+   if(seconds<12){clearInterval(installTimer);installIOS(useName).catch(e=>toast(e.message));return}
+   status.textContent=state.receiverOnline?'接收器在线':(state.installPhase||'等待手机打开安装页')+' · '+seconds+' 秒'
+  }
+  installTimer=setInterval(tick,1000)
+  status.textContent='扫码打开安装页 · '+new URL(result.url).host
+ }else{
+  const link=el('a','打开安装页','primary');link.href=result.url;box.append(link)
+ }
+ const p=el('p','安装后运行快捷指令，允许访问 Mac。保持 iPhone 解锁，接收窗口约 5 分钟。','muted')
+ p.style.cssText='padding:0 14px;margin:8px 0';box.append(p)
+ if(modal.open)modal.close()
+ if(!dlg.open)dlg.showModal()
+ box.scrollTop=0
+}
+function settings(){
+ const paired=admin?!!state?.device:!!key&&!offline
+ $('title').textContent=paired?'设备与对话':admin?'连接手机':'连接 Mac'
+ $('desc').textContent=paired?'关闭 AI 连接后仍可传输文件。解除配对会清空共享记录。':admin?'用同一 Wi-Fi 下的手机相机扫码。连接后进入新的共享对话。':'在 Mac 右上角点「手机 App」生成接入码。首次配对请点「连接手机」。'
+ $('join').hidden=admin||paired;$('qr').hidden=!admin||paired
+ $('pin').textContent=admin&&!paired?(state?.pin||'请刷新二维码'):''
+ $('hint').textContent=paired?'Neo 0.18.0 · '+(admin?state.device:'Mac'):admin?'http://'+state?.lan+' · 单次有效':''
+ if(admin&&!state?.lan&&!paired){
+  $('desc').textContent='本机和 Neo Connect 仍可使用。局域网配对请连上家庭 Wi-Fi 后重启 Neo。'
+  $('pin').textContent=$('hint').textContent=''
+  $('qr').hidden=true
+ }
+ const box=$('options');box.replaceChildren()
+ if(paired&&(admin||!standalone))btn(box,admin?'手机 App':'添加到主屏幕',()=>homeGuide())
+ if(paired)btn(box,'微信接收器',receiverPanel,'iosInstall')
+ if(admin){
+  const section=el('details')
+  section.style.cssText='width:100%;text-align:left;margin:8px 0;cursor:pointer'
+  section.append(el('summary',(paired?'共享设备':'Mac 本机')+' · 管理长期授权'))
+  section.append(el('p','仅在可信网络开启。图片授权适用于已传的所有图片，Codex 和本机 MCP 客户端均可按需读取。图库授权允许按请求将 Mac 最近 20 张照片中的指定图片交给 Codex。','muted'))
+  for(const [id,label] of Object.entries(state?.labels||{})){
+   if(id==='ai'||(!paired&&id==='images'))continue
+   const row=el('label',null,'row'),toggle=el('input')
+   row.style.cssText='padding:7px 0;justify-content:space-between;border-bottom:1px solid #eee'
+   toggle.type='checkbox';toggle.checked=!!state.rights[id];toggle.dataset.id=id
+   toggle.onchange=async()=>{try{await permit(id,toggle.checked)}catch(e){toast(e.message)}}
+   row.append(label,toggle);section.append(row)
+  }
+  section.open=!!window.rightsExpanded
+  section.ontoggle=()=>{if(section.isConnected)window.rightsExpanded=section.open}
+  box.append(section)
+  if(!paired)btn(box,alt?'改用 IP 地址':'改用主机名',async()=>{alt=!alt;version=0;await sync()},'alt')
+  if(paired&&state.ai.enabled)btn(box,'关闭 AI 连接',async()=>{await action('ai/access',{enable:false});modal.close()},'disable')
+  btn(box,paired?'解除配对':'刷新二维码',async()=>{if(!paired||confirm('解除配对并清空共享消息和文件？')){await action('reset');if(paired)modal.close()}},'reset')
+ }else if(paired)btn(box,'完成',()=>modal.close())
+}
+function showSettings(){settings();modal.showModal()}
+$('devices').onclick=showSettings;$('close').onclick=()=>modal.close()
+async function join(args){
+ const s=await api('join',{...args,device:navigator.userAgent.match(/iPhone|Android|iPad/)?.[0]})
+ key=localStorage.neo=s.key;$('digits').value='';modal.close();last='';await sync()
+}
+$('join').onsubmit=async e=>{e.preventDefault();try{await join({pin:$('digits').value})}catch(e){$('hint').textContent=e.message}}
+function message(label,text,mine=false,cls=''){
+ const m=el('div',null,'msg '+(mine?'mine ':'')+cls)
+ if(label&&!mine){const meta=el('div',null,'meta');meta.innerHTML=mark;meta.append(label);m.append(meta)}
+ if(text)m.append(text)
+ thread.append(m);return m
+}
+function buttons(m){const b=el('div',null,'actions');m.append(b);return b}
+function rich(m,text){
+ for(const [i,chunk] of text.split('```').entries()){
+  if(i%2){m.append(el('pre',chunk.replace(/^\w*\n/,'')));continue}
+  for(const part of chunk.split(/(\*\*[^*]+\*\*|`[^`]+`)/g)){
+   if(part.startsWith('**')&&part.endsWith('**'))m.append(el('strong',part.slice(2,-2)))
+   else if(part.startsWith('`')&&part.endsWith('`'))m.append(el('code',part.slice(1,-1)))
+   else m.append(part)
+  }
+ }
+}
+function attach(b,camera=false){
+ if(!admin&&camera)btn(b,'拍照',()=>$('photo').click(),null,'primary')
+ btn(b,'选择文件',()=>$('file').click())
+}
+async function webAction(text,control,app='Chrome'){
+ if(offline||sending||!state?.ai.enabled||state.ai.busy)return toast('请确认 Mac 已连接、AI 已开启且没有其他任务。')
+ sending=true;controls()
+ try{
+  await action('ai/ask',{text,control,route:{agent:'direct',device:'mac',app}})
+  down()
+ }catch(e){toast(e.message)}finally{sending=false;controls()}
+}
+const webConfirm=$('webConfirm')
+$('webCancel').onclick=()=>webConfirm.close()
+webConfirm.onclose=()=>{$('webValue').value='';$('webApply').onclick=null}
+function webPrompt(entry,item){
+ const fill=item.kind==='fill'
+ $('webHost').textContent=entry.host
+ $('webTarget').textContent=(fill?'填写':'点击')+'「'+item.label+'」'
+ $('webWarning').textContent=fill?'将替换框内文字。网站可能自动保存，局域网为明文传输，请勿填写隐私、密码或支付信息。':'网站可能立即执行操作。请在 Mac 核对当前页面，涉及付款、提交或发送请取消并在 Mac 操作。'
+ $('webValue').hidden=!fill
+ $('webApply').textContent=fill?'确认填写':'确认点击'
+ $('webApply').onclick=()=>{
+  if(fill&&!$('webValue').value.trim())return $('webValue').focus()
+  const control=fill?{id:item.id,value:$('webValue').value}:{id:item.id,confirm:true}
+  webConfirm.close()
+  webAction('网页控制',control)
+ }
+ webConfirm.showModal()
+ if(fill)$('webValue').focus()
+}
+function render(s){
+ thread.replaceChildren()
+ const events=[]
+ function at(t,fn){events.push({t:t||0,fn})}
+ for(const e of s.ai.history)at(e.time,()=>{
+  message('',e.text,true)
+  const m=message(e.via||'Neo',null)
+  if(e.attachment)m.append(el('div',e.attachment,'muted'))
+  const pending=e.permission&&(e.required||[e.permission]).some(id=>!s.rights[id])
+  if(e.steps&&(!e.permission||pending)){
+   const group=el('div',null,'steps')
+   for(const step of e.steps){
+    const row=el('div',null,'step '+step.status)
+    row.append(el('span',({waiting:'○',running:'◉',done:'✓',failed:'×',stopped:'■',skipped:'–'})[step.status]),el('span',step.title))
+    if(step.detail)row.append(el('small',step.detail))
+    group.append(row)
+   }
+   m.append(group)
+  }
+  if(e.permission&&!pending)m.append('已授权 · '+(e.required||[e.permission]).map(id=>s.labels[id]).join('、'))
+  else rich(m,e.answer||e.error||(e.steps?'正在执行计划…':e.via?.includes('网页规划')?'正在识别控件并规划…':e.via==='Neo · Mac'?'正在操作 Mac…':'正在思考…'))
+  if(e.planId&&e===s.ai.history.at(-1)){
+   const box=buttons(m)
+   const decide=async confirm=>{
+    await action('ai/plan',{id:e.planId,confirm})
+    down()
+   }
+   btn(box,'确认执行 '+e.steps.length+' 步',()=>decide(true),'planRun','primary')
+   btn(box,'取消',()=>decide(false),'planCancel')
+   m.append(el('small','计划有效至 '+new Date(e.until).toLocaleTimeString()+'。网站可能自动保存，勿填写敏感信息。','muted'))
+  }
+  if(e.controls&&e===s.ai.history.at(-1)&&s.rights.web&&s.rights.webControl){
+   if(e.host)m.append(el('div',e.host+' · 两分钟内有效','muted'))
+   const group=el('div',null,'webList')
+   for(const item of e.controls){
+    const b=btn(group,'',()=>webPrompt(e,item))
+    b.append(el('small',item.kind==='fill'?'填写':'点击'),el('span',item.label))
+   }
+   m.append(group)
+   const actions=buttons(m)
+   btn(actions,'AI 网页任务',()=>prepareTask(true),null,'primary')
+   btn(actions,'本地网页任务',()=>prepareTask(false))
+   btn(actions,'重新识别控件',()=>webAction('网页控制'))
+  }
+  if(pending&&admin){
+   btn(buttons(m),'允许并记住',async()=>{
+    if(e.required)await action('allowSteps',{time:e.time});else await permit(e.permission,true)
+    await action('ai/ask',{text:e.text,imageId:e.imageId,route:e.route})
+    down()
+   },null,'primary')
+  }
+  if(e.document)btn(buttons(m),'下载文稿 · TXT',()=>{
+   const a=el('a');a.download='Neo-'+e.time+'.txt'
+   a.href=URL.createObjectURL(new Blob([e.document],{type:'text/plain;charset=utf-8'}))
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+  },null,'primary')
+  if(e.error&&!e.steps&&e.via==='Neo · Mac')btn(buttons(m),'重试',()=>action('ai/ask',{text:e.text,route:e.route}))
+  if(e.iosRequest&&admin&&e===s.ai.history.at(-1)){
+   const box=buttons(m)
+   if(!s.receiverOnline){
+    m.append(el('p','已配对，无需重装。在 iPhone 的「快捷指令」中运行 Neo-WeChat，等接收器上线后再试。','muted'))
+    btn(box,'查看接收器状态',receiverPanel)
+   }
+   else btn(box,'再次请求打开微信',()=>action('ai/ask',{text:'打开手机微信',route:{device:'phone',agent:'direct'}}))
+  }
+  if(e.iosRequest&&!admin&&!s.receiverOnline&&e===s.ai.history.at(-1))runReceiver(buttons(m))
+  if(!admin&&e.socialURL&&Object.hasOwn(s.phoneSites||{},e.socialName)){
+   const allowed=s.phoneSites[e.socialName],url=new URL(e.socialURL)
+   if(url.protocol==='https:'&&[allowed.home,allowed.search].includes(url.hostname)){
+    const link=el('a','打开 '+e.socialName+' ↗','primary')
+    link.href=url.href;link.rel='noreferrer';link.target='_blank';buttons(m).append(link)
+   }
+  }
+  if(!admin&&e.socialName==='Muse'&&/^https:\/\/muse\.ai\/(chat|search|settings|memory|library)$/.test(e.socialURL)){
+   const box=buttons(m)
+   if(e.draft){
+    const field=el('textarea')
+    field.readOnly=true;field.value=e.draft;field.setAttribute('aria-label','Muse 草稿')
+    field.style.cssText='width:100%;min-height:80px;padding:10px;border:1px solid var(--line);border-radius:12px'
+    m.insertBefore(field,box)
+    btn(box,'复制草稿',()=>{
+     field.focus();field.select();field.setSelectionRange(0,field.value.length)
+     try{if(document.execCommand('copy'))return toast('已复制，请到 Muse 粘贴')}catch{}
+     toast('请长按选中的草稿，选择复制')
+    })
+   }
+   const link=el('a','打开 Muse ↗','primary')
+   link.href=e.socialURL;link.rel='noreferrer';link.target='_blank';box.append(link)
+  }
+  if(!admin&&e.socialURL&&/^https:\/\/(?:www\.douyin\.com|x\.com)\//.test(e.socialURL)){
+   const link=el('a','打开 '+e.socialName+' ↗','primary')
+   link.href=e.socialURL;link.rel='noreferrer';link.target='_blank';buttons(m).append(link)
+  }
+  if(e.action==='wechat'&&!admin){const link=el('a','打开微信 ↗','primary');link.href='weixin://';buttons(m).append(link)}
+  if(e.action==='photos'&&!admin)btn(buttons(m),'选择照片',()=>$('album').click(),null,'primary')
+  if(e.action==='camera'||e.action==='file'){
+   if(admin&&e.via==='Neo · 手机')m.append(el('div',s.online?'已发到手机':'等待手机上线','muted'))
+   else attach(buttons(m),true)
+  }
+ })
+ const t=s.task
+ if(t)at(t.time,()=>{
+  const m=message('来自 Mac',t.text,false,'item')
+  if(t.reply)m.append(el('div','手机已回复 · '+t.reply,'muted'))
+  else if(admin)m.append(el('div','等待手机确认','muted'))
+  else{
+   const b=buttons(m)
+   if(/拍照|文件|图片/.test(t.text))attach(b,true)
+   for(const [id,reply] of [['no','拒绝'],['yes','确认收到']])btn(b,reply,()=>action('reply',{id:t.id,reply}),id,id==='yes'?'primary':'')
+  }
+ })
+ for(const f of s.files)at(f.time,()=>{
+  const m=message(f.from+' · '+Math.ceil(f.size/1024)+' KB',f.name,false,'item'),b=buttons(m)
+  btn(b,'下载',async()=>{const blob=await api('download',{id:f.id}),a=el('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)})
+  if(f.image&&s.ai.enabled)btn(b,'分析图片',()=>action('ai/ask',{text:'请描述这张图片并提取主要信息',imageId:f.id}))
+  if(admin&&f.image&&!s.rights.images)btn(b,'始终允许 AI 读取已传图片',()=>permit('images',true))
+  if(admin&&f.image&&!s.rights.images)btn(b,f.allowed?'撤销 AI 授权':'允许 AI 读取一次',()=>{if(f.allowed||confirm('允许下一个本机 MCP 客户端读取一次？图片可能被发送给模型服务商。'))return action('grant',{id:f.id,accept:!f.allowed})})
+  if(admin||f.from==='手机')btn(b,'移除',()=>{if(confirm('从两端移除此文件？'))return action('remove',{id:f.id})})
+ })
+ const n=s.note
+ if(n)at(n.time,()=>{
+  const m=message('保存到 Mac · 便签',n.text,false,'item')
+  if(n.result||!admin)m.append(el('div',n.result||'等待 Mac 确认','muted'))
+  else{const b=buttons(m);for(const accept of [false,true])btn(b,accept?'确认保存':'拒绝',()=>action('decide',{id:n.id,accept}),accept?'approve':'reject',accept?'primary':'')}
+ })
+ events.sort((a,b)=>a.t-b.t).forEach(e=>e.fn())
+ if(!s.ai.enabled){
+  const m=message('Neo',admin?'已配对。允许这台手机持续使用你的 Codex 账号提问吗？配对和授权会保留到你主动撤销。':'已连接。请在 Mac 的对话里开启 AI，或点「＋」传文件。')
+  if(admin)btn(buttons(m),'开启 AI 连接',()=>action('ai/access',{enable:true}),'access','primary')
+ }
+ $('welcome').hidden=!!thread.childElementCount
+ document.querySelector('main').classList.toggle('empty',!thread.childElementCount)
+}
+function setMode(value){
+ mode=value;q.maxLength=mode==='chat'?2000:mode==='note'?1000:300
+ $('mode').textContent=mode==='chat'?'Codex':mode==='note'?'保存便签 · 取消 ×':'发给手机 · 取消 ×'
+ $('mode').style.cursor=mode==='chat'?'default':'pointer';controls()
+}
+$('mode').onclick=()=>setMode('chat')
+function controls(){
+ refreshChoices()
+ const busy=state?.ai.busy&&mode==='chat'
+ q.disabled=offline||!state||(mode==='chat'&&!state.ai.enabled)
+ q.placeholder=mode==='note'?'写下要保存在 Mac 的文字':mode==='request'?'给手机发送一条确认请求':q.disabled?'等待连接…':describe()?describe()+' · 点击发送':route.agent==='direct'?'输入设备指令，例如打开计算器':route.agent==='codex'?'向 Codex 提问':'给 Neo 发消息'
+ const send=$('submitAI')
+ send.disabled=offline||sending||(!busy&&(q.disabled||(!q.value.trim()&&!(mode==='chat'&&describe()))))
+ send.innerHTML=busy?'<span style="font-size:15px">■</span>':icon('M12 20V4M5 11l7-7 7 7')
+ send.setAttribute('aria-label',busy?'停止回答':'发送')
+}
+function prepareTask(model){
+ const prefix=model?'AI 网页任务：':'网页任务：'
+ const sample=model?'把产品名称填为轻风，产品亮点填为轻便静音，然后点击生成预览':'产品名称=轻风；产品亮点=轻便静音；点击生成预览'
+ const draft=q.value.trim()
+ Object.assign(route,{agent:'auto',device:'mac',app:'Chrome'})
+ setMode('chat');q.value=prefix+(draft||sample);resize();q.focus()
+ q.setSelectionRange(draft?q.value.length:prefix.length,q.value.length)
+}
+$('remote').onclick=()=>{
+ const dlg=$('picker'),box=$('choicesList')
+ $('menu').hidden=true
+ $('pickerTitle').textContent='控制 Mac'
+ box.replaceChildren()
+ const group=text=>box.append(el('div',text,'group'))
+ const grid=()=>{const n=el('div',null,'remoteGrid');box.append(n);return n}
+ const available=Object.keys(state.labels).filter(id=>state.labels[id].startsWith('启动'))
+ const ready=available.filter(id=>state.rights[id])
+ group(!state.ai.enabled?'请在 Mac 开启 AI 连接':state.ai.busy?'Mac 正在执行任务':'轻点直接启动 · 已授权 '+ready.length+' 个应用')
+ const apps=grid()
+ for(const name of ready){
+  const b=btn(apps,name,async()=>{
+   if(sending||offline||state.ai.busy||!state.ai.enabled)return
+   dlg.close();sending=true;controls()
+   try{await action('ai/ask',{text:'打开'+name,route:{device:'mac',agent:'direct',app:name}});down()}
+   finally{sending=false;controls()}
+  })
+  b.disabled=offline||!state.ai.enabled||state.ai.busy
+ }
+ group('访达与地图')
+ const nativeGrid=grid()
+ for(const name of ['下载','桌面','文稿','图片','影片','音乐'])btn(nativeGrid,name+'文件夹',()=>{dlg.close();return webAction('打开'+name+'文件夹',undefined,'')})
+ btn(nativeGrid,'地图搜索',()=>{dlg.close();Object.assign(route,{agent:'direct',device:'mac',app:'地图'});setMode('chat');q.value='在地图搜'+q.value;resize();q.focus()})
+ btn(nativeGrid,'网页转文稿',()=>{dlg.close();return webAction('当前网页保存为文稿')})
+ group('操作独立 Chrome 窗口')
+ const webGrid=grid()
+ for(const label of ['查看网页控件','打开练习页'])btn(webGrid,label,()=>{dlg.close();return webAction(label)})
+ for(const model of [true,false])btn(webGrid,model?'AI 网页任务':'本地网页任务',()=>{dlg.close();prepareTask(model)})
+ group('填写指令后发送')
+ const tasks=grid()
+ for(const [title,prefix] of [['网页搜索','网页搜索：'],['保存文稿','新建文稿：'],['选择微信会话','在 Mac 微信查找'],['竞品调研','调研：']]){
+  btn(tasks,title,()=>{
+   dlg.close();Object.assign(route,{agent:'direct',device:'mac',app:''});setMode('chat')
+   q.value=prefix+q.value;resize();q.focus()
+  })
+ }
+ const locked=available.filter(id=>!state.rights[id])
+ if(locked.length){
+  group('在 Mac 的「设备 → 管理长期授权」中开启')
+  box.append(el('p',locked.join('、'),'muted'))
+ }
+ dlg.showModal();box.scrollTop=0
+}
+function gatewaySummary(){
+ const dlg=$('picker'),box=$('choicesList'),g=state.gateway
+ $('pickerTitle').textContent='网关状态'
+ box.replaceChildren()
+ const info=el('div')
+ info.style.cssText='padding:0 14px 14px'
+ const active=Object.keys(state.labels).filter(k=>state.labels[k].startsWith('启动')&&state.rights[k]).length
+ info.append(el('p','本机网关'+(g.enabled?'已开启':'已暂停')+' · 已启用 '+g.active+' / '+g.total+' 个客户端'),
+  el('p','Mac 已授权启动 '+active+' 个应用。'+(state.ai.enabled?'':'设备操作已停用，请在 Mac 打开 AI 连接。')),
+  el('p',!g.enabled?'暂停期间不接受新的网关请求。':!g.total?'在 Mac 的 Gateway 面板添加客户端，再将配置导入你使用的 AI。':'客户端启用状态仅表示允许请求。请在 AI 中调用 neo_discover 核对可用目标。','muted'))
+ if(admin){
+  const link=el('a','管理 Gateway','primary');link.href='/gateway';info.append(link)
+ }
+ box.append(info);dlg.showModal()
+}
+$('plus').onclick=()=>{
+ const box=$('menu');box.hidden=!box.hidden;if(box.hidden)return
+ box.replaceChildren()
+ function option(label,fn,id){btn(box,label,()=>{box.hidden=true;return fn()},id)}
+ option('AI 网页任务',()=>prepareTask(true))
+ option('本地网页任务',()=>prepareTask(false))
+ option('网关状态',gatewaySummary)
+ option('查看网页控件',()=>webAction('网页控制'))
+ option('打开网页练习页',()=>webAction('打开练习页'))
+ if(!admin||state?.device)option('微信接收器',receiverPanel)
+ option('分析 Mac 图库照片',()=>{Object.assign(route,{agent:'auto',device:'mac',app:''});setMode('chat');q.value='帮我分析 Mac 图库最新一张照片';resize();q.focus()})
+ option('网页总结并保存',()=>{Object.assign(route,{agent:'auto',device:'mac',app:''});setMode('chat');q.value='打开 example.com，总结网页，保存为文稿，在访达中显示文件';resize();q.focus();q.setSelectionRange(3,14)})
+ function template(label,app,prefix,sample){
+  option(label,()=>{
+   Object.assign(route,{agent:'direct',device:'mac',app})
+   setMode('chat')
+   const draft=q.value.trim()
+   q.value=prefix+(draft||sample);resize();q.focus()
+   q.setSelectionRange(draft?q.value.length:prefix.length,q.value.length)
+  })
+ }
+ if(!admin||state?.device)option('准备 Muse 草稿',()=>{
+  Object.assign(route,{agent:'direct',device:'phone',app:'Muse'});setMode('chat');resize();q.focus()
+ })
+ template('竞品调研并保存','','调研：','便携咖啡机')
+ template('在 B 站搜索','Chrome','在B站搜','露营装备')
+ template('在 YouTube 搜索','Chrome','在YouTube搜','露营装备')
+ template('在 Mac 保存文稿','文本编辑','新建文稿：','明天下午三点确认样品。')
+ template('网页搜索','Chrome','网页搜索：','露营装备')
+ template('打开网站','Chrome','打开网站：','example.com')
+ option('打开微信会话',()=>{Object.assign(route,{agent:'direct',device:'mac',app:'微信'});setMode('chat');q.value='在 Mac 微信打开与文件传输助手的聊天';resize();q.focus();q.setSelectionRange(q.value.indexOf('文件传输助手'),q.value.indexOf('的聊天'))})
+ if(admin&&!state?.device)option('连接手机',showSettings)
+ else{
+  option('传输文件',()=>$('file').click(),'pick')
+  if(!admin)option('拍照',()=>$('photo').click(),'snap')
+  option(admin?'向手机发请求':'保存便签到 Mac',()=>{setMode(admin?'request':'note');q.focus()},'switchMode')
+ }
+}
+document.addEventListener('click',e=>{if(!e.target.closest('#plus,#menu'))$('menu').hidden=true})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('menu').hidden=true;setMode('chat')}})
+function resize(){q.style.height='auto';q.style.height=q.scrollHeight+'px';controls()}
+q.oninput=resize
+q.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229&&admin){e.preventDefault();if(!state.ai.busy)$('ask').requestSubmit()}}
+$('ask').onsubmit=async e=>{
+ e.preventDefault()
+ if(sending||offline)return
+ const text=q.value.trim()||(mode==='chat'?describe():'')
+ if(mode==='chat'&&state.ai.busy){try{await action('ai/stop')}catch(e){toast(e.message)}return}
+ if(!text||q.disabled)return
+ if(mode==='chat'&&!route.app&&route.agent!=='codex'&&/^(?:查看)?(?:网关|Gateway)\s*状态[？?]?$/i.test(text)){
+  q.value='';resize();gatewaySummary();return
+ }
+ sending=true;controls()
+ try{
+  await action(mode==='chat'?'ai/ask':mode==='note'?'note':'request',{text,route:{...route}})
+  if(q.value.trim()===text)q.value=''
+  route.app=''
+  setMode('chat');down()
+ }catch(e){toast(e.message)}finally{sending=false;resize()}
+}
+$('clearAI').onclick=async()=>{if(state?.ai.history.length&&confirm('清空当前 AI 对话？文件和便签会保留。'))try{await action('ai/clear')}catch(e){toast(e.message)}}
+for(const input of [$('file'),$('album'),$('photo')])input.onchange=async()=>{
+ const files=Array.from(input.files);input.value=''
+ if(!files.length)return
+ const allowed=state?.rights.images
+ if(!allowed&&!confirm('传输 '+files.length+' 个文件到另一端？'))return
+ let count=0
+ try{
+  for(const f of files){
+   toast('正在传输 '+(count+1)+' / '+files.length)
+   await api('upload',{},f);count++
+  }
+  toast('已传输 '+count+' 个文件')
+ }catch(e){toast('已传 '+count+' 个。'+e.message)}
+ finally{await sync();down()}
+}
+async function poll(){
+ try{if(admin||key)await sync()}
+ catch(e){
+  offline=true;controls();$('devices').textContent='连接中断';$('tips').textContent='正在重连，请确认 Mac 已唤醒、Neo 正在运行且连接同一 Wi-Fi。'
+  if(!admin&&e.message.includes('连接无效')){
+   webConfirm.close();$('picker').close();route.device='auto';route.app=''
+   $('digits').value='';localStorage.removeItem('neo');key=null;thread.replaceChildren();q.value='';state=null;last=''
+   if(!home.open)showSettings()
+  }
+ }
+ setTimeout(poll,1200)
+}
+async function start(){
+ controls()
+ if(!admin){
+  const code=location.hash.slice(1)
+  if(code==='home'){
+   history.replaceState(null,'','/')
+   if(!standalone)await homeGuide()
+  }else if(code){history.replaceState(null,'','/');try{await join({code})}catch{}}
+  if(!key&&!modal.open&&!home.open)showSettings()
+ }
+ await poll()
+ if(admin&&location.hash==='#home')await homeGuide()
+ if(admin&&location.hash==='#ios'&&state?.device)receiverPanel()
+ if(admin&&location.hash==='#pair'&&!state?.device)showSettings()
+}
+start()
+</script></html>

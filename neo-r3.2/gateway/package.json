@@ -1,0 +1,48 @@
+{
+  "name": "neo",
+  "version": "0.30.0",
+  "main": "server.mjs",
+  "scripts": {
+    "test": "./verify.command",
+    "test:resources-remote": "NEO_TEST_RESOURCE=1 NEO_REMEMBER_TEST=1 NEO_TEST_PROVIDER=muse npm run test:mcp-remote",
+    "test:project": "node project-status-test.mjs && node project-jobs-test.mjs && node project-fixture-test.mjs && node project-suite-test.mjs",
+    "test:resources": "node resource-test.mjs && NEO_TEST=resource-live-test.mjs ./verify.command",
+    "test:agent-kit": "node agent-kit/test.mjs && NEO_TEST=../agent-kit/live-test.mjs ./verify.command",
+    "test:connect-ui": "NEO_TEST=connect-ui-test.mjs ./verify.command",
+    "test:mcp-remote": "NEO_TEST=mcp-remote-test.mjs ./verify.command",
+    "test:grants": "node grants-test.mjs && npm run test:mcp-remote && NEO_TEST_CONFIDENTIAL=1 npm run test:mcp-remote",
+    "test:receipts": "node receipts-test.mjs && node review-test.mjs && node mobile-task-test.mjs",
+    "test:connect": "NEO_TEST=connect-test.mjs ./verify.command",
+    "test:remote": "NEO_TEST=remote-test.mjs ./verify.command",
+    "test:gateway-ui": "NEO_TEST=gateway-ui-test.mjs ./verify.command",
+    "test:gateway": "NEO_TEST=gateway-test.mjs ./verify.command",
+    "test:plan": "NEO_TEST=plan-test.mjs ./verify.command",
+    "test:home": "NEO_TEST=home-test.mjs ./verify.command",
+    "test:phone-controls": "mkdir -p .scratch && node phone-controls-test.mjs",
+    "test:ai-plan": "node ai-plan-test.mjs && node receipts-test.mjs",
+    "test:ettune": "node grants-test.mjs && NEO_REMEMBER_TEST=1 NEO_TEST_PROVIDER=muse NEO_TEST_CONFIDENTIAL=1 npm run test:mcp-remote",
+    "test:flow": "node agent-flow-test.mjs && node agent-flow-web-test.mjs",
+    "test:apps": "node app-connectors-test.mjs && npm run test:ai-plan && npm run test:phone-controls",
+    "test:protocol": "node connectors/recipe-test.mjs && node connectors/protocol-test.mjs && node connectors/queue-test.mjs && node connectors/process-recovery-test.mjs",
+    "test:connectors": "npm run test:protocol && node connectors/directory-test.mjs && node connectors/test.mjs && node connectors/build.mjs && node connectors/demo-test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "jose": "6.3.1",
+    "qrcode": "^1.5.4",
+    "quickjs-emscripten": "0.32.0",
+    "saxes": "6.0.0",
+    "undici": "7.30.5",
+    "yauzl": "3.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "playwright-core": "^1.66.1",
+    "pngjs": "^7.0.0"
+  }
+}

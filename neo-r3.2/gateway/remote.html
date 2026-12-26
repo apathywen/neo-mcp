@@ -1,0 +1,1340 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Neo · 远程</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(500px,92%);padding:5vh 0;background:#f3f7f5;color:#1a3029;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:9px}b{font:700 30px Arial;letter-spacing:-1.5px;color:#08775b}
+small{color:#5a7469;display:block;font-size:13px}h1{margin:0;font-size:24px}p{margin:6px 0 18px}section,form{background:white;border:1px solid #deebe4;border-radius:22px;margin:18px 0;padding:21px}
+label{display:block;margin:12px 0}input,select,textarea,button{font:inherit;font-size:16px;border:1px solid #cddbd4;padding:11px 13px;border-radius:12px;background:#fff;color:inherit;width:100%;margin:4px 0}
+button{border:0;cursor:pointer;background:#08775b;color:white;font-weight:540}button:disabled{opacity:.52}
+button.alt{background:#ecf4ef;color:#106043;font-size:14px;width:auto}#user{overflow-wrap:anywhere}
+#quota{background:linear-gradient(125deg,#123d32,#08765b);color:white;border:none}#quota small{color:#d9f3e7}
+progress{width:100%;accent-color:#66e5b9;height:10px;margin:14px 0}
+#message{white-space:pre-wrap;overflow-wrap:anywhere;color:#195644;border-left:3px solid #159673;padding:8px 14px;background:#e5f3ec;margin-top:14px;max-height:45vh;overflow:auto}
+#message:empty{display:none}#message.error{color:#993b24;background:#fff4ef;border-color:#b24930}
+[hidden]{display:none!important}
+#receipts{margin-top:14px}
+#receipts h2{font-size:16px;margin:0}
+#receipts p{margin:0 0 6px;color:#546c64;font-size:12px}
+#receipts article{padding:10px 0;border-top:1px solid #e1eae6}
+#receipts strong{font-size:15px}
+#receipts span{color:#08775b;font-size:14px}
+#receipts span.unknown{color:#993b24}
+#auth .row button{white-space:nowrap}
+#auth .row input{min-width:0}
+#auth small{margin-bottom:12px}
+#approval label{display:flex;align-items:center;gap:10px}
+#auth input[type=checkbox],#scan input[type=checkbox],#approval input[type=checkbox]{width:18px;height:18px;accent-color:#08775b}
+#approval small,#connected small{overflow-wrap:anywhere}
+#approval h1,#connected h2{font-size:18px;margin:0 0 10px}
+#approval .row{margin-top:16px}
+#connected article{border-top:1px solid #e1eae6;padding:10px 0}
+#connected button{margin-top:6px}
+#live h2{font-size:17px;margin:0}
+#live a{color:#08664f;font-weight:600;text-decoration:none;display:inline-block;padding:10px 0}
+#live article{padding:10px 0;border-top:1px solid #deebe4;margin-top:10px;overflow-wrap:anywhere}
+#live article:last-child{padding-bottom:0}
+#card{background:#f0f8f5;padding:14px;border-radius:14px;margin-top:12px}
+#draftText{white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto}
+#live button{margin-top:8px}
+#live details{margin-top:10px;font-size:14px}
+#live summary{cursor:pointer}
+#live small{overflow-wrap:anywhere}
+#live .row{flex-wrap:wrap}
+body{padding:20px 0 50px}
+#actions{padding:18px;margin:12px 0}
+#receiverSetup{margin:6px 0;color:#36594d;font-size:14px}
+#receiverSetup summary{cursor:pointer;padding:6px 0}
+#receiverName{flex:1;min-width:0}
+#registerReceiver{width:auto}
+#receiverLabel{overflow-wrap:anywhere}
+#actions h2{font-size:16px;margin:10px 0}
+#actions .link{background:transparent;color:#08775b;font-size:14px;width:auto;padding:8px}
+#syncState{color:#067459}
+#commandBar{margin-top:14px;display:flex;align-items:flex-end;gap:7px;background:#f6f9f8;border:1px solid #cbded6;border-radius:17px;padding:9px}
+#commandBar textarea{flex:1;min-width:0;background:none;padding:4px;border:0;resize:vertical;margin:0}
+#prepare{padding:8px 12px;font-size:14px;margin:0;width:auto}
+#examples,#follow{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+#examples button,#follow button{margin:0;font-size:13px;padding:7px 10px}
+#apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#apps button{margin:0;color:#143e34;background:#eff6f2;font-size:14px;padding:11px 3px;overflow-wrap:anywhere;line-height:1.3;min-height:52px}
+#apps button:active{background:#cfeadf}
+#apps button span{display:block;color:#08775b;font-size:12px;font-weight:700;letter-spacing:.5px;margin-bottom:6px}
+#preview{margin-top:10px;border:1px solid #badbcb;background:#f3faf6;border-radius:14px;padding:12px;overflow-wrap:anywhere;white-space:pre-wrap;max-height:45vh;overflow:auto}
+#manual,#blocked{margin-top:15px;padding-top:9px;border-top:1px solid #e1ebe5}
+#blocked summary{font-size:14px;color:#47665b;cursor:pointer}
+#reasons p{margin:9px 0;font-size:13px;overflow-wrap:anywhere}
+.privacy{font-size:12px;margin-top:10px}
+#who{overflow-wrap:anywhere;font-size:17px}
+#quota{padding:13px 18px}
+#hint{margin:6px 0}
+#feedback{scroll-margin-top:20px}
+#actions [inert]{opacity:.55;pointer-events:none}
+#actions[aria-busy=true] #syncState{color:#83532c}
+#action,#target{max-width:100%}
+#scopeBar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:12px 0;padding:8px;border-radius:14px;background:#edf6f2}
+#scopeBar button{width:auto;padding:9px 12px;min-height:40px;margin:0;font-size:14px;color:#116249;background:white;border:1px solid #c3ded3;border-radius:10px;cursor:pointer}
+#scopeBar #selectAll{color:white;background:#08775b;border-color:#08775b}
+#scopeBar button:disabled{opacity:.5;cursor:default}
+#scopeCount{margin-left:auto;color:#245c49;font-size:13px;font-variant-numeric:tabular-nums}
+#browserKeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#browserKeys button{margin:0;padding:10px 2px;font-size:14px;width:100%;background:#eff5fa;color:#244969}
+#browserKeys button:active{background:#dcecf7}
+#browserBox{padding-top:10px;margin-top:16px;border-top:1px solid #e1ebe5}
+#browserBox small,#appStatus{font-size:12px;margin:6px 0}
+#apps .foreground{background:#08775b;color:white}
+#apps .foreground span{color:#defff4}
+#apps .closed span{color:#768981}
+#progress{margin:10px 0 0;font-size:13px;color:#356453;font-variant-numeric:tabular-nums}
+#progress:not(:empty){padding:7px 10px;border-radius:8px;background:#eef7f2}
+#apps button span{margin:4px 0 0}
+#shortcuts .row{gap:4px;flex-wrap:wrap}
+#shortcuts .link{padding:8px 5px}
+#message{scroll-margin:18px}
+#lastResult{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:13px;margin:9px 0;padding:9px 11px;background:#eff6f2;border-radius:10px}
+#lastResult button{font-size:13px;white-space:nowrap}
+#personal{border-block:1px solid #dce9e3;padding:10px 0 16px;margin:16px 0}
+#personalTabs,.keys,#fileRows>div{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:center}
+#personal button{width:auto;min-height:42px;font-size:14px;padding:8px 10px;margin:0;flex:1 0 auto}
+#personalTabs button{background:#eef4f1;color:#305547;padding:8px 6px}
+#personalTabs button[aria-pressed=true]{background:#103e33;color:white}
+#personal #clearPrivate{flex:none}
+#fileRows span{flex:1 1 45%;overflow-wrap:anywhere}
+#reader{margin:15px 0!important;border:1px solid #cde0d8;scroll-margin-top:12px}
+#reader nav{margin:12px 0;position:sticky;top:0;z-index:1;background:white;padding:6px 0}#reader button{font-size:14px;padding:9px 12px;max-width:100%;white-space:normal}
+#reader article{overflow:auto}#reader img{max-width:none}
+#reader input{width:100%;margin-top:12px}#reader>div>button{display:block;text-align:left;width:100%;margin-top:10px;color:#086047}
+#reader{background:white;color:#172622;padding:14px;border-radius:14px;overflow-wrap:anywhere;margin:10px 0}#reader img{width:100%}#reader article{white-space:pre-wrap;line-height:1.85;font-size:18px}#reader nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#shot{width:100%;border-radius:10px}
+#receipt{font-size:14px;color:#145846}
+#actions{border:0;box-shadow:0 6px 32px #14413409}
+#commandBar{background:white;border:1px solid #a6cabe;box-shadow:0 3px 12px #0c57320b;padding:12px}
+#commandBar:focus-within{border-color:#08775b;box-shadow:0 0 0 3px #08775b12}
+#commandBar textarea{outline:none;line-height:1.5}
+#prepare{min-width:56px;min-height:44px}
+#personalTools,#advanced{border-top:1px solid #e0ebe6;margin-top:14px;padding-top:12px}
+#personalTools summary,#advanced>summary{cursor:pointer;font-size:15px;color:#36594d}
+#personal{border:0;padding:0;margin:10px 0}
+#utterance{margin:12px 0 0 auto;width:fit-content;max-width:90%;overflow-wrap:anywhere;color:white;background:#12634f;padding:8px 13px;border-radius:16px 16px 4px 16px}
+#utterance:empty{display:none}
+#quota{background:transparent;border:none;color:#47695e;padding:0 10px;margin:0}
+#quota h1{font-size:14px}#quota small{color:#5a7469}#meter{display:none}
+#live{margin-top:14px}#live h2{font-size:16px}
+#guide{margin-top:10px;line-height:1.55}
+#wx{margin-top:14px;border-top:1px solid #e0ebe6;padding-top:12px;font-size:15px;color:#36594d}
+#wx summary{cursor:pointer}#wx small{margin:9px 0}#wxRows{max-height:220px;overflow:auto}
+#wxRows button{background:#edf5f0;text-align:left;color:#164638}
+#wx *{overflow-wrap:anywhere}#wxCheck{background:#824119}#wxClear{white-space:nowrap}
+#probe{background:#edf7f1;padding:14px;border-radius:14px;margin:8px 0}
+#probe small{margin:6px 0}#probe button{background:white;margin:6px 6px 0 0}
+#mobileTask{padding:14px;background:#eaf5ef;border:1px solid #b8dcca;border-radius:16px;margin:10px 0}
+#mobileTask small{margin:6px 0}#mobileTask a,#mobileTask button{display:inline-block;width:auto;margin:5px 7px 0 0;padding:8px 14px;border-radius:12px}
+#mobileTask a{background:#08775b;color:white;text-decoration:none}#mobileTask button{background:white}
+</style>
+<header><b>neo</b><small id="network"></small></header>
+<section hidden id="scan"><h1>登录 Neo</h1><p>仅在你刚刚从自己的 Mac 扫码时继续。已记住的设备会保持登录。登录会恢复该账号未撤销且仍有效的 AI 授权。</p><label><input type="checkbox" id="rememberScan"> 在这台私人设备上保持登录</label><button id="acceptScan">确认登录</button><button id="usePassword" class="alt">改用密码</button></section>
+<form hidden id="auth"  method="post" autocomplete="on">
+<h1 id="title">账号登录</h1><p id="intro"></p>
+<label>用户名<input required name="username" id="user" spellcheck="false" autocorrect="off" maxlength="32" minlength="2" autocomplete="username" autocapitalize="off" placeholder="2 至 32 个字母、数字或汉字"></label>
+<label for="password">密码</label><div class="row"><input required name="password" type="password" id="password" minlength="12" maxlength="128" autocomplete="current-password" placeholder="至少 12 个字符"><button type="button" class="alt" id="reveal" aria-controls="password" aria-pressed="false">显示</button></div>
+<div id="rememberBox" hidden><label><input type="checkbox" id="remember"> 在这台私人设备上保持登录</label>
+<small>仅限个人设备。最多记住 8 台，连续一年未使用需重新登录。登录会恢复该账号仍有效的 AI 授权。</small></div>
+<button id="login">登录</button></form>
+<section id="approval" hidden>
+<h1>允许 AI 连接 Neo？</h1>
+<small id="callback"></small><p id="owner"></p>
+<p>只确认你刚才发起的连接。默认只读，可查询本账号的应用、设备状态和可用操作。勾选后 AI 可在授权范围内执行，无需逐次确认。全选可能包括读取网页和选择微信会话，后者可能标记已读。</p>
+<div id="scopeBar" role="group" aria-label="批量选择操作">
+<button type="button" id="selectAll" aria-controls="agentActions">全选</button>
+<button type="button" id="clearAll" aria-controls="agentActions">全部取消</button>
+<small id="scopeCount" aria-live="polite"></small></div>
+<div id="agentActions"></div>
+<label><input type="checkbox" id="persistent"> 记住此 AI 的所选权限，直到我撤销</label><small>未勾选时授权 24 小时。退出 Ettune 将暂停全部远程 AI，重新登录恢复有效授权。可随时撤销。操作会消耗本账号额度，执行结果会返回给 AI。中转服务可以读取请求和结果。</small>
+<div class="row"><button class="alt" id="reject">拒绝</button><button id="approve">允许只读</button></div>
+</section>
+<div id="message" role="status"></div>
+<div id="desk" hidden>
+<form id="actions" method="post">
+<div class="row"><h1>想让 Mac 做什么？</h1><button class="alt" type="button" id="refresh">刷新</button></div>
+<div class="row"><small id="syncState"></small><button class="link" type="button" id="testLink">双向测试</button></div>
+<details id="receiverSetup" hidden><summary>登记这台接收设备</summary>
+<small id="receiverHelp"></small>
+<div class="row"><input id="receiverName" aria-label="接收设备名称" maxlength="24" placeholder="例如 我的 iPhone"><button type="button" id="registerReceiver">登记</button></div></details>
+<small id="receiverLabel"></small>
+<button type="button" class="alt" id="receiveMac"  hidden>接收 Mac 任务</button>
+<button type="button" class="alt" id="receiveMuse" hidden>接收 Mac 和 Muse 任务</button>
+<small id="mobileHint"></small><div id="mobileTask" role="status" hidden></div>
+<section id="probe" role="status" hidden></section>
+<div id="lastResult" hidden><span id="recentText"></span><button type="button" class="link" id="jumpLog">看记录</button></div>
+<div id="commandBar"><textarea rows="2" maxlength="1600" id="command" placeholder="打开微信，或输入「在 GitHub 搜索 Swift」" aria-label="中文指令"></textarea>
+<button type="button" id="prepare">发送</button></div>
+<div id="examples"></div>
+<small id="guide">启动应用直接执行。组合、搜索和敏感读取先确认。内容经过云中转。</small>
+<div id="utterance"></div>
+<div id="preview" hidden><strong id="summary"></strong><small id="cost"></small>
+<div class="row"><button type="button" id="cancelPlan" class="alt">取消</button><button type="button" id="confirmPlan">确认执行</button></div></div>
+<section id="reader" aria-label="远程阅读" hidden></section>
+<div id="feedback"><small id="progress" role="status"></small><div id="follow"></div></div>
+<details id="wx">
+<summary>微信 · 查记录与拟回复</summary>
+<small id="wxHint">粘贴的内容只在此页处理。按行查找，最多显示最后 50 条。切到后台或闲置 3 分钟后清空。</small>
+<textarea id="wxSource" maxlength="60000" rows="4" autocomplete="off" spellcheck="false" placeholder="在这里粘贴聊天记录，或一条需要回复的消息" aria-label="聊天记录"></textarea>
+<input id="wxQuery" type="text" maxlength="80" autocomplete="off" placeholder="关键词，可用空格分隔" aria-label="微信记录关键词">
+<div class="row"><button type="button" id="wxFind">查粘贴内容</button><button type="button" id="wxClear" class="alt">清空</button></div>
+<div id="wxRemote" hidden>
+<small>把 Mac 微信当前聊天放在前台。只查可见文字，匹配行经过云中转。</small>
+<button type="button" id="wxFetch">查 Mac 微信可见记录</button>
+<input id="wxContact" type="text" placeholder="完整联系人备注名" maxlength="48" autocomplete="off">
+<small>仅对已在 Mac 开启的规则生效。首次检查不发，后续检查只看最后一条新消息。请确保是单人会话且备注唯一。</small>
+<button type="button" id="wxCheck">检查并按规则回复</button></div>
+<div id="wxStatus"  role="status"></div><div id="wxRows"></div>
+<div id="wxEdit" hidden>
+<small id="wxOriginal"></small>
+<label>回复草稿<textarea rows="3" autocomplete="off" spellcheck="false" id="wxDraft" maxlength="1000"></textarea></label>
+<small id="wxTip"></small>
+<button type="button" id="wxCopy">复制草稿</button>
+</div>
+</details>
+<details id="personalTools" hidden><summary>个人控制 · 音量、窗口、文件等</summary><section id="personal" hidden>
+<div class="row"><h2>个人控制</h2><button type="button" class="link" id="clearPrivate">清空显示</button></div>
+<div id="personalTabs"></div>
+<div data-panel="volume" hidden>
+<label>目标音量 <output id="pct">30%</output><input id="level" type="range" min="0" max="100" value="30"></label>
+<div class="keys"></div></div>
+<div data-panel="windows" hidden><small>先在下方启动应用。分屏需要 Mac 辅助功能权限。</small><select id="winApp" aria-label="窗口应用"></select><div class="keys"></div></div>
+<div data-panel="files" hidden><small>点「查文件」后可用 Mac 阅读 PDF、图片、文本和 Office 文字。仅限本账号交换目录 · 单个 ≤ 1 MB · 经云中转</small>
+<input type="file" id="pick" aria-label="选择文件" accept=".txt,.md,.json,.csv,.pdf,.jpg,.jpeg,.png,.webp,.heic,.docx,.xlsx,.pptx">
+<div class="keys"></div><div id="fileRows"></div></div>
+<div data-panel="clipboard" hidden><small>仅纯文本，最多 16 KB。请勿传送密码。</small><textarea id="clipText" rows="3" autocomplete="off" spellcheck="false" aria-label="剪贴板文本" placeholder="输入或粘贴文本"></textarea><div class="keys"></div></div>
+<div data-panel="screen" hidden><div class="keys"></div><img id="shot" hidden alt="Mac 主屏截图"></div>
+<p id="receipt" role="status"></p>
+<small>点按操作才读取，内容经过云中转。截图和剪贴板回传内容在 60 秒后或切到后台时清空。测试期不计次数。</small>
+</section>
+</details>
+<details id="advanced"><summary>手动操作 · 应用与浏览器</summary>
+<div id="shortcuts" hidden><div class="row"><h2>一键启动</h2><button id="inspect" type="button" class="link">查运行状态</button><button id="expandApps" type="button" class="link">展开</button></div><small id="appStatus"></small><div id="apps"></div></div>
+<div id="browserBox" hidden><h2>控制 Mac 浏览器</h2><div id="browserKeys"></div><small>仅控制 Neo 的独立 Chrome 窗口。请先在「更多操作」打开网站或搜索。每步成功计 1 次。</small></div>
+<div id="manual"><h2>更多操作</h2>
+<label>操作<select id="action"></select></label><label>目标<select id="target"></select></label>
+<div id="field"><textarea rows="3" maxlength="1500" id="value" aria-label="操作内容"></textarea></div>
+<small id="hint"></small><button id="run">执行</button></div>
+<small id="empty" hidden></small>
+<details id="blocked"><summary id="why"></summary><div id="reasons"></div></details>
+<small class="privacy">操作内容会显示在共享对话中。请勿输入敏感信息。</small></details>
+</form>
+<section hidden id="connected"><h2>已授权的 AI</h2><div id="connections"></div></section>
+<section id="quota"><div class="row"><h1 id="who"></h1><button class="alt" id="logout">退出</button></div><small id="versions"></small><small hidden id="signOutHint">退出 Ettune 会让该账号的所有远程设备退出，并暂停已连接的 AI。下次登录会恢复有效授权。</small>
+<progress id="meter"></progress><small id="count"></small></section>
+<section id="live">
+<h2>设备动态</h2>
+<button id="listen" class="alt" hidden>用这台手机接收</button>
+<small id="listenHint"></small>
+<div id="card" hidden><strong id="cardTitle"></strong><p id="draftText" dir="auto"></p>
+<button id="copyDraft">复制草稿</button><div class="row"><a id="openApp" target="_blank" rel="noopener noreferrer"></a><button id="dismiss" class="alt">移除任务</button></div>
+<small>内容来自 AI。请核对后自行粘贴和发送。</small></div>
+<small>Mac 保留最近 24 小时的任务摘要，这里显示最近 10 条。断线后可核对结果。</small><div id="timeline" aria-live="polite"></div>
+<details><summary>连接 ChatGPT 或 Muse</summary>
+<p>ChatGPT 网页版打开插件目录，点「＋」添加自定义 MCP 服务器，选择 OAuth。</p>
+<small id="endpoint"></small><button class="alt" id="copyEndpoint">复制 MCP 地址</button>
+<p>Muse 可尝试自定义连接器。若不支持 OAuth，请勿提供 Neo 密码或令牌。</p>
+<button class="alt" id="copyMuse">复制 Muse 接入说明</button>
+<div class="row"><a href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">打开 ChatGPT</a><a href="https://applink.muse.ai/" target="_blank" rel="noopener noreferrer">打开 Muse</a></div>
+</details></section>
+
+</div>
+
+<section hidden id="receipts"><h2>Mac 启动回执</h2><p>仅显示本账号最近 5 次检查时的状态</p><div id="records"></div></section>
+<section hidden id="subscription"><div class="row"><h1>订阅与用量</h1><small>测试模式</small></div>
+<p id="plan"></p><small id="details"></small>
+<div class="row"><button id="buy">测试升级</button><button id="sync" class="alt">同步订阅</button><button id="cancel" class="alt">到期取消</button></div>
+<small>测试订阅不会真实扣款。仅计入远程入口成功受理的操作，按 UTC 自然月重置。</small></section>
+<script>
+const $=id=>document.getElementById(id)
+let invite=location.hash.slice(1),routes=[],busy=false
+const oauth=/^oauth-[a-f0-9]{64}$/.test(invite)?invite.slice(6):null
+if(oauth)invite=''
+const ettune=location.hostname==='connect.ettune.io'||location.port==='28750'
+$('rememberBox').hidden=$('signOutHint').hidden=!ettune
+if(ettune)$('logout').textContent='退出 Ettune'
+const syncReturn=location.search==='?sync=1'
+history.replaceState(null,'','/')
+const names={'draft.create':'写入 Mac 草稿箱（不发送）','social.search':'Mac 搜索抖音或 X（仅打开链接）','mac.browser':'浏览器控制','mac.launch':'启动 Mac 应用','mac.search':'站内搜索','mac.open':'打开网页','mac.read':'读取网页摘录','mac.note':'新建文稿','mac.folder':'打开文件夹','mac.maps':'在地图搜索','mac.clip':'网页摘录转文稿','wechat.select':'选择微信会话（可能标记已读）','phone.open':'手机链接','phone.search':'手机搜索链接','muse.draft':'准备 Muse 草稿'}
+const messages={receiver_conflict:'请在正在接收的标签页登记，或刷新核对设备。',receiver_name:'名称限 1 至 24 字，以文字或数字开头，可含空格、点、下划线和短横线。',receiver_duplicate:'这个设备名已被使用，请换一个名称。',phone_received:'手机已收到，等待点按',link_tapped:'已点链接，等待本人确认',user_reported_opened:'本人确认已打开',user_reported_failed:'本人反馈未打开',user_declined:'手机已拒绝',phone_cancelled:'手机任务已取消',phone_expired:'已过期，未确认结果',draft_saved:'已存入 Neo 的 Mac 草稿箱，未发送或发布。',draft_limit:'草稿箱已满，请在 Mac 清理旧草稿。',browser_requested:'已请求 Mac 默认浏览器打开搜索页，未核实结果。',history_end:'已经到浏览历史的尽头。',load_failed:'网页加载失败，请检查 Mac 网络或改用其他网站。',accessibility_required:'请在 Mac 系统设置的「隐私与安全性 → 辅助功能」中允许 Neo。',timeout:'等待超时，请在 Mac 核对结果后再操作。',already_processed:'此请求已处理，未重复执行。',verification:'网站要求验证，请在 Mac 的 Neo 浏览器完成。',links:'已列出网页链接',read:'已读取当前网页',oauth_expired:'授权请求已失效，请从 AI 客户端重新连接。',expired_qr:'登录码已失效，请在 Mac 重新生成或改用密码。',mac_offline:'Mac 暂未连接，请检查 Neo 是否运行。',uncertain:'未收到执行结果，请先核对 Mac，避免重复操作。',login:'请重新登录',format:'请检查用户名格式和密码长度。',invalid_registration:'邀请无效、过期或用户名已被使用。',login_failed:'登录失败，请核对凭据和授权。',rate_limit:'尝试过于频繁，请稍后再试。',gateway_paused:'网关已暂停。',busy:'设备正忙。',disabled:'请在 Mac 开启 AI 连接。',offline:'请在已配对手机上打开 Neo。',permission_required:'请先在 Mac 的设备菜单授权。',scope_denied:'账号无此权限。',quota:'本月额度已用完。',invalid_input:'请检查输入内容。',checkout:'跳转中',billing_error:'无法验证订阅，请检查测试配置。',pending:'尚未完成测试结账。',sync_required:'请先同步订阅。',no_subscription:'尚未开通订阅。',saved:'已保存并核对文稿。',loaded:'已加载网页。',selected:'已选中微信会话，没有发送消息。',folder_requested:'已请求 Mac 打开文件夹。',maps_requested:'已请求 Mac 地图搜索。',launch_requested:'已请求 Mac 启动应用。',preview_queued:'等待手机自动预览',preview_loading:'手机正在加载',preview_loaded:'手机报告网页已加载',preview_failed:'手机报告网页加载失败',manual_tap_required:'请在已配对手机的 Neo 对话里点按链接。',no_page:'请先打开网页。',unconfirmed:'结果未确认，请在 Mac 检查，避免重复执行。'}
+$('network').textContent=location.protocol==='https:'?'远程 · HTTPS':'本机预览'
+const show=(message,bad=false)=>{$('message').textContent=message;$('message').className=bad?'error':''}
+const personalNames={volume:'音量',windows:'窗口',files:'文件',clipboard:'剪贴板',screen:'截图'}
+const buttons={volume:{status:'查音量',set:'应用音量',mute:'静音',unmute:'取消静音'},windows:{show:'前置',hide:'隐藏',left:'靠左',right:'靠右',fill:'铺满'},files:{upload:'上传',list:'查文件',reveal:'Mac 打开目录',download:'下载',rename:'改名'},clipboard:{read:'读取 Mac',copy:'复制到手机',write:'写入 Mac'},screen:{screen:'截取一次主屏'}}
+Object.assign(messages,{screen_permission:'请在 Mac 系统设置 → 隐私与安全性 → 屏幕与系统录音，允许 Neo 后重试。',screen_failed:'截图失败，请检查录屏权限及系统版本。',empty_clip:'Mac 没有可读文本',protected_clip:'已跳过受保护的剪贴板',clip_failed:'写入失败',too_large:'内容过大',file_name:'请检查文件名和格式，改名须保留原扩展名',file_exists:'已有同名文件，请改名',folder_full:'交换目录已满 100 项',file_changed:'文件已变化，请重新查询',unsafe_file:'文件超限或为链接，不能读取',not_running:'请先启动应用',no_window:'请先打开普通窗口',window_failed:'应用未接受窗口操作，请退出全屏后重试',volume_failed:'当前音频设备可能不支持调节',native_missing:'需更新 Mac 版 Neo',native_failed:'Mac 未返回结果，请核对权限和执行状态',invalid_input:'请检查输入内容和大小',control_failed:'操作失败，请检查 Mac 权限',listed:'已查询目录',uploaded:'已上传',downloaded:'已收到文件，请在浏览器确认保存',renamed:'已改名',captured:'已收到主屏截图',clip_read:'已读取文本',clip_written:'已写入 Mac',volume_state:'已返回音量',layout_requested:'已提交窗口布局',hide_requested:'已请求隐藏',show_requested:'已请求前置'})
+Object.assign(messages,{preview_ready:'已收到 Mac 预览',preview_failed:'暂不能预览此格式或文件已加密，可尝试下载。'})
+let readingFolder=null
+let readerSize=18,readerEpoch=0,readerSource=''
+function closeReader(){
+ readerEpoch++;readerSource=''
+ $('reader').hidden=true;$('reader').replaceChildren()
+}
+function readerBox(...nodes){
+ const box=$('reader')
+ box.replaceChildren(...nodes);box.hidden=false
+ box.scrollIntoView({block:'start'})
+}
+function readingMenu(query=''){
+ if(busy||document.hidden)return
+ closeReader();resetPlan()
+ const nav=document.createElement('nav'),note=document.createElement('small')
+ const files=!!document.querySelector('[data-tool="files"]')
+ if(files)nav.append(button('查交换目录',()=>findReading(query)))
+ if(files&&readingFolder)nav.append(button('只读 · '+readingFolder.label,()=>findReading(query,readingFolder.id)))
+ if(first('mac.read'))nav.append(button('读当前网页',()=>{
+  closeReader();$('command').value='读取当前网页';$('prepare').click()
+ }))
+ nav.append(button('关闭阅读',closeReader))
+ note.textContent=(query?'查找「'+query+'」。':'')+(files?'点选目录后查文件名，选文件后才读取。Office 只提取文字和表格值。':'未开启个人文件权限。')+'内容经云中转。'
+ readerBox('远程阅读',nav,note)
+}
+function findReading(query,folderId){
+ if(busy||document.hidden)return
+ closeReader();readerSource='files'
+ const epoch=readerEpoch
+ readerBox('正在查询 Mac 文件名…',button('关闭阅读',closeReader))
+ run(async()=>{
+  try{
+   const result=await post('control',{tool:'files',method:'list',folderId,requestId:newRequestId()})
+   if(epoch!==readerEpoch||document.hidden)return
+   const input=document.createElement('input'),results=document.createElement('div'),nav=document.createElement('nav')
+   input.type='search';input.placeholder='搜索文件名';input.autocomplete='off';input.value=query;input.setAttribute('aria-label','搜索文件名')
+   input.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()}
+   nav.append(button('刷新列表',()=>findReading(input.value,folderId)),button('关闭阅读',closeReader))
+   const fold=s=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'')
+   input.oninput=()=>{
+    results.replaceChildren()
+    const hits=result.items.filter(x=>fold(x.name).includes(fold(input.value)))
+    if(!hits.length)results.textContent=folderId?'没有匹配的文件。只显示当前层支持的文件。':'未找到文件。请在 Mac 网关点「手机互传」，放入文件后刷新。'
+    for(const f of hits){
+     const supported=/\.(pdf|png|jpe?g|heic|webp|txt|md|csv|json|docx|xlsx|pptx)$/i.test(f.name)
+     const b=button(f.name,()=>readFilePage(f.name,1,input.value,folderId))
+     b.disabled=!supported||f.size>1048576
+     const meta=document.createElement('small')
+     meta.textContent=(f.size>1048576?'超过 1 MB':!supported?'仅支持下载':Math.ceil(f.size/1024)+' KB')+' · '+new Date(f.at).toLocaleString('zh-CN')
+     results.append(b,meta)
+    }
+   }
+   input.oninput()
+   nav.prepend(button('切换目录',()=>readingMenu(input.value)))
+   const label=folderId?'只读 · '+readingFolder.label:'手机交换'
+   readerBox(label+(result.truncated?' · 只显示前 500 项':''),input,nav,results)
+  }catch(e){if(epoch===readerEpoch)readerBox(e.message,button('关闭阅读',closeReader))}
+ })
+}
+function readFilePage(name,page,query,folderId){
+ if(busy||document.hidden)return
+ closeReader();readerSource='files'
+ const epoch=readerEpoch
+ readerBox('Mac 正在处理第 '+page+' 页…',button('关闭阅读',closeReader))
+ run(async()=>{
+  try{
+   const result=await post('control',{tool:'files',method:'preview',name,page,folderId,requestId:newRequestId()})
+   if(epoch===readerEpoch&&!document.hidden)readPage(name,result,query,false,folderId)
+  }catch(e){if(epoch===readerEpoch)readerBox(e.message,button('返回文件',()=>findReading(query,folderId)),button('关闭阅读',closeReader))}
+ })
+}
+function readPage(name,r,query='',web=false,folderId){
+ closeReader();readerSource=web?'web':'files'
+ const nav=document.createElement('nav'),title=document.createElement('strong')
+ title.textContent=name+(r.title?' · '+r.title:'')+(web?'':' · '+r.page+' / '+r.pages)
+ if(!web)nav.append(button('返回文件',()=>findReading(query,folderId)))
+ if(r.page>1)nav.append(button('上一页',()=>readFilePage(name,r.page-1,query,folderId)))
+ if(r.page<r.pages)nav.append(button('下一页',()=>readFilePage(name,r.page+1,query,folderId)))
+ const body=document.createElement('article')
+ if(r.image){
+  const image=document.createElement('img')
+  image.alt='Mac 渲染的第 '+r.page+' 页';image.src='data:image/jpeg;base64,'+r.image
+  body.append(image)
+  const zoom=button('放大',()=>{
+   image.style.width=image.style.width==='200%'?'100%':'200%'
+   zoom.textContent=image.style.width==='200%'?'还原':'放大'
+  })
+  nav.append(zoom)
+ }else{
+  body.textContent=r.text||'（空文件）'
+  const resize=n=>{readerSize=Math.min(30,Math.max(14,readerSize+n));body.style.fontSize=readerSize+'px'}
+  resize(0);nav.append(button('小字',()=>resize(-2)),button('大字',()=>resize(2)))
+ }
+ nav.append(button('关闭阅读',closeReader))
+ readerBox(title,nav,body)
+}
+let personalKey='',generation=0,screenTimer,clipTimer
+function clearPrivate(){
+ hideMobile()
+ paintProbe(null)
+ closeReader();wxClear();if(/微信|回微信/.test($('command').value))$('command').value='';generation++;clearTimeout(screenTimer);clearTimeout(clipTimer)
+ $('shot').hidden=true;$('shot').removeAttribute('src');$('clipText').value=''
+ $('fileRows').replaceChildren();$('pick').value='';$('receipt').textContent=''
+}
+$('clearPrivate').onclick=clearPrivate
+document.addEventListener('visibilitychange',()=>{if(document.hidden){lastApp='';clearPrivate();resetPlan()}})
+window.addEventListener('pagehide',clearPrivate)
+$('level').oninput=()=>$('pct').textContent=$('level').value+'%'
+function personalButton(title,fn){
+ const b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=fn;return b
+}
+function wxSuggestion(text){
+ const s=text.trim()
+ if(/验证码|密码|账号|转账|收款|付款|银行卡|退款|合同|赔偿|发票|身份证|地址|病情|药物|借钱/.test(s))return ''
+ if(/什么时候|几点|明天|今天|周[一二三四五六日天]|时间|约一下|开会/.test(s))return '我先核对一下时间，确认好再回复你。'
+ if(/快递|发货|物流|运单|到货/.test(s))return '我先查一下物流进度，有消息再告诉你。'
+ if(/报价|多少钱|价格|费用/.test(s))return '方便说一下具体需求和数量吗？我核对后再给你报价。'
+ if(/谢谢|感谢|辛苦了/.test(s))return '不客气，有需要随时联系我。'
+ if(/在吗|在不在|你好|您好/.test(s))return '你好，有什么事吗？'
+ if(/文件|资料|文档|附件|方案/.test(s))return '收到，我先看一下，有问题再跟你沟通。'
+ return '收到，我先确认一下，稍后回复你。'
+}
+function wxMatches(text,query){
+ const words=query.normalize('NFKC').trim().toLowerCase().split(/\s+/)
+ return text.split(/\r?\n/).map(line=>line.trim()).filter(line=>{
+  if(!line)return false
+  const lower=line.normalize('NFKC').toLowerCase()
+  return words.every(k=>lower.includes(k))
+ }).slice(-50)
+}
+let wxTimer,wxSeq=0
+function wxExpire(){
+ clearTimeout(wxTimer)
+ wxTimer=setTimeout(()=>wxClear(),180000)
+}
+function wxReset(){
+ wxSeq++
+ $('wxRows').replaceChildren()
+ $('wxDraft').value=''
+ $('wxEdit').hidden=true
+ for(const id of ['wxOriginal','wxStatus','wxTip'])$(id).textContent=''
+}
+function wxClear(){
+ clearTimeout(wxTimer)
+ $('wxSource').value=$('wxContact').value=$('wxQuery').value=''
+ wxReset()
+}
+function wxCompose(line){
+ wxExpire()
+ $('wxOriginal').textContent='原消息 · '+line
+ $('wxDraft').value=wxSuggestion(line)
+ $('wxTip').textContent=$('wxDraft').value?'本地模板建议，请核对语气与事实。还没有发送。':'可能涉及敏感事项，请手写回复。'
+ $('wxEdit').hidden=false
+ $('wxEdit').scrollIntoView({block:'nearest'})
+}
+function wxRender(lines){
+ wxReset();wxExpire()
+ $('wxStatus').textContent=lines.length?'显示 '+lines.length+' 条，点选一条拟回复。':'当前内容未找到匹配。'
+ for(const line of lines){
+  const b=personalButton(line,()=>wxCompose(line))
+  $('wxRows').append(b)
+ }
+ if(lines.length===1)wxCompose(lines[0])
+}
+$('wxFind').onclick=()=>{
+ if(!$('wxSource').value.trim()){$('wxStatus').textContent='请先粘贴记录。';return}
+ wxRender(wxMatches($('wxSource').value,$('wxQuery').value))
+}
+$('wxClear').onclick=wxClear
+$('wxSource').oninput=$('wxQuery').oninput=()=>{wxReset();wxExpire()}
+$('wxDraft').oninput=wxExpire
+$('wxQuery').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('wxFind').click()}}
+$('wxCopy').onclick=async()=>{
+ const value=$('wxDraft').value.trim()
+ if(!value)return
+ try{await navigator.clipboard.writeText(value);$('wxTip').textContent='已复制，请到微信核对会话后发送。'}
+ catch{$('wxDraft').select();$('wxTip').textContent='请长按选中文字复制。'}
+}
+$('wx').ontoggle=()=>{if(!$('wx').open)wxClear()}
+function wxRoute(text){
+ const q=text.replace(/^(?:请)?(?:帮我)?\s*/,'')
+ const find=q.match(/^(?:查找?|搜索|搜一下|找一下|找)微信(?:聊天)?记录(?:里的|中的|里|中)?[：: ]*(.*)$/)
+ const check=q.match(/^微信检查回复[：: ]+(.+)$/)
+ if(check){
+  $('wx').open=true;$('command').value='';wxClear();wxExpire()
+  $('wxContact').value=check[1].trim()
+  $('wxStatus').textContent=$('wxRemote').hidden?'本账号没有微信权限。':'请核对姓名后点「检查并按规则回复」。'
+  $('wx').scrollIntoView({block:'nearest'});return true
+ }
+ const draft=q.match(/^(?:微信(?:自动)?回复|帮我回微信|回复微信|微信拟回复|回微信)(?:[：: ]+([\s\S]+))?$/)
+ if(!find&&!draft)return false
+ $('wxContact').value=''
+ $('wx').open=true
+ $('command').value=''
+ $('wxQuery').value=find?.[1]?.trim().slice(0,80)||''
+ wxReset();wxExpire()
+ $('wxSource').value=draft?.[1]||''
+ if($('wxSource').value.trim())$('wxFind').click()
+ else $('wxStatus').textContent=find&&!$('wxRemote').hidden?'点「查 Mac 微信可见记录」或在此粘贴内容。':'请粘贴需要处理的微信消息。'
+ $('wx').scrollIntoView({block:'nearest'})
+ return true
+}
+Object.assign(messages,{wx_front:'请让 Mac 微信位于前台，打开当前聊天。',wx_unverified:'无法可靠识别消息或来信人。请手动粘贴记录。',wx_contact:'当前会话标题不匹配，已停止。',wx_bottom:'请把当前会话滚动到底部，再检查。',wx_changed:'会话发生变化，请核对微信和输入框，勿重复发送。',wx_editor:'未找到安全可操作的空输入框和发送按钮，已停止。',wx_uncertain:'无法确认发送，请到微信核对。',wx_baseline:'已记下当前进度，旧消息不回复。',wx_no_rule:'该联系人没有已启用的微信规则，请在 Mac 网关配置。',wx_duplicate:'已检查过这条消息，不重复回复。',wx_miss:'最新消息未命中规则。',wx_gap:'无法核实新旧顺序，已重设进度，不发送。',wx_cooldown:'一分钟内已尝试发送，本条跳过。',wx_found:'已完成当前会话查找',wx_requested:'已点按发送，送达状态请在微信核对。'})
+personalNames.wechat='微信'
+buttons.wechat={find:'查可见记录',check:'按规则检查'}
+function wxRequest(method){
+ if(document.hidden||busy||$('wxRemote').hidden)return
+ const check=method==='check'
+ const body=check?{contact:$('wxContact').value.trim()}:{query:$('wxQuery').value.trim()}
+ if(!(body.contact||body.query)){$('wxStatus').textContent=check?'请填入已配置的完整联系人备注名。':'请先输入关键词。';return}
+ if(check&&!confirm('检查 Mac 微信当前会话「'+body.contact+'」最新消息。命中已启用的规则会直接发送，继续吗？'))return
+ run(async()=>{
+  wxReset();wxExpire()
+  const seq=wxSeq
+  $('wxStatus').textContent='正在检查 Mac 微信…'
+  try{
+   const r=await post('control',{tool:'wechat',method,requestId:newRequestId(),...body})
+   if(seq!==wxSeq||document.hidden)return
+   if(check)$('wxStatus').textContent=messages[r.status]||'请在 Mac 核对。'
+   else wxRender(r.items)
+  }catch(e){if(seq===wxSeq)$('wxStatus').textContent=e.message+(check?' 请先核对 Mac 微信，切勿直接重试。':'')}
+ })
+}
+$('wxFetch').onclick=()=>wxRequest('find')
+$('wxCheck').onclick=()=>wxRequest('check')
+$('wxContact').oninput=()=>{wxReset();wxExpire()}
+function syncPersonal(s){
+ const allow=s.phoneAllow||[]
+ readingFolder=allow.includes('files')&&s.readingFolder||null
+ const key=JSON.stringify([allow,readingFolder])
+ const targets=routes.find(r=>r.action==='mac.launch')?.targets.map(t=>t.target)||[]
+ if($('winApp').dataset.items!==JSON.stringify(targets)){
+  options('winApp',targets.map(t=>[t,t]));$('winApp').dataset.items=JSON.stringify(targets)
+ }
+ if(key===personalKey)return
+ personalKey=key;clearPrivate();$('wxRemote').hidden=!allow.includes('wechat');resetPlan();$('personalTools').hidden=$('personal').hidden=!allow.length
+ const tabs=$('personalTabs');tabs.replaceChildren()
+ const panels=[...document.querySelectorAll('[data-panel]')]
+ for(const p of panels){
+  p.hidden=true
+  const tool=p.dataset.panel
+  if(!allow.includes(tool))continue
+  const tab=personalButton(personalNames[tool],()=>{
+   panels.forEach(x=>x.hidden=x!==p)
+   for(const b of tabs.children)b.setAttribute('aria-pressed',String(b===tab))
+   $('receipt').textContent=''
+  })
+  tab.dataset.tool=tool;tabs.append(tab)
+  const keys=p.querySelector('.keys');keys.replaceChildren()
+  for(const [method,label] of Object.entries(buttons[tool])){
+   if(!['rename','download'].includes(method))keys.append(personalButton(label,()=>control(tool,method)))
+  }
+ }
+ tabs.firstChild?.click()
+}
+function displayFiles(items){
+ $('fileRows').replaceChildren()
+ for(const {name,size} of items){
+  const row=document.createElement('div'),desc=document.createElement('span')
+  desc.textContent=name+' · '+Math.ceil(size/1024)+' KB'
+  row.append(desc)
+  if(size<=1048576&&/\.(txt|md|json|csv|pdf|heic|png|jpe?g|webp|docx|xlsx|pptx)$/i.test(name))row.append(personalButton('用 Mac 阅读',()=>readFilePage(name,1,'')))
+  row.append(...['download','rename'].map(k=>personalButton(buttons.files[k],()=>control('files',k,{name}))))
+  $('fileRows').append(row)
+ }
+}
+function newRequestId(){return crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(18)),v=>v.toString(16).padStart(2,'0')).join('')}
+function control(tool,method,params={}){
+ if(document.hidden)return
+ run(async()=>{
+  const epoch=generation,started=Date.now(),note=$('receipt')
+  note.textContent='正在等待 Mac…'
+  $('personalTabs').inert=true
+  try{
+   if(method==='copy'){
+    if(!$('clipText').value)throw Error('没有文本')
+    await navigator.clipboard.writeText($('clipText').value)
+    note.textContent='已复制';return
+   }
+   if(method==='write'){
+    params.text=$('clipText').value
+    if(!params.text||new Blob([params.text]).size>16384)throw Error('请输入 16 KB 以内的文本')
+    if(!confirm('覆盖 Mac 剪贴板？')){note.textContent='已取消';return}
+   }
+   if(method==='rename'){
+    params.to=prompt('新文件名（保留扩展名）',params.name)
+    if(!params.to){note.textContent='已取消';return}
+   }
+   if(method==='upload'){
+    const file=$('pick').files[0]
+    if(!file||file.size>1048576)throw Error('请选择 1 MB 以内的文件')
+    params.name=file.name
+    params.data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=()=>reject(Error('文件读取失败'));r.readAsDataURL(file)})
+   }
+   if(tool==='windows'){
+    params.target=$('winApp').value
+    if(params.target!==lastApp)lastApp=''
+    if(!params.target)throw Error('没有可操作的应用，请检查启动权限')
+   }
+   if(method==='set')params.level=Number($('level').value)
+   if(epoch!==generation||document.hidden)return
+   const requestId=newRequestId()
+   const r=await post('control',{tool,method,requestId,...params})
+   if(epoch!==generation||document.hidden)return
+   let label=messages[r.status]||r.status
+   if(tool==='volume'){
+    $('level').value=r.level;$('level').oninput()
+    label='Mac 音量 '+r.level+'% · '+(r.muted?'已静音':'未静音')
+   }
+   if(method==='list'){closeReader();displayFiles(r.items);label+=' · '+r.items.length+' 项'}
+   if(['rename','upload'].includes(method)){closeReader();displayFiles([]);$('pick').value='';label+='，点「查文件」刷新'}
+   if(method==='download'){
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(r.data),c=>c.charCodeAt(0))],{type:'application/octet-stream'}))
+    a.download=params.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+   }
+   if(method==='screen'){$('shot').src='data:image/jpeg;base64,'+r.image;$('shot').hidden=false}
+   if(method==='read')$('clipText').value=r.text
+   if(method==='write'){clearTimeout(clipTimer);$('clipText').value=''}
+   if(method==='screen'){
+    clearTimeout(screenTimer)
+    screenTimer=setTimeout(()=>{$('shot').hidden=true;$('shot').removeAttribute('src')},60000)
+   }
+   if(method==='read'){
+    clearTimeout(clipTimer)
+    clipTimer=setTimeout(()=>$('clipText').value='',60000)
+   }
+   note.textContent=label+' · '+((Date.now()-started)/1000).toFixed(1)+' 秒 · '+new Date().toLocaleTimeString()
+  }catch(e){if(epoch===generation)note.textContent=e.message}
+  finally{$('personalTabs').inert=false}
+ })
+}
+Object.assign(messages,{layout_verified:'已核对窗口的位置和大小',layout_unconfirmed:'已请求调整，未能核实窗口位置和大小，请检查 Mac。',receipt_unavailable:'Mac 暂时无法保存任务状态，已停止执行。',receipt_limit:'今日任务记录已满，请稍后再试。'})
+async function checkReceipt(id){
+ // Only query status. Do not replay the original command or retrieve private content.
+ try{
+  const res=await fetch('/state',{method:'POST',headers:{'X-Neo-Remote':'1','Content-Type':'application/json'},body:JSON.stringify({watch:id}),signal:AbortSignal.timeout(6000)})
+  const {task}=await res.json()
+  if(task?.id!==id)return messages.uncertain
+  if(task.phase==='pending')return 'Mac 仍在处理，请稍后查看设备动态，不要重复操作。'
+  if(task.phase==='done'&&task.event){
+   const e=task.event
+   return '已找回回执 · '+(launchLabels[e.launch?.state]||messages[e.status]||e.status)+'。未重发指令，后续步骤已停止。'
+  }
+ }catch{}
+ return messages.uncertain
+}
+async function post(path,body={}){
+ const job=['invoke','control'].includes(path)&&body.requestId
+ let data
+ try{
+  const r=await fetch('/'+path,{method:'POST',headers:{'X-Neo-Remote':'1','Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(32000)})
+  data=await r.json()
+ }catch{throw Error(job?await checkReceipt(job):'连接中断，请检查网络。')}
+ if(job&&['already_processed','uncertain'].includes(data.status))throw Error(await checkReceipt(job))
+ if(!data.ok){if(data.status==='login')login();throw Error(messages[data.status]||'未完成，请检查连接和权限。')}
+ return data
+}
+function mask(reveal=false){
+ $('password').type=reveal?'text':'password'
+ $('reveal').textContent=reveal?'隐藏':'显示'
+ $('reveal').setAttribute('aria-pressed',String(reveal))
+}
+$('reveal').onclick=()=>mask($('password').type==='password')
+document.addEventListener('visibilitychange',()=>{if(document.hidden)mask()})
+const launchLabels={hidden:'已隐藏',closed:'未运行',foreground:'已在前台',running:'正在运行',unknown:'尚未确认'}
+function receipts(items=[]){
+ $('receipts').hidden=!items.length
+ $('records').replaceChildren(...items.map(item=>{
+  const row=document.createElement('article'),label=document.createElement('strong'),status=document.createElement('span'),time=document.createElement('small'),line=document.createElement('div')
+  label.textContent=item.target
+  status.textContent=launchLabels[item.state]||launchLabels.unknown
+  status.className=item.state
+  time.textContent=new Date(item.checkedAt).toLocaleString('zh-CN',{hour12:false})
+  line.className='row';line.append(label,status);row.append(line,time)
+  return row
+ }))
+}
+let listening=false,stamp=0,polling=false,currentCard,cardTimer,lastFeed,lastAgents
+const endpoint=location.origin+'/mcp'
+$('endpoint').textContent=endpoint
+async function copyText(value,button){
+ const old=button.textContent
+ try{await navigator.clipboard.writeText(value);button.textContent='已复制'}
+ catch{button.textContent='复制失败，请手动选择文字'}
+ setTimeout(()=>button.textContent=old,2000)
+}
+$('copyEndpoint').onclick=()=>copyText(endpoint,$('copyEndpoint'))
+$('copyMuse').onclick=()=>copyText('请尝试创建 Neo 自定义连接器。MCP Streamable HTTP 地址为 '+endpoint+'，通过浏览器 OAuth 2.1 和 PKCE S256 连接。仅调用 neo_discover 查看状态，不执行动作。如果不支持此协议，请说明需要的接口和官方回调地址，不要索取密码或令牌。',$('copyMuse'))
+function card(item){
+ if(item?.id===currentCard?.id)return
+ currentCard=item;clearTimeout(cardTimer)
+ $('card').hidden=!item;$('draftText').textContent=item?.draft||''
+ $('copyDraft').hidden=!item?.draft
+ $('openApp').removeAttribute('href')
+ if(!item)return
+ $('cardTitle').textContent='等待你打开 '+item.target
+ $('openApp').href=item.target==='Muse'?'https://applink.muse.ai/':'https://chatgpt.com/'
+ $('openApp').textContent='打开 '+item.target+' ↗'
+ cardTimer=setTimeout(()=>card(null),Math.max(0,item.until-Date.now()))
+}
+$('copyDraft').onclick=()=>copyText(currentCard.draft,$('copyDraft'))
+let probeId=null,probeTimer,probeKey
+function paintProbe(p){
+ const key=p?.id+':'+p?.status
+ if(p&&p.status!=='queued'&&key===probeKey)return
+ probeKey=p?key:null
+ clearTimeout(probeTimer)
+ const box=$('probe')
+ box.replaceChildren();box.hidden=!p
+ probeId=p?.id||null
+ if(!p)return
+ if(p.status==='busy'){box.textContent='另一台设备正在测试，请稍后再试。';return}
+ const title=document.createElement('strong'),hint=document.createElement('small')
+ title.textContent=(p.origin==='mac'?'Mac 发来的测试卡':'Mac 已收到测试')+' · '+p.id.slice(0,6)
+ hint.textContent={queued:'正在向 Mac 回报送达…',seen:'这台设备已收到。点按后可在 Mac 网关核对编号。',confirmed:'双向确认完成。两分钟内可从 Mac 网关发回测试卡。'}[p.status]
+ box.append(title,hint)
+ if(p.status==='seen')box.append(button('确认收到',()=>probeRequest('confirm',p.id)))
+ box.append(button('结束测试',()=>probeRequest('stop',p.id)))
+ if(p.status==='queued'&&!document.hidden){
+  const epoch=stamp
+  probeTimer=setTimeout(async()=>{
+   if(document.hidden||probeId!==p.id||epoch!==stamp||busy)return
+   try{
+    const s=await post('state',{probe:{id:p.id,action:'seen'}})
+    if(!document.hidden&&probeId===p.id&&epoch===stamp)paintProbe(s.probe)
+   }catch{if(probeId===p.id)hint.textContent='送达尚未核实，等待连接恢复。'}
+  },150)
+ }
+}
+function probeRequest(action,id){
+ if(document.hidden||busy)return
+ run(async()=>{
+  const s=await post('state',{probe:{action,id}})
+  if(document.hidden)return
+  updateLive(s)
+  if(!s.probe)show(action==='stop'?'已结束测试。':'测试已过期或网关不可用，请重新发起。')
+ })
+}
+$('testLink').onclick=()=>probeRequest('start')
+const mobileTab=newRequestId()
+const destinations=new Map([['ChatGPT','https://chatgpt.com/'],['GitHub','https://github.com/'],['Gmail','https://mail.google.com/'],['Muse','https://applink.muse.ai/']])
+let receiverKey,mobileMuse=false,receivingMac=false,mobileTimer,mobileKey,mobileClock
+function hideMobile(){
+ clearTimeout(mobileTimer);clearInterval(mobileClock);mobileKey=''
+ $('mobileTask').hidden=true;$('mobileTask').replaceChildren()
+}
+async function mobileRequest(action,id){
+ const epoch=stamp
+ const s=await post('state',{mobile:{tab:mobileTab,receiverKey,action:action==='startMuse'?'start':action,id,muse:action==='startMuse'}})
+ if(epoch!==stamp||document.hidden)return
+ if(s.mobile?.busy)return show('该账号已有其他页面在接收，请先在那里停止。',true)
+ receivingMac=!!s.mobile
+ updateLive(s)
+}
+function mobileAction(action,id){
+ if(!busy&&!document.hidden)run(()=>mobileRequest(action,id))
+}
+$('receiverName').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('registerReceiver').click()}}
+$('registerReceiver').onclick=()=>run(async()=>{
+ const s=await post('state',{registerReceiver:$('receiverName').value,receiverTab:mobileTab})
+ updateLive(s)
+ if(s.receiverInfo?.device){$('receiverName').value='';$('receiverSetup').open=false;show(receivingMac?'已登记，接收继续。':'已登记。请选择接收方式。')}
+})
+function displayMobile(s){
+ const available=s.discovery.ok&&s.discovery.routes?.some(r=>r.action==='phone.open')
+ const link=$('receiveMac')
+ link.hidden=!available
+ if(!available)receivingMac=false
+ if(s.mobile?.until){receivingMac=true;mobileMuse=s.mobile.muse}
+ $('receiveMuse').hidden=!available||(receivingMac&&mobileMuse)||!s.agents?.some(a=>a.callback==='https://agent.meta.ai/api/hatch/oauth/callback'&&!a.paused&&a.allow.includes('phone.open'))
+ $('receiveMuse').textContent=receivingMac?'同时接收 Muse 任务':'接收 Mac 和 Muse 任务'
+ link.textContent=receivingMac?(mobileMuse?'停止接收 Mac 和 Muse 任务':'停止接收 Mac 任务'):'接收 Mac 任务'
+ $('mobileHint').textContent=receivingMac?(mobileMuse?'Mac 和 Muse 接收中 · Muse 可查询自己任务的反馈。':'仅 Mac 接收中 · ')+'最多 10 分钟，请保持前台。任务需你点按，2 分钟后过期。':available?'尚未接收任务卡，请选择上方接收方式。':''
+ const reg=s.receiverInfo,device=reg?.device
+ receiverKey=device?.key
+ $('receiverSetup').hidden=!reg||!!device
+ $('receiverHelp').textContent='名称经中转显示在 Mac 上。'+(reg?.remembered?'此浏览器已保持登录，退出账号后登记清除。':'临时登录，登记仅在当前会话有效。')
+ $('receiverLabel').textContent=device?device.name+' · '+device.key.slice(0,6)+(reg.remembered?' · 已记住':' · 临时'):reg?'当前浏览器未登记':''
+ const t=s.mobile?.task
+ if(document.hidden||!receivingMac)return hideMobile()
+ if(!s.mobile)return
+ if(!t||!destinations.has(t.target))return hideMobile()
+ const key=t.id+t.status
+ if(key===mobileKey&&t.status!=='queued')return
+ hideMobile();mobileKey=key
+ const box=$('mobileTask'),title=document.createElement('strong'),note=document.createElement('small')
+ title.textContent=t.source+' → '+t.target+' · '+t.id.slice(0,6)
+ note.textContent=({queued:'正在确认送达…',seen:'点按后可能打开应用或网页。请返回 Neo 确认结果。',tapped:'已点链接。请按实际打开情况反馈。',opened:'你已确认打开。',failed:'你已反馈未打开。',declined:'已拒绝。',cancelled:'发送方已撤回。',expired:'任务已过期，未确认结果。'})[t.status]
+ box.append(title,note);box.hidden=false
+ if(['queued','seen','tapped'].includes(t.status)&&Number.isFinite(t.until)){
+  const deadline=document.createElement('small')
+  box.append(deadline)
+  const updateDeadline=()=>{
+   const seconds=Math.max(0,Math.ceil((t.until-Date.now())/1000))
+   deadline.textContent='剩余 '+seconds+' 秒 · '+new Date(t.until).toLocaleTimeString()+' 到期'
+   if(!seconds){
+    clearInterval(mobileClock);clearTimeout(mobileTimer)
+    note.textContent='任务期限已到，未确认完成。请查看设备动态。'
+    box.replaceChildren(title,note)
+   }
+   return seconds
+  }
+  if(!updateDeadline())return
+  mobileClock=setInterval(updateDeadline,1000)
+ }
+ if(t.status==='queued'){
+  mobileTimer=setTimeout(()=>mobileAction('seen',t.id),100)
+  return
+ }
+ if(t.status==='seen'){
+  const a=document.createElement('a')
+  a.textContent='打开 '+t.target+' ↗';a.href=destinations.get(t.target)
+  a.target='_blank';a.rel='noopener noreferrer'
+  a.onclick=e=>{
+   if(busy||document.hidden||mobileKey!==key||Date.now()>=t.until||!a.hasAttribute('href')){e.preventDefault();return}
+   const body=JSON.stringify({mobile:{tab:mobileTab,action:'tap',id:t.id}})
+   fetch('/state',{method:'POST',keepalive:true,headers:{'X-Neo-Remote':'1','Content-Type':'application/json'},body})
+    .then(r=>r.json()).then(s=>{if(s.ok&&!document.hidden&&mobileKey===key)displayMobile(s)}).catch(()=>{})
+   setTimeout(()=>a.removeAttribute('href'),0)
+   note.textContent='正在回报点按，返回后请核对。'
+  }
+  box.append(a,button('拒绝',()=>mobileAction('decline',t.id)))
+ }
+ if(t.status==='tapped')box.append(button('已打开',()=>mobileAction('opened',t.id)),button('未打开',()=>mobileAction('failed',t.id)))
+
+}
+$('receiveMuse').onclick=()=>mobileAction(receivingMac?'includeMuse':'startMuse')
+$('receiveMac').onclick=()=>mobileAction(receivingMac?'stop':'start')
+
+function updateLive(s){
+ if(!executing)lockControls(false)
+ syncControls(s)
+ syncPersonal(s)
+ displayMobile(s)
+ $('testLink').hidden=!s.discovery.ok||!!s.probe?.id
+ paintProbe(document.hidden?null:s.probe)
+ const enabled=s.discovery.ok&&s.discovery.enabled
+ $('versions').textContent='Mac '+(s.discovery.macVersion||'版本未知')+' · Connect '+(s.connectVersion||'版本未知')
+ $('syncState').textContent=!s.discovery.ok?'网关已暂停':!enabled?'Mac 在线 · AI 已停用':'Mac 在线 · '+new Date().toLocaleTimeString('zh-CN',{hour12:false})
+ const available=Array.isArray(s.activity)&&enabled&&s.discovery.routes.some(r=>['phone.open','muse.draft'].includes(r.action))
+ $('listen').hidden=!available
+ listening=!!(available&&listening&&s.discovery.remoteReceiver)
+ $('listen').textContent=listening?'停止接收旧版链接与草稿':'接收旧版链接与草稿'
+ $('listenHint').textContent=!available?'':listening?'旧版链接与草稿接收中 · 不影响顶部任务卡。':'只接收旧版 ChatGPT、Muse 链接及草稿。Muse 任务卡请在页面顶部开启。'
+ card(listening?s.card:null)
+ const feed=JSON.stringify(s.activity)
+ if(feed!==lastFeed){
+  lastFeed=feed
+  const recent=s.activity?.[0]
+  $('lastResult').hidden=!recent
+  $('recentText').textContent=recent?recent.source+' · '+(buttons[recent.action.split('.')[1]]?.[recent.target]||recent.target)+' · '+(launchLabels[recent.launch?.state]||messages[recent.status]||recent.status)+' · '+new Date(recent.at).toLocaleTimeString('zh-CN',{hour12:false}):''
+  $('timeline').replaceChildren(...(s.activity||[]).map(e=>{
+   const row=document.createElement('article'),title=document.createElement('strong'),desc=document.createElement('small')
+   title.textContent=e.source+' · '+(names[e.action]||personalNames[e.action.split('.')[1]]||e.action)+' · '+(buttons[e.action.split('.')[1]]?.[e.target]||e.target)
+   desc.textContent=new Date(e.at).toLocaleTimeString()+' · '+(e.launch?launchLabels[e.launch.state]:e.status==='manual_tap_required'?'需本人点按，尚未确认打开':e.status==='read'?'已读取网页摘录':messages[e.status]||e.status)
+   if(Number.isFinite(e.ms))desc.textContent+=' · '+(e.ms/1000).toFixed(1)+' 秒'
+   if(e.characters)desc.textContent+=' · '+e.characters+' 字符'
+   row.append(title,desc);return row
+  }))
+ }
+ const agents=JSON.stringify(s.agents)
+ if(agents!==lastAgents){connected(s.agents);lastAgents=agents}
+ receipts(s.launches)
+ $('count').textContent=s.usage.month+'　已用 '+s.usage.used+' / '+s.usage.limit+' 次'
+ $('meter').max=s.usage.limit;$('meter').value=s.usage.used
+}
+async function poll(){
+ if(oauth||busy||polling||document.hidden||$('desk').hidden)return
+ polling=true
+ const id=stamp
+ try{
+  const s=await post('state',{...(receivingMac?{mobile:{tab:mobileTab,action:'pulse'}}:{}),...(listening?{listen:true}:{}),...(probeId?{probe:{action:'pulse'}}:{})})
+  if(id===stamp&&!busy&&!$('desk').hidden){
+   if(receivingMac&&!s.mobile)receivingMac=false
+   updateLive(s)
+  }
+ }catch{if(id===stamp){clearPrivate();lockControls(true);$('syncState').textContent='连接中断 · 正在重试';card(null)}}finally{polling=false}
+}
+setInterval(poll,5000)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)card(null);else poll()})
+$('listen').onclick=()=>run(async()=>{
+ const next=!listening
+ const s=await post('state',{listen:next})
+ listening=next;updateLive(s)
+})
+$('dismiss').onclick=()=>run(async()=>updateLive(await post('state',{dismiss:currentCard.id,listen:listening})))
+messages.device_limit='已记住 8 台设备。可取消勾选临时登录，然后退出 Ettune 清理旧设备。'
+function login(){
+ receiverKey=undefined;$('receiverName').value='';$('receiverLabel').textContent='';$('receiverSetup').open=false
+ receivingMac=false
+ $('persistent').checked=$('remember').checked=$('rememberScan').checked=false
+ lastApp='';$('utterance').textContent='';$('advanced').open=$('personalTools').open=false
+ clearPrivate();personalKey='';readingFolder=null;$('personal').hidden=true
+ document.querySelector('header').after($('message'))
+ $('command').value='';$('follow').replaceChildren();resetPlan();lastControls='';allRoutes=[];expanded=false
+
+ appStates=[];$('progress').textContent='';$('appStatus').textContent='';$('lastResult').hidden=true
+ stamp++;listening=false;lastFeed=lastAgents=undefined;card(null);$('timeline').replaceChildren()
+ mask();receipts();$('approval').hidden=true;$('connections').replaceChildren()
+ $('desk').hidden=$('subscription').hidden=true;$('auth').hidden=false
+ $('value').value='';routes=[];show('');$('apps').replaceChildren();$('reasons').replaceChildren()
+ $('title').textContent=invite?'创建远程账号':'登录 Neo'
+ $('login').textContent=invite?'接受邀请并注册':'登录'
+ $('intro').textContent=invite?'为此 Mac 创建独立账号，请使用独立密码。':'首次登录请在 Mac 的 Gateway 面板生成邀请。'
+ if(oauth)$('intro').textContent='登录 Ettune 后确认新连接。已有且未撤销的有效 AI 授权也会恢复。'
+ $('password').autocomplete=invite?'new-password':'current-password'
+}
+function options(id,items){
+ const old=$(id).value
+ $(id).replaceChildren(...items.map(([value,label])=>new Option(label,value)))
+ if(items.some(x=>x[0]===old))$(id).value=old
+}
+let allRoutes=[],lastControls='',expanded=false,plan=[],remaining=0,executing=false
+const blockedText={permission_required:'在 Mac 的 Neo 打开「设备与对话 → 管理长期授权」，只开启需要的项目。',offline:'这些是发往手机的动作，需局域网配对并打开手机对话页。远程接收 ChatGPT 和 Muse 请使用下方接收开关。',busy:'Mac 正在执行其他任务，完成后自动恢复。',disabled:'在 Mac 的 Neo 里开启 AI 连接。',unavailable:'请检查 Mac 是否已安装对应应用。'}
+const groupNames={permission_required:'待 Mac 授权',offline:'需要手机配对',busy:'设备忙碌',disabled:'设备操作已关闭',unavailable:'未安装'}
+const priority=['mac.launch','mac.search','mac.open','mac.read','mac.clip','mac.note','wechat.select','mac.folder','mac.maps']
+function available(action,target){return routes.some(r=>r.action===action&&r.targets.some(t=>t.target===target))}
+function first(action){return routes.find(r=>r.action===action)?.targets[0]?.target}
+function button(label,fn){
+ const el=document.createElement('button')
+ el.type='button';el.className='alt';el.textContent=label;el.onclick=fn;return el
+}
+function lockControls(flag){
+ $('actions').setAttribute('aria-busy',String(flag))
+ $('follow').hidden=flag
+ for(const id of ['personal','browserBox','shortcuts','manual','commandBar','examples','preview','follow'])$(id).inert=flag
+}
+function targets(){
+ const item=routes.find(r=>r.action===$('action').value)
+ options('target',(item?.targets||[]).map(t=>[t.target,t.target]))
+ $('field').hidden=!item||item.input==='none'
+ $('value').placeholder=({text:'输入正文',contact:'完整会话名',query:'输入关键词'})[item?.input]||''
+ $('run').disabled=!item||remaining<=0
+ $('hint').textContent=remaining<=0?messages.quota:({'draft.create':'只存进 Neo 草稿箱，不进入第三方应用。','social.search':'仅打开默认浏览器，不读取结果。','wechat.select':'可能标记已读，不发送消息。','mac.read':'只读取 Neo 在 Mac 的 Chrome 中打开的网页。','mac.clip':'将 Neo 当前网页摘录保存至文本编辑。','mac.note':'把手机上的内容写入 Mac 文稿。'})[item?.action]||''
+}
+let appStates=[]
+$('jumpLog').onclick=()=>$('timeline').scrollIntoView({block:'start',behavior:'smooth'})
+$('inspect').onclick=()=>run(async()=>{
+ $('appStatus').textContent='正在向 Mac 查询…'
+ try{
+  const s=await post('state',{inspect:true})
+  updateLive(s)
+  appStates=s.appStates||[]
+  expanded=true;renderApps()
+  const front=appStates.find(t=>t.state==='foreground')
+  $('appStatus').textContent=appStates.length?new Date().toLocaleTimeString()+' · '+(front?'前台为 '+front.target:'当前前台不在已授权列表')+' · 仅显示已授权应用':'未取得状态，请检查 Mac 版本和授权。'
+ }catch(e){$('appStatus').textContent='查询失败';throw e}
+})
+function renderBrowser(){
+ const commands=routes.find(r=>r.action==='mac.browser')?.targets||[]
+ $('browserBox').hidden=!commands.length
+ const labels=['后退','前进','刷新','上翻','下翻','回到顶部','跳到底部','列出链接']
+ const keys=['返回上一页','浏览器前进','刷新网页','网页向上翻页','网页向下翻页','网页回到顶部','网页跳到底部','列出网页链接']
+ const controls=commands.map(({target})=>button(labels[keys.indexOf(target)]||target,()=>execute([{action:'mac.browser',target}])))
+ if(first('mac.read'))controls.push(button('读取正文',()=>execute([{action:'mac.read',target:first('mac.read')}])))
+ $('browserKeys').replaceChildren(...controls)
+}
+function renderApps(){
+ const list=routes.find(r=>r.action==='mac.launch')?.targets.map(t=>t.target)||[]
+ const order=['微信','Chrome','备忘录','计算器','ChatGPT','Safari']
+ const targets=[...order.filter(t=>list.includes(t)),...list.filter(t=>!order.includes(t))]
+ $('shortcuts').hidden=!targets.length
+ $('expandApps').hidden=targets.length<=6
+ $('expandApps').textContent=expanded?'收起':'全部 '+targets.length+' 个'
+ $('apps').replaceChildren(...targets.slice(0,expanded?targets.length:6).map(target=>{
+  const b=button(target,()=>execute([{action:'mac.launch',target}]))
+  const state=appStates.find(x=>x.target===target)?.state
+  b.className=state||'';b.disabled=remaining<=0
+  if(state){const tag=document.createElement('span');tag.textContent=launchLabels[state]||'未知';b.append(tag)}
+  return b
+ }))
+}
+$('expandApps').onclick=()=>{expanded=!expanded;renderApps()}
+function syncControls(s){
+ remaining=s.usage.limit-s.usage.used
+ const key=JSON.stringify([s.discovery.routes,s.discovery.status,s.phoneAllow,remaining<=0])
+ if(lastControls===key)return
+ lastControls=key
+ allRoutes=s.discovery.routes||[]
+ routes=allRoutes.map(r=>({...r,targets:r.targets.filter(t=>t.status==='ready')})).filter(r=>r.targets.length)
+ const rank=r=>priority.includes(r.action)?priority.indexOf(r.action):99
+ routes.sort((a,b)=>rank(a)-rank(b))
+ if(readerSource==='web'&&!allRoutes.some(r=>r.action==='mac.read'&&r.targets.some(t=>['ready','busy'].includes(t.status))))closeReader()
+ const old=$('action').value
+ options('action',routes.map(r=>[r.action,names[r.action]||r.action]))
+ if(old!==$('action').value)$('value').value=''
+ appStates=[];$('appStatus').textContent=''
+ targets();renderApps();renderBrowser()
+ $('manual').hidden=!routes.length
+ $('empty').hidden=!!routes.length
+ $('empty').textContent=messages[s.discovery.status]||'暂无可执行操作，查看下方原因或检查网关账号权限。'
+ const groups=new Map()
+ for(const r of allRoutes){
+  for(const status of new Set(r.targets.map(t=>t.status))){
+   if(status==='ready')continue
+   if(!groups.has(status))groups.set(status,[])
+   const targets=r.targets.filter(t=>t.status===status).map(t=>t.target)
+   groups.get(status).push((names[r.action]||r.action)+(status==='offline'?'':' · '+targets.join('、')))
+  }
+ }
+ $('blocked').hidden=!groups.size
+ $('why').textContent='其他操作为什么不能用？'
+ $('reasons').replaceChildren(...[...groups].map(([k,items])=>{
+  const el=document.createElement('p'),title=document.createElement('strong')
+  title.textContent=groupNames[k]||'暂不可用'
+  el.append(title,document.createElement('br'),items.join('；'),document.createElement('br'),blockedText[k]||'请检查网关状态。')
+  return el
+ }))
+ const examples=[]
+ if(first('mac.launch'))examples.push('打开'+(available('mac.launch','微信')?'微信':first('mac.launch')))
+ if(s.phoneAllow?.includes('volume'))examples.push('音量调到 30%')
+ if(first('mac.search'))examples.push('在 '+(available('mac.search','GitHub')?'GitHub':first('mac.search'))+' 搜索 Swift')
+ if(s.phoneAllow?.includes('screen'))examples.push('截个图')
+ if(!examples.length&&first('mac.read'))examples.push('读取当前网页')
+ $('command').placeholder=examples[0]?'比如，'+examples[0]:'输入一句话'
+ $('examples').replaceChildren(...(first('mac.read')||s.phoneAllow?.includes('files')?[button('远程阅读',()=>readingMenu())]:[]),...examples.map(text=>button(text,()=>{resetPlan();$('command').value=text;$('command').focus()})))
+ if(plan.some(x=>!available(x.action,x.target)))resetPlan()
+ if(plan.length)$('confirmPlan').disabled=remaining<plan.length
+}
+function resolve(action,target,value){
+ const r=allRoutes.find(r=>r.action===action)
+ if(!r)throw Error('本账号未授权「'+names[action]+'」。请在 Mac 的 Gateway 管理账号权限。')
+ const t=r.targets.find(t=>target?t.target.toLowerCase()===target.toLowerCase():true)
+ if(!t)throw Error('没有找到该目标，请从「更多操作」选择支持的应用或网站。')
+ if(t.status!=='ready')throw Error(t.target+' · '+(blockedText[t.status]||'当前无法操作'))
+ return {action,target:t.target,...(value===undefined?{}:{value})}
+}
+function parseCommand(text){
+ const q=text.trim().replace(/^(?:请帮我|帮我|请)\s*/,'')
+ let m
+ if(available('mac.browser',q))return [resolve('mac.browser',q)]
+ if((m=q.match(/^(?:新建文稿|写到电脑|写到Mac)\s*[：:]\s*([\s\S]+)$/i)))return [resolve('mac.note',null,m[1])]
+ if((m=q.match(/^(?:微信会话|微信找|打开微信会话)\s*[：: ]\s*(.+)$/)))return [resolve('wechat.select',null,m[1])]
+ if(/^(?:读取|读|用 Mac 阅读|用电脑阅读)当前网页$/.test(q))return [resolve('mac.read')]
+ if(/^(?:把)?当前网页保存为文稿$/.test(q))return [resolve('mac.clip')]
+ if((m=q.match(/^(?:在|用)?(.+?)\s*(?:搜索|查找)\s*[：:]?\s*(.+)$/))){
+  const query=m[2].trim()
+  if(!query||query.length>120)throw Error('请输入 1 至 120 个字符的关键词。')
+  if(/^(抖音|X|推特|Twitter)$/i.test(m[1].trim()))return [resolve('social.search',m[1].trim()==='抖音'?'抖音':'X',query)]
+  return [resolve(m[1].trim()==='地图'?'mac.maps':'mac.search',m[1].trim(),query)]
+ }
+ if((m=q.match(/^打开\s*(.+?)文件夹$/)))return [resolve('mac.folder',m[1])]
+ if((m=q.match(/^(?:打开|启动)\s*(.+?)(?:[。！])?$/))){
+  const target=m[1].trim()
+  if(/[、,，]/.test(target)){
+   const parts=target.split(/[、,，]/).map(t=>t.trim())
+   if(parts.length>3||parts.some(t=>!t))throw Error('一次可启动 2 至 3 个应用，用顿号隔开。')
+   const steps=parts.map(t=>resolve('mac.launch',t))
+   if(new Set(steps.map(x=>x.target)).size!==steps.length)throw Error('同一应用只需填写一次。')
+   return steps
+  }
+  const app=allRoutes.find(r=>r.action==='mac.launch')?.targets.some(t=>t.target.toLowerCase()===target.toLowerCase())
+  return [resolve(app?'mac.launch':'mac.open',target)]
+ }
+ throw Error('请选择一条示例指令，或使用下方「更多操作」。')
+}
+let lastApp='',lastAppAt=0
+function canonical(name){
+ const t=name.trim()
+ return new Map([['谷歌浏览器','Chrome'],['谷歌邮箱','Gmail'],['油管','YouTube'],['哔哩哔哩','B站'],['微信电脑版','微信'],['wechat','微信'],['企微','企业微信'],['wecom','企业微信'],['推特','X'],['电报','Telegram'],['备忘','备忘录'],['计算器应用','计算器'],['谷歌云盘','Google Drive']]).get(t.toLowerCase())||t
+}
+function understand(text){
+ const q=text.trim().replace(/^(?:麻烦你?|请)?(?:帮我|给我|替我)?\s*/,'').replace(/^(?:在|用|让)?(?:我的)?(?:电脑|Mac)(?:上|端)?\s*/i,'')
+ const draft=q.match(/^(?:新建|保存|写)?\s*([^：:\n]{1,24}?)\s*草稿\s*[：:]\s*([\s\S]+)$/i)
+ if(draft)return [resolve('draft.create',canonical(draft[1]),draft[2])]
+ const short=q.replace(/[。！!？?]$/,'').trim()
+ let m
+ const local=(tool,method,params={},confirmText='')=>{
+  if(!document.querySelector('[data-tool="'+tool+'"]'))throw Error('本账号未开启'+personalNames[tool]+'控制，请在 Mac 网关检查个人权限。')
+  return {tool,method,params,confirmText}
+ }
+ if(/^(?:看看|查一下|查询|查看|查|现在的)?(?:当前)?音量(?:是多少|多大|多少)?$/.test(short))return local('volume','status')
+ if(/^(?:打开|开启)?静音$/.test(short))return local('volume','mute')
+ if(/^(?:取消静音|解除静音|关闭静音|打开声音)$/.test(short))return local('volume','unmute')
+ if((m=short.match(/^(?:把|将)?(?:电脑|Mac)?(?:的)?(?:音量|声音)\s*(?:调整到|调到|调成|设为|设置为|调至|设成|设置成)?\s*(\d{1,3})\s*[%％]?$/i))){
+  const level=Number(m[1])
+  if(level>100)throw Error('音量范围是 0 到 100。')
+  return local('volume','set',{level},level>70?'把 Mac 音量调到 '+level+'%，声音可能很大。':'')
+ }
+ if(/^(?:截屏|截图|截个图|截一张图|截一下屏|截取主屏|看看(?:电脑|Mac)?屏幕|查看(?:电脑|Mac)?屏幕)$/i.test(short))return local('screen','screen',{},'截取一次 Mac 主屏并传回此页面，画面可能含隐私。')
+ if(/^(?:看一下|看看|查看|读取|显示)(?:电脑|Mac)?(?:的)?剪[贴切]板(?:内容)?$/i.test(short))return local('clipboard','read',{},'读取 Mac 剪贴板中的纯文本，内容可能含隐私。')
+ if(/^(?:看看|查看|列出|查询)(?:交换目录|交换文件|交换区|交换目录里的文件)$/.test(short))return local('files','list',{},'读取 Neo 交换目录的文件名和大小。')
+ if(/^(?:打开交换目录|打开交换文件夹)$/.test(short))return local('files','reveal')
+ if(/^(?:手机互传|互传文件|上传文件|传文件到电脑|写入剪贴板)$/.test(short))return local(short==='写入剪贴板'?'clipboard':'files','panel')
+ if((m=short.match(/^(?:打开|启动)\s*(.+?)\s*[，,]?\s*(?:并且|并|然后|再)?(?:把它|将它)?(?:放在|放到|放|移到|靠)(左边|右边|左侧|右侧|左|右)$/))){
+  const launch=resolve('mac.launch',canonical(m[1]))
+  const left=m[2].startsWith('左')
+  return {...local('windows',left?'left':'right',{target:launch.target},'启动 '+launch.target+'，确认启动后将窗口放在'+(left?'左侧':'右侧')+'。'),launch}
+ }
+ const layout=short.match(/^(?:把|将)?(.+?)(?:的)?(?:窗口)?\s*(?:放到|移到|放在|放|移至|靠|在)?(左边|右边|左侧|右侧|左半屏|右半屏|靠左|靠右|铺满|最大化|隐藏|前置)$/)
+ const front=short.match(/^(隐藏|前置|显示|最大化)\s*(.+)$/)
+ if(!/搜索|查找|搜一下|^(打开|启动|新建文稿|在|写到|微信会话)/.test(short)&&(layout||front)){
+  let target=(layout?layout[1]:front[2]).trim()
+  const op=layout?layout[2]:front[1]
+  if(/^(它|这个应用|刚才的应用)$/.test(target)){
+   if(!lastApp||Date.now()-lastAppAt>120000)throw Error('请告诉我应用名，例如「把微信放左边」。')
+   target=lastApp
+  }
+  target=resolve('mac.launch',canonical(target)).target
+  const method=op.includes('左')?'left':op.includes('右')?'right':op==='隐藏'?'hide':/最大化|铺满/.test(op)?'fill':'show'
+  return local('windows',method,{target})
+ }
+ if(/^(?:打开|启动|帮我打开|开一下)$/.test(short))throw Error('要打开哪个应用？试试下方示例。')
+ if(/^(?:删除|发送|转账|支付|关机|运行命令|不要|别|别再)/.test(short))throw Error('这条指令不支持，没有执行。')
+ const normalized=q.replace(/^(?:打开一下|开一下|帮我开|启动一下|打开|启动)\s*(?:电脑|Mac)?(?:上的?)?\s*/i,'打开')
+ if(/^打开微信会话/.test(normalized))return parseCommand(normalized)
+ if(/^打开/.test(normalized)&&!/(?:搜索|查找|搜一下)/.test(normalized)){
+  const target=normalized.slice(2).replace(/[。！!？?]$/,'').trim()
+  if(/^(下载|桌面|文稿|图片|影片|音乐)(文件夹|目录)?$/.test(target))return [resolve('mac.folder',target.replace(/文件夹|目录/,'').trim())]
+  return parseCommand('打开'+target.split(/、|，(?:然后|再)?(?:打开|启动)?|,|和|以及|然后打开|再打开/).map(canonical).join('、'))
+ }
+ if(/^(?:新建文稿|写到电脑|写到Mac|微信会话|微信找|打开微信会话)/i.test(q))return parseCommand(q)
+ if((m=q.match(/^(?:在|用)?(.+?)(?:上|里)?\s*(?:搜索一下|搜一下|搜索|查找|搜)\s*[：:]?\s*(.+)$/))){
+  if(/(?:然后|，再|并且|接着)/.test(m[2]))throw Error('搜索与后续操作请分开发送。')
+  return parseCommand('在 '+canonical(m[1])+' 搜索 '+m[2])
+ }
+ if(allRoutes.some(r=>['mac.launch','mac.open'].includes(r.action)&&r.targets.some(t=>t.target.toLowerCase()===canonical(short).toLowerCase())))return parseCommand('打开'+canonical(short))
+ return parseCommand(q)
+}
+function openTool(item){
+ const {tool,method,params}=item
+ $('personalTools').open=true
+ document.querySelector('[data-tool="'+tool+'"]').click()
+ if(tool==='windows'){$('winApp').value=params.target;if(!$('winApp').value)return show('应用状态已变化，请刷新。',true)}
+ if(method==='set'){$('level').value=params.level;$('level').oninput()}
+ $('personal').scrollIntoView({block:'nearest'})
+ if(tool==='windows'&&lastApp!==params.target)lastApp=''
+ if(method==='panel'){show('请在下方选择文件或输入文本，完成后点按对应操作。');return}
+ $('command').value=''
+ control(tool,method)
+}
+
+let pendingTool=null
+function resetPlan(){
+ plan=[];pendingTool=null;$('preview').hidden=true;$('summary').textContent=''
+ $('confirmPlan').disabled=false
+}
+$('command').oninput=resetPlan
+$('cancelPlan').onclick=resetPlan
+$('prepare').onclick=()=>{
+ if(busy||document.hidden)return
+ resetPlan();show('');$('follow').replaceChildren();$('progress').textContent='';$('utterance').textContent=''
+ try{
+  const text=$('command').value.trim()
+  if(/^(?:接收|停止接收)\s*(?:Mac|电脑)任务$/i.test(text)){
+   $('command').value=''
+   return mobileAction(text.startsWith('停止')?'stop':'start')
+  }
+  if(/^(?:双向测试|测试连接|测试手机连接)$/.test(text)){$('command').value='';return probeRequest('start')}
+  if(!text)throw Error('请输入指令，也可以点上方示例。')
+  const read=text.replace(/^(?:请)?(?:帮我|替我)?\s*(?:(?:用|让)\s*(?:电脑|Mac)\s*)?/i,'').replace(/[。！!？?]$/,'')
+  const match=read.match(/^(?:远程阅读|阅读|读一下|读一读|查看文件|读文件|看一下文件)\s*[：:]?\s*(.*)$/)
+  if(match&&!/^(?:当前网页|网页正文)$/.test(match[1])){
+   const query=match[1].replace(/^(?:交换目录里?的?|电脑上?的?文件|文件[：:])/, '').trim()
+   $('command').value=''
+   if(query&&document.querySelector('[data-tool="files"]'))return findReading(query,readingFolder?.id)
+   return readingMenu(query)
+  }
+  if(match)$('command').value='读取当前网页'
+  if(wxRoute(text))return
+  const intent=understand($('command').value.trim())
+  if(!Array.isArray(intent)){
+   if(!intent.confirmText)return openTool(intent)
+   pendingTool=intent
+   $('summary').textContent=intent.confirmText
+   $('cost').textContent=intent.launch?'启动计 1 次，窗口布局免费。':'仅本次操作 · 经过云中转 · 不消耗次数'
+  }else{
+   plan=intent
+   if(plan.length===1&&['mac.launch','mac.folder'].includes(plan[0].action))return execute(plan,true)
+   $('summary').textContent=plan.map(x=>names[x.action]+' · '+x.target+(x.value?'\n'+x.value:'')).join('\n')
+   $('cost').textContent=(plan[0].action==='wechat.select'?'可能标记已读。':'')+'预计 '+plan.length+' 次 · 剩余 '+Math.max(0,remaining)+' 次'
+   $('confirmPlan').disabled=remaining<plan.length
+  }
+  $('preview').hidden=false
+ }catch(e){show(e.message,true)}
+}
+$('confirmPlan').onclick=()=>{
+ if(busy||document.hidden)return
+ if(pendingTool){
+  const item=pendingTool;resetPlan()
+  if(item.launch)return execute([item.launch],true,item)
+  openTool(item)
+ }
+ else if(plan.length)execute(plan,true)
+}
+function follow(action){
+ const links=[]
+ if(['mac.open','mac.search','mac.browser'].includes(action)&&first('mac.read'))links.push(['读取当前网页','mac.read'])
+ if(['mac.open','mac.search','mac.browser','mac.read'].includes(action)&&first('mac.clip'))links.push(['当前网页转文稿','mac.clip'])
+ $('follow').replaceChildren(...links.map(([name,key])=>button(name+' · 1 次',()=>execute([{action:key,target:first(key)}]))))
+}
+async function sendStep(input,step){
+ const requestId=newRequestId()
+ const start=Date.now()
+ let live=true,received=false,checking=false
+ const display=()=>{
+  if(live)$('progress').textContent=step+' · '+(received?'Mac 已接收，正在处理':'已发出，等待 Mac 接收')+' · '+((Date.now()-start)/1000).toFixed(1)+' 秒'
+ }
+ display()
+ const tick=setInterval(display,300)
+ const check=setInterval(async()=>{
+  if(checking||received||!requestId||document.hidden)return
+  checking=true
+  try{
+   const r=await fetch('/state',{method:'POST',headers:{'X-Neo-Remote':'1','Content-Type':'application/json'},body:JSON.stringify({watch:requestId}),signal:AbortSignal.timeout(3500)})
+   if((await r.json()).pending?.id===requestId)received=true
+  }catch{}finally{checking=false}
+ },1100)
+ let reply
+ try{reply=await post('invoke',{input,requestId});return reply}
+ finally{
+  live=false;clearInterval(tick);clearInterval(check)
+  $('progress').textContent=step+' · '+(reply?'已收到 Mac 回执':'请核对下方提示')+' · '+((Date.now()-start)/1000).toFixed(1)+' 秒'
+ }
+}
+function execute(inputs,fromCommand=false,layout=null){
+ if(!inputs.length||busy)return
+ if(inputs.some(x=>!available(x.action,x.target)))return show('可用操作已变化，请刷新。',true)
+ if(remaining<inputs.length)return show('剩余额度不足，未执行。',true)
+ return run(async()=>{
+  lastApp=''
+  $('utterance').textContent=fromCommand&&!inputs.some(x=>x.value)?$('command').value:''
+  executing=true;lockControls(true);resetPlan();$('follow').replaceChildren()
+  closeReader()
+  const readingEpoch=readerEpoch
+  let synced=false,completed=[]
+  try{
+   for(const input of inputs){
+    if(completed.length&&document.hidden)throw Error('页面已转入后台，已停止后续操作。')
+    show([...completed,'正在等待 Mac · '+input.target].join('\n'))
+    $('feedback').scrollIntoView({block:'nearest'})
+    const r=await sendStep(input,'第 '+(completed.length+1)+' / '+(layout?2:inputs.length)+' 步')
+    appStates=[];$('appStatus').textContent='';renderApps()
+    if(input.action==='mac.read'&&r.untrustedPageText){
+     if(!document.hidden&&readingEpoch===readerEpoch)readPage('Chrome · 当前网页摘录',{text:r.untrustedPageText},'',true)
+     else throw Error('已隐藏网页内容，请重新读取。')
+    }
+    const text=input.action==='mac.read'&&r.untrustedPageText?'已在远程阅读中显示网页摘录。':r.status==='launch_verified'&&r.launch?'Mac 已确认「'+r.target+'」'+launchLabels[r.launch.state]+'。':r.untrustedPageText||messages[r.status]||r.status
+    completed.push(text+(r.pageTitle?'\n'+r.pageTitle:'')+(r.characters?' · '+r.characters+' 字符':''))
+    $('message').scrollTop=0
+    show(completed.join('\n'))
+    if(inputs.length>1&&r.status!=='launch_verified')throw Error('未能核实启动结果，后续操作已停止。')
+    if(input.action==='mac.launch'&&r.status==='launch_verified'&&['running','foreground'].includes(r.launch?.state)&&r.target===input.target){
+     lastApp=inputs.length===1?input.target:'';lastAppAt=Date.now()
+    }
+    if(layout){
+     if(document.hidden||r.status!=='launch_verified'||r.target!==input.target||!['foreground','running'].includes(r.launch?.state))throw Error('无法确认启动或已切到后台，未调整窗口。')
+     const requestId=newRequestId()
+     $('progress').textContent='第 2 / 2 步 · 正在调整窗口'
+     const result=await post('control',{tool:'windows',method:layout.method,target:input.target,requestId})
+     completed.push(messages[result.status]||result.status)
+     show(completed.join('\n'))
+     $('progress').textContent='已收到两步回执'
+    }else if(inputs.length===1)follow(input.action)
+   }
+   if(fromCommand)$('command').value=''
+   else if(inputs[0].value!==undefined)$('value').value=''
+  }catch(e){
+   if($('desk').hidden)throw e
+   if(layout)$('progress').textContent='组合已停止'
+   show([...completed,(inputs.length>1?'组合已停止。':'')+e.message].join('\n'),true)
+  }finally{
+   try{if(!$('desk').hidden){await refresh();synced=true}}catch(e){
+    if(!$('auth').hidden)throw e
+    $('syncState').textContent='状态刷新失败，请先核实结果，避免重复执行。'
+   }finally{executing=false;lockControls(!synced)}
+  }
+ })
+}
+
+function connected(agents=[]){
+ $('connected').hidden=!agents.length
+ $('connections').replaceChildren(...agents.map(a=>{
+  const row=document.createElement('article'),title=document.createElement('strong'),desc=document.createElement('small'),stop=document.createElement('button')
+  title.textContent=a.callback.startsWith('https://agent.meta.ai/')?'Muse':a.callback.startsWith('https://chatgpt.com/')?'ChatGPT':a.callback
+  desc.textContent=(a.allow.map(k=>names[k]||k).join('、')||'只读')+(a.dispatchSuite?' · 指令回执回归':'')+(a.projectCheck==='regression'?' · 目录回归与副本预览':a.projectCheck==='preview'?' · JS 语法检查及副本预览':a.projectCheck?' · JS 语法检查':a.projectRead?' · 项目状态只读（经云中转）':'')+(a.resourceRead?' · Mac 资料只读（经云中转）':'')+(a.paused?' · 已暂停':'')+(a.persistent?' · 长期授权':' · 到期 '+new Date(a.until).toLocaleString())
+  stop.textContent='撤销授权';stop.className='alt'
+  stop.onclick=()=>run(async()=>{await post('disconnect',{publicId:a.publicId});await refresh();show('已撤销授权')})
+  row.append(title,desc,stop);return row
+ }))
+}
+function bindScopeSelection(){
+ const list=$('agentActions')
+ const inputs=[...list.querySelectorAll('input[type=checkbox]:enabled')]
+ const update=()=>{
+  const n=inputs.filter(input=>input.checked).length
+  $('scopeCount').textContent='已选 '+n+' / '+inputs.length+' 项'
+  $('selectAll').disabled=n===inputs.length
+  $('clearAll').disabled=n===0
+  $('approve').textContent=n?'允许所选操作':'允许只读'
+ }
+ const toggle=checked=>{for(const input of inputs)input.checked=checked;update()}
+ $('selectAll').onclick=()=>toggle(true)
+ $('clearAll').onclick=()=>toggle(false)
+ list.onchange=update
+ update()
+}
+async function consent(s){
+ const info=await post('oauth/decision',{flow:oauth,decision:'info'})
+ $('owner').textContent='正在使用 '+s.user+' 授权'
+ $('callback').textContent='授权回调地址 · '+info.callback
+ $('agentActions').replaceChildren(...(s.discovery.routes||[]).filter(r=>r.action!=='mac.browser').map(r=>{
+  const label=document.createElement('label'),input=document.createElement('input')
+  input.type='checkbox';input.value=r.action
+  label.append(input,document.createTextNode(names[r.action]||r.action));return label
+ }))
+ const selected=()=>[...$('agentActions').querySelectorAll('input:checked')].map(i=>i.value)
+ bindScopeSelection()
+ const decide=decision=>run(async()=>{
+  const r=await post('oauth/decision',{flow:oauth,decision,allow:selected(),persistent:$('persistent').checked})
+  location.replace(r.url)
+ })
+ $('approve').onclick=()=>decide('allow')
+ $('reject').onclick=()=>decide('deny')
+ $('auth').hidden=true;$('approval').hidden=false
+}
+async function refresh(){
+ const s=await post('state')
+ if(oauth)return consent(s)
+ if($('message').parentElement!==$('feedback'))$('feedback').prepend($('message'))
+ updateLive(s)
+ $('auth').hidden=true;$('desk').hidden=false;$('subscription').hidden=!s.billing
+ $('who').textContent=s.user+' · '+s.usage.plan
+
+ $('plan').textContent='Free 每月 30 次 · Pro 每月 1,000 次'
+ $('details').textContent=!s.billing?'尚未配置 Stripe 测试账户。':s.usage.until?(s.usage.renewal?'当前周期截止 ':'到期取消 ')+new Date(s.usage.until).toLocaleDateString():'已配置测试环境。'
+ $('buy').hidden=!s.billing||s.usage.plan==='Pro'
+ $('sync').hidden=!s.billing
+ $('cancel').hidden=!s.billing||!s.usage.renewal
+}
+async function run(fn){
+ if(busy)return
+ stamp++;busy=true;show('')
+ try{await fn()}catch(e){show(e.message,true)}finally{busy=false}
+}
+$('auth').onsubmit=e=>{e.preventDefault();run(async()=>{
+ mask()
+ const password=$('password').value
+ await post(invite?'register':'login',{user:$('user').value,password,invite,remember:ettune&&$('remember').checked})
+ invite='';$('password').value='';await refresh()
+})}
+$('logout').onclick=()=>run(async()=>{await post('logout');login()})
+$('action').onchange=()=>{$('value').value='';resetPlan();targets()}
+$('target').onchange=targets
+$('refresh').onclick=()=>run(refresh)
+$('actions').onsubmit=e=>{
+ e.preventDefault()
+ if(e.submitter!==$('run')||$('run').disabled)return
+ const input={action:$('action').value,target:$('target').value}
+ if(!$('field').hidden)input.value=$('value').value
+ execute([input])
+}
+for(const [id,path] of [['buy','checkout'],['cancel','cancel'],['sync','sync']])$(id).onclick=()=>run(async()=>{
+ if(id==='cancel'&&!confirm('确认测试订阅到期停止续订？'))return
+ const r=await post(path)
+ if(r.url){location.assign(r.url);return}
+ await refresh();show('订阅已同步。')
+})
+if(/^login-[a-f0-9]{64}$/.test(invite)){
+ let ticket=invite.slice(6)
+ invite=''
+ $('scan').hidden=false
+ $('usePassword').onclick=()=>{ticket='';$('scan').hidden=true;login()}
+ $('acceptScan').onclick=()=>run(async()=>{
+  $('scan').hidden=true
+  const current=ticket;ticket=''
+  try{await post('login',{ticket:current,remember:ettune&&$('rememberScan').checked});await refresh()}
+  catch(e){login();throw e}
+ })
+}else if(invite)login()
+else run(async()=>{try{await refresh()}catch(e){login();if(oauth&&e.message!==messages.login)throw e}}).then(()=>{if(syncReturn&&!$('desk').hidden)$('sync').click()})
+</script></html>

@@ -1,0 +1,5 @@
+{
+ "id":"/","name":"Neo","short_name":"Neo","lang":"zh-CN","start_url":"/","scope":"/",
+ "display":"standalone","background_color":"#fefefd","theme_color":"#fefefd",
+ "icons":[{"src":"/neo-192.png","type":"image/png","sizes":"192x192"},{"src":"/neo-512.png","type":"image/png","sizes":"512x512"}]
+}

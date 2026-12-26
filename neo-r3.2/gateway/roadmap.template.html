@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neo · 产品路线图</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6f1;color:#162f2b;font:16px/1.65 -apple-system,"PingFang SC",sans-serif;margin:0}main{width:min(1000px,92%);margin:auto}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:22px 0;justify-content:space-between}header b{font:bold 32px Arial;letter-spacing:-2px}small,footer{color:#59706b;font-size:13px}section{padding:clamp(22px,4vw,44px);background:#103d36;color:white;border-radius:24px;display:grid;grid-template-columns:2fr 1fr;gap:22px;align-items:center}h1{margin:5px 0 12px;font-size:clamp(26px,4vw,40px);line-height:1.35}p{margin:6px 0}section p{color:#cee6dc}section small{color:#a7e3ca}aside{padding:18px;background:#ffffff0d;border-radius:15px}aside b{font-size:26px}aside div{height:7px;background:#f4ce7a;border-radius:9px;margin:10px 0}aside div:before{content:"";display:block;width:80%;height:100%;background:#63dfb4;border-right:3px solid #18453c;border-radius:8px 0 0 8px}nav{margin:24px 0;gap:7px}button{cursor:pointer;border:1px solid #d9e0dc;background:white;border-radius:22px;color:inherit;font:inherit;font-size:14px;padding:7px 15px}button[aria-pressed=true]{color:white;background:#175448}details{background:white;border-radius:16px;margin:10px 0;border:1px solid #dee5df;overflow:hidden}summary{cursor:pointer;padding:20px;list-style:none;display:grid;grid-template-columns:110px auto 70px 20px;align-items:center;gap:12px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:22px}details[open] summary:after{content:"−"}em{font:600 14px monospace;color:#12725a}strong{font-size:18px}summary span{font-size:13px;text-align:center;border-radius:7px;background:#f0f3f2;padding:4px}.next span{background:#fff0c9;color:#845407}.live span{background:#daf6e8;color:#10674c}.next{border-color:#d9b361}article{margin:0 20px 22px 142px;padding-right:6%;max-width:690px}article p{margin:0 0 12px}article small{display:block;font-weight:600;color:#17715d}footer{padding:15px 0 35px}@media(max-width:680px){section{grid-template-columns:1fr}summary{padding:14px;grid-template-columns:1fr 60px 14px;gap:6px}summary strong{grid-column:1/-1;grid-row:2}article{margin:0 14px 18px;padding:0}nav button{padding:6px 10px}}@media print{nav{display:none}details{break-inside:avoid}section{background:white;color:black}section p,section small{color:#222}}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:18px 0}.path>div{background:white;padding:18px;border-radius:16px}.path strong{display:block;margin:5px 0}.path p{color:#48645e;font-size:14px}.path>div:nth-child(2){background:#fcf0ce}
+</style>
+<main><header><b>neo</b><small>产品路线图　/　AI 优先版</small></header>
+<section><div><small>NEO GATEWAY　/　MCP</small><h1>只带手机，查资料、继续开发</h1><p>0.30.0 候选版。两个模块共 24 项测试通过，仅支持单行副本，尚未上线。</p></div><aside><small>距首版真机验收</small><br><b>还剩 2 步</b><p>1 次发布 · 1 轮实测</p></aside></section>
+<div class="path"><div><small>01　资料</small><strong>找到正确的报价</strong><p>从一台 Mac 的多个授权目录识别同名文件，给出可核对的来源。</p></div>
+<div><small>02　项目</small><strong>查进度，再下任务</strong><p>先读项目状态，单独授权后在隔离副本修改、测试和回报。</p></div>
+<div><small>03　交付</small><strong>合并发布，分别验收</strong><p>用真实 iPhone 和 Muse 测两条链路。多台 Mac 和账号代用排在后续。</p></div></div>
+<nav aria-label="按进度筛选"></nav><div id="road"></div>
+<footer>当前验收项置顶。已验证包括本地和模拟器测试，具体范围见展开内容。计划版本不代表发布日期。</footer></main>
+<script>
+const rows=__DATA__
+const road=document.querySelector('#road'),nav=document.querySelector('nav')
+function draw(status){
+ for(const b of nav.children)b.setAttribute('aria-pressed',b.textContent===status)
+ road.replaceChildren()
+ for(const [v,s,title,goal,info,test,area] of [...rows.filter(r=>r[1]==='下一步'),...rows.filter(r=>r[1]!=='下一步')]){
+  if(status==='连续开发'?area!=='连续开发':status==='本次更新'?!['R1','R2','R3.1','R4.1','R4.2','RC1','验收 1'].includes(v):status!=='全部'&&status!==s)continue
+  const card=document.createElement('details')
+  card.open=s==='下一步'||!['全部','本次更新'].includes(status)
+  card.className=s==='下一步'?'next':s==='已上线'?'live':''
+  card.innerHTML='<summary><em>'+v+'</em><strong>'+title+'</strong><span>'+s+'</span></summary><article><small>'+area+'</small><p>'+goal+'</p><p>'+info+'</p><small>验收条件</small><p>'+test+'</p></article>'
+  road.append(card)
+ }
+}
+for(const key of ['本次更新','连续开发','全部','隔离验证','已上线','已验证','待验收','下一步','计划']){
+ const b=document.createElement('button');b.type='button';b.textContent=key;b.onclick=()=>draw(key);nav.append(b)
+}
+draw('本次更新')
+</script></html>

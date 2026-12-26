@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neo · 连接 Mac</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f5;color:#182f28;font:16px/1.6 -apple-system,sans-serif}
+main{max-width:460px;margin:8vh auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+b{font-size:28px;letter-spacing:-1px}small,p{color:#50665e}h1{font-size:25px;margin:0}
+button,input,output{display:block;width:100%;border:0;border-radius:15px;text-align:center}
+input,output{font:600 30px/2.6 ui-monospace,monospace;letter-spacing:.2em;background:white;color:inherit;margin:24px 0}
+button{font:inherit;font-weight:600;padding:14px;background:#14644f;color:white;margin-top:12px}
+button:disabled{opacity:.5}#cancel{color:#14644f;background:transparent}#status{color:#174c3c}
+[hidden]{display:none}
+</style>
+<main>
+<header><b>neo</b><small>设备配对 · 本地测试</small></header>
+<h1 id="title">连接这台 Mac</h1>
+<p id="hint">在手机上用同一账号确认。配对不会给 AI 增加权限。</p>
+<form id="form">
+<output id="digits" hidden></output>
+<input id="code" aria-label="Mac 配对码" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" placeholder="六位数字" hidden>
+<small id="time"></small>
+<button id="go" disabled>生成配对码</button>
+<button id="cancel" hidden type="button">取消配对</button>
+<button id="check" hidden type="button">核对本次绑定</button>
+<button id="undo" hidden type="button">撤销本次未保存的绑定</button>
+</form>
+<p id="status" role="status"></p>
+<section id="devices" hidden>
+<button type="button" id="verify">核对本机凭据</button>
+<p id="verification" role="status"></p>
+<button type="button" id="list">查看已登记设备</button>
+<div id="items" aria-live="polite"></div>
+<button type="button" hidden id="forget">已核对，仅清除本机配对记录</button>
+</section>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const mac=location.pathname==='/mac',go=el('go'),code=el('code'),cancel=el('cancel')
+let active=false,busy=false,deadline=0
+if(!mac){
+ el('title').textContent='确认连接 Mac'
+ el('hint').textContent='输入自己 Mac 上显示的配对码。请勿确认别人发来的号码。'
+ code.hidden=false
+ code.required=true
+ go.textContent='确认配对'
+}
+go.disabled=typeof window.neoPair!=='function'
+if(mac&&!go.disabled){
+ el('devices').hidden=false
+ const messages=new Map(Object.entries({
+  credential_valid:'本机凭据与中转登记一致。此检查不代表 Mac 正在接收任务。',
+  credential_rejected:'本机凭据未通过验证，请核对设备登记后重新配对。',
+  not_listed:'当前账号未登记这台 Mac。请检查登录账号及设备是否已撤销。',
+  wrong_site:'本机保存的中转地址与登记不一致，已停止验证。',
+  changed:'登记版本已变化，请刷新设备列表，再核对是否需要重新配对。',
+  login:'登录已失效，请重新登录后核对。',
+  missing:'未找到本机凭据，请先核对设备列表。',
+  local_error:'无法读取本机凭据，请检查本机存储。',
+  not_configured:'当前客户端尚未接入本机凭据存储。',
+  offline:'无法确认中转状态，请检查网络后重试。本机登记未更改。'
+ }))
+ el('verify').onclick=async()=>{
+  const label=el('verification')
+  el('verify').disabled=true
+  label.textContent='正在核对…'
+  try{
+   const r=await window.neoPair('verify')
+   label.textContent=messages.get(r.status)||messages.get('offline')
+  }catch{label.textContent=messages.get('offline')}
+  finally{el('verify').disabled=false}
+ }
+ el('list').onclick=async()=>{
+  const items=el('items')
+  items.replaceChildren()
+  try{
+   const r=await window.neoPair('list')
+   if(r.status!=='devices')throw Error()
+   const labels=new Map([['registered','已登记 · 尚未收到连接'],['listening','正在等待任务'],['recent','近期联系过 · 未在等待任务'],['stale','超过 14 秒未联系 · 请检查连接']])
+   items.textContent=r.devices.length?'查询时的连接状态 · '+new Date().toLocaleTimeString():'当前账号没有已登记设备。'
+   for(const d of r.devices){
+    const row=document.createElement('p')
+    row.textContent='Mac · '+d.id.slice(0,12)+' · 版本 '+d.revision+' · '+(labels.get(d.state)||'状态未知')
+    items.append(row)
+   }
+  }catch{items.textContent='无法读取设备列表，请核对登录和网络。'}
+ }
+ el('forget').onclick=()=>run('forget')
+ run('restore')
+}
+function finish(message,again=false){
+ active=false
+ el("check").hidden=el("undo").hidden=true
+ el('digits').hidden=cancel.hidden=true
+ el('digits').textContent=el('time').textContent=code.value=''
+ el('status').textContent=message
+ go.hidden=!again
+ code.hidden=mac||!again
+}
+async function run(op){
+ if(busy||(!active&&el('verify').disabled))return
+ el('verify').disabled=true
+ el('verification').textContent=''
+ busy=go.disabled=cancel.disabled=true
+ try{
+  const r=await window.neoPair(op,op==='approve'?code.value:'')
+  if(r.status==='empty')return
+  if(r.status==='unreadable'){
+   finish('本机配对记录无法读取，请先核对已登记设备。清除本机记录不会撤销设备。')
+   el('forget').hidden=false
+   el('list').click()
+   return
+  }
+  if(r.status==='forgotten'){
+   el('forget').hidden=true
+   return finish('已清除本机核对记录，未修改中转上的绑定。',true)
+  }
+  if(r.status==='recovered'||r.status==='interrupted'||(op==='restore'&&r.status==='unconfirmed')){
+   finish(r.status==='recovered'?'上次申请已登记 · '+r.id.slice(0,12)+'。本机保存状态未知，请核对设备列表。':
+    r.status==='interrupted'?'上次申请未完成，请等配对码过期后重新配对。':'未查到有效的上次登记，请核对设备列表。')
+   el('forget').hidden=false
+   el('list').click()
+   return
+  }
+  if(r.status==='waiting'){
+   if(op==='begin'){
+    active=true
+    deadline=r.expiresAt
+    el('digits').textContent=r.code
+    el('digits').hidden=cancel.hidden=false
+    go.hidden=true
+    el('status').textContent='等待手机确认，请保持页面打开。'
+    tick()
+   }
+   return
+  }
+  if(r.status==='unknown'&&r.canCheck){
+   finish('连接中断，结果未知。恢复网络后核对本次申请。')
+   el('check').hidden=false
+   return
+  }
+  if(r.status==='pending'){
+   finish('原申请仍在等待，尚未完成登记。可取消申请后重新配对。')
+   cancel.hidden=false
+   return
+  }
+  if(r.status==='registered'){
+   finish('中转已登记，但 Mac 未确认保存。请撤销本次绑定后重新配对。')
+   el('undo').hidden=false
+   return
+  }
+  if(r.status==='undone')return finish('已撤销本次未保存的绑定，可以重新配对。',true)
+  if(r.status==='unconfirmed')return finish('未找到可核实的原绑定。请在设备列表核对，不要重复登记。')
+  if(r.status==='approved')return finish('手机已确认。请在 Mac 查看最终绑定结果。')
+  if(r.status==='bound')return finish('Mac 已绑定。设备在线状态需另行核对。')
+  if(r.status==='login')return finish('登录已失效，请重新登录。')
+  if(r.status==='blocked')return finish('已有申请或尝试过多，请稍后再试。',true)
+  if(r.status==='invalid')return finish('配对码无效或已过期，请核对账号和数字。',true)
+  if(r.status==='rolled_back')return finish('Mac 保存失败，已撤销本次绑定。',true)
+  if(r.status==='cancelled')return finish(op==='expire'?'配对码已过期，请重新生成。':'配对已取消。',true)
+  if(r.status==='expired')return finish('申请已过期或失效，请重新生成。',true)
+  throw Error()
+ }catch{finish('连接中断或结果未知。请先在设备列表核对，避免重复绑定。')}
+ finally{busy=go.disabled=cancel.disabled=false;el('verify').disabled=active}
+}
+function tick(){
+ if(!active)return
+ const seconds=Math.ceil((deadline-Date.now())/1000)
+ el('time').textContent='剩余 '+Math.max(0,seconds)+' 秒'
+}
+el('form').onsubmit=e=>{e.preventDefault();if(!active&&!go.hidden)run(mac?'begin':'approve')}
+el('check').onclick=()=>run('check')
+el('undo').onclick=()=>run('undo')
+cancel.onclick=()=>run('cancel')
+setInterval(()=>{if(active&&!busy){tick();run(Date.now()>=deadline?'expire':'claim')}},1000)
+</script></html>

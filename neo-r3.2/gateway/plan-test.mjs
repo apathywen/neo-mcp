@@ -1,0 +1,40 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({channel:'chrome'})
+try{
+ const d=await browser.newPage(),a=await browser.newPage({viewport:{width:390,height:844},userAgent:'iPhone',isMobile:true})
+ const state=async()=>await(await fetch('http://127.0.0.1:18742/state',{method:'POST',headers:{'X-Neo':'1'},body:'{}'})).json()
+ const s=await state()
+ await d.goto('http://127.0.0.1:18742')
+ await a.goto('http://'+s.lan)
+ await a.fill('#digits',s.pin);await a.click('#join button')
+ await d.click('#access')
+ await a.waitForFunction(()=>!document.querySelector('#question').disabled)
+ await a.click('#remote')
+ await a.getByText('打开练习页',{exact:true}).click()
+ await d.getByText('允许并记住',{exact:true}).click()
+ await a.locator('.webList button').first().waitFor()
+ const send=async text=>{await a.fill('#question',text);await a.click('#submitAI')}
+ await send('网页任务：产品名称=测试；点击生成预览')
+ await a.click('#planCancel')
+ await d.getByText('已取消，未执行。').waitFor()
+ await send('网页任务：产品名称=轻风；产品亮点=小巧静音；点击生成预览')
+ await a.click('#planRun')
+ await d.getByText(/预览 · 轻风 — 小巧静音/).waitFor()
+ console.log('Local plan, cancellation, three real Chrome operations passed')
+ if(process.env.NEO_TEST_MODEL){
+  await send('AI 网页任务：把产品名称填为晨曦，产品亮点填为小巧便携，然后点击生成预览')
+  await d.getByText('允许并记住',{exact:true}).click()
+  await a.locator('#planRun').waitFor({timeout:125000})
+  const entry=(await state()).ai.history.at(-1)
+  assert.equal(entry.steps.length,3)
+  assert(entry.steps.every(x=>x.status==='waiting'))
+  await a.screenshot({path:'mobile-plan.png'})
+  await a.click('#planRun')
+  await d.getByText(/预览 · 晨曦 — 小巧便携/).waitFor()
+  assert((await state()).ai.history.at(-1).steps.every(x=>x.status==='done'))
+  const res=await fetch('http://127.0.0.1:18742/ai/plan',{method:'POST',headers:{'X-Neo':'1'},body:JSON.stringify({session:(await state()).version,paired:true,id:entry.planId,confirm:true})})
+  assert.equal(res.status,409)
+  console.log('Live Codex planning → phone confirmation → Mac execution, replay rejected')
+ }
+}finally{await browser.close()}

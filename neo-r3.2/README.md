@@ -1,0 +1,21 @@
+# Neo R3.2
+
+Neo is a device gateway for AI clients. This release contains the Mac Gateway source, iPhone Xcode source, MCP protocol tests, and a local candidate bundle.
+
+## Included
+
+- `gateway/` Mac Gateway and MCP sources
+- `iphone/` iPhone Xcode project and Swift sources
+- `release/` test bundle, simulator app, compatibility report, checksum list, and acceptance record
+
+## Verification
+
+The local isolation suite passed 60/60. The iPhone real-device acceptance is recorded as passed by the user after on-device verification. The local automation's last phone status read is retained in the acceptance record and is not used to overwrite that user confirmation.
+
+Run the source-only checks from `gateway/` with Node.js 22.14 or newer using `npm run test:phone-controls` and `npm run test:protocol`. The full `npm run test:gateway` integration check requires the separately installed Neo Mac app executable and local macOS permissions. Use fictional data only. Do not put passwords, access tokens, personal folders, or production files in a shared directory.
+
+The iPhone simulator archive is unsigned and intended for local testing. A real-device build requires Xcode signing and the developer's own Apple account.
+
+## Scope
+
+This is a developer preview. It does not claim formal support for every application or operating system. App actions remain subject to macOS, iOS, and application permissions. Read the release checklist before connecting an AI client.

@@ -1,0 +1,10 @@
+# Local Gateway state and build output
+node_modules/
+.scratch/
+.neo-trial/
+remote-users.json
+connect.json
+stripe-test.json
+tailnet-host
+*.key
+*.pem

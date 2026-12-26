@@ -4,6 +4,12 @@
 
 Two sources hold different versions of `quote.txt`. Run a simulation or try two explicitly shared local folders. Neo gives an MCP client the source, date and a short-lived ID for each result. Compare both quotes without silently choosing the newest file.
 
+## Neo R3.2 device gateway preview
+
+The current developer preview is in [`neo-r3.2/`](neo-r3.2/). It includes the Mac Gateway source, iPhone Xcode source, protocol tests, a simulator test package, and the acceptance record. The local isolation suite passed 60/60. Real-device acceptance is recorded as passed by the user after on-device verification.
+
+Start with [`neo-r3.2/README.md`](neo-r3.2/README.md) and read the release checklist before connecting an AI client.
+
 ## Try it locally
 
 Use Node.js 22.14 or newer and npm. In the repository root run
