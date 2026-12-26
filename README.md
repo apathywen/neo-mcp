@@ -42,6 +42,11 @@ npm run demo
 npm test
 ```
 
+For a repeatable first-run check, use `npm run pilot:check`. It runs the local
+test suite, creates the fictional `.neo-trial` only when it does not exist,
+checks the local configuration, and runs the revocation sample. A failed check
+stops at the first failing command and preserves the existing trial directory.
+
 The pilot creates two temporary folders on this computer, checks both quotes over MCP, revokes one folder, verifies the other still works and removes the fixtures. No account needed. Look for `PASS`.
 
 Expected output for the separate in-memory demo
@@ -56,7 +61,7 @@ The newer quote costs USD 5 more per unit. The example client collects the sourc
 
 ## Create a local trial for your AI client
 
-After installing dependencies on macOS or Linux run `npm run setup`. It creates a private `.neo-trial` folder in this checkout, writes two fictional quotes and generates `.neo-trial/mcp.json`. It verifies both quotes with a local MCP client. No external AI settings are changed.
+After installing dependencies on macOS or Linux run `npm run setup`. It creates a private `.neo-trial` folder in this checkout, writes two fictional quotes and generates `.neo-trial/mcp.json`. It verifies both quotes with a local MCP client. No external AI settings are changed. `npm run pilot:check` performs the same first-run sequence without replacing an existing trial directory.
 
 1. After PASS, merge the neo-trial entry into a client supporting local stdio and mcpServers. Keep existing entries. Do not share the generated paths.
 2. Ask “Compare quote.txt from north and south. Which lead time fits five days?” Expect south, CNY 91, four days. This checks the stated lead time only.

@@ -12,9 +12,10 @@ The first audience is developers and power users who already use Muse, Codex, Cl
 
 1. A visitor watches the 30-second demo.
 2. They read the 5-minute quick start.
-3. They open the [20-person pilot form](https://github.com/apathywen/neo-mcp/issues/new?template=pilot.yml).
-4. We help them finish one real task with fictional or non-sensitive files.
-5. We ask them to repeat the task for seven days.
+3. They run `npm run pilot:check` and share only the PASS/FAIL summary.
+4. They open the [20-person pilot form](https://github.com/apathywen/neo-mcp/issues/new?template=pilot.yml).
+5. We help them finish one real task with fictional or non-sensitive files.
+6. We ask them to repeat the task for seven days.
 
 Success means 10 people finish the first task, 5 return within seven days, and 3 say they would pay for continued use.
 

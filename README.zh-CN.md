@@ -21,6 +21,8 @@ npm run demo
 npm test
 ```
 
+也可以运行 `npm run pilot:check` 做一次可重复的首次检查。它会运行本地测试，仅在没有 `.neo-trial` 时创建虚构样本，再检查配置并运行撤权示例。失败会停在第一个失败命令，并保留已有试用目录。
+
 pilot 自动创建两个临时文件夹，读取报价，撤销北仓后确认南仓仍可读取，最后清理样本。看到 PASS 即为通过。
 
 另一个 demo 演示会显示 studio 在 1 月 1 日报价 86 美元，office 在 1 月 2 日报价 91 美元。两份均为虚构资料。程序列出证据，使用者或 AI 可以据此计算差价。
@@ -33,7 +35,7 @@ pilot 自动创建两个临时文件夹，读取报价，撤销北仓后确认�
 
 ### 让本机 AI 客户端试读报价
 
-安装依赖后，在 macOS 或 Linux 运行 `npm run setup`。它会新建 .neo-trial 目录，放入两份虚构报价和 mcp.json 配置，用本地 MCP 客户端读取核验，不改已有 AI 配置。
+安装依赖后，在 macOS 或 Linux 运行 `npm run setup`。它会新建 .neo-trial 目录，放入两份虚构报价和 mcp.json 配置，用本地 MCP 客户端读取核验，不改已有 AI 配置。`npm run pilot:check` 可以按同一顺序检查首次安装，而且不会覆盖已有试用目录。
 
 1. 看到 PASS 后，把 mcp.json 中的 neo-trial 条目合并到支持本地 stdio 的客户端，保留原有其他条目。配置含本机路径，勿上传。
 2. 问「对比 north 和 south 的 quote.txt，哪个仓库的交期在五天以内？」预期为 south，91 元，4 天。交期不代表运输到货承诺。
