@@ -28,8 +28,8 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
-  "description": "",
+  "license": "Apache-2.0",
+  "description": "Neo Core device gateway and MCP tools",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
     "jose": "6.3.1",

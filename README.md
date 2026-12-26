@@ -10,6 +10,14 @@ The current developer preview is in [`neo-r3.2/`](neo-r3.2/). It includes the Ma
 
 Start with [`neo-r3.2/README.md`](neo-r3.2/README.md) and read the release checklist before connecting an AI client.
 
+## Open-source core and paid services
+
+This repository contains **Neo Core** and is licensed under the [Apache License 2.0](LICENSE). The free core covers the local MCP server, explicit resource selection, revocation, local device tools, and verifiable receipts. You may use, modify, and redistribute it under the license terms.
+
+**Neo Cloud** is a separate hosted product. Cross-network relay, managed device enrollment, persistent queues, team permissions, usage quotas, hosted storage, support, and service-level commitments may require a paid plan. The license does not grant access to Neo Cloud accounts, production credentials, or hosted service commitments.
+
+The Neo name, logos, domains, and hosted service are not licensed as trademarks by Apache-2.0. The root `package.json` remains `private` so this composite preview is not accidentally published to npm. GitHub distribution and the Apache-2.0 license are unaffected.
+
 ## Join the 20-person pilot
 
 Neo is looking for developers who already use MCP with Muse, Codex, Claude, ChatGPT, or Cursor. The first task is a small, repeatable workflow with fictional files. [Join the pilot](https://github.com/apathywen/neo-mcp/issues/new?template=pilot.yml) and tell us which AI client and task you want to try.
@@ -91,7 +99,7 @@ By default this alpha runs an MCP server over stdio with two in-memory fixtures.
 
 [How to report a problem](SECURITY.md) · [中文快速开始](README.zh-CN.md)
 
-This preview has no open-source license yet. All rights reserved.
+Neo Core is provided under Apache-2.0. The hosted Neo Cloud service and commercial plans are separate from this repository.
 
 ## Help shape the first real-device pilot
 
