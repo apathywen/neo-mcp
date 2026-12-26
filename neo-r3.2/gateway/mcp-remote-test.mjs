@@ -360,45 +360,7 @@ try{
   assert.equal((await job('syntax',{file:'sample.mjs'})).status,'passed')
   assert.equal((await status()).lastCheck.status,'stale')
   assert.equal((await m.listTools()).tools.length,8)
-  if(process.env.NEO_UPGRADE_PAIR){
-   const work=process.env.NEO_UPGRADE_PAIR
-   const {pathToFileURL}=await import('node:url')
-   const oldHub=(await import(pathToFileURL(work+'/hub/connect/hub.mjs'))).hub
-   const newHub=(await import(pathToFileURL(work+'/current/deploy/Neo-Connect-ettune/connect/hub.mjs'))).hub
-   const oldMac=work+'/mac/server.mjs'
-   const who=async()=> (await manage({op:'list'})).remote.agents.find(x=>x.publicId===publicId)
-   const prior=await who()
-   const switchPair=async(factory,script,expectProject)=>{
-    await stopMac()
-    const closed=once(server,'close')
-    server.close();server.closeAllConnections()
-    await closed
-    server=factory(cfg)
-    server.listen(28750,'127.0.0.1')
-    await startMac(script)
-    const current=await who()
-    assert.deepEqual(current.allow,prior.allow)
-    assert.equal(current.until,prior.until)
-    const tools=(await m.listTools()).tools.map(t=>t.name)
-    assert(tools.includes('neo_discover'))
-    assert(!tools.includes('neo_resource_read'))
-    assert.equal(tools.includes('neo_project_status'),expectProject)
-    assert.equal(tools.includes('neo_project_job'),expectProject)
-    const d=await tool('neo_discover',{})
-    assert(d.ok&&!d.resources)
-    assert.equal(d.macVersion,script==='server.mjs'?'0.30.0':undefined)
-    assert.equal((await (await fetch(base+'/healthz')).json()).version,factory===newHub?'0.30.0':'0.27.5')
-    if(expectProject){
-     assert.deepEqual(d.projectSuites,[])
-     assert.equal((await job('status')).status,'passed')
-    }
-   }
-   await switchPair(oldHub,'server.mjs',false)
-   await switchPair(oldHub,oldMac,false)
-   await switchPair(newHub,oldMac,false)
-   await switchPair(newHub,'server.mjs',true)
-   console.log('Four Mac / Connect combinations: existing OAuth, expiry, revoked resources, default-off modules and recovered job passed')
-  }
+  // Hosted deployment upgrade checks run in the private Neo Cloud repository.
   console.log('Remote syntax permission, task receipt after restart and stale evidence passed')
   assert.ok((await manage({op:'forgetRemoteProject',publicId})).ok)
   assert.equal((await m.listTools()).tools.length,6)

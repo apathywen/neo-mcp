@@ -10,6 +10,8 @@
 
 Neo 名称、标志、域名和托管服务不随 Apache-2.0 获得商标授权。根目录 `package.json` 仍保留 `private`，用于避免这个复合预览仓库被意外发布到 npm，不影响 GitHub 下载和 Apache-2.0 授权。
 
+Neo Cloud 的官方部署包和运维脚本已经放入私有仓库 `apathywen/neo-connect-ettune`，不会出现在这个公开的 Core 仓库中。公开仓库仍保留本地连接器和协议代码，便于自托管开发。
+
 安装 Node.js 22.14 或以上版本，在项目目录运行
 
 ```sh

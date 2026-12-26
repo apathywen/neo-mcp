@@ -18,6 +18,8 @@ This repository contains **Neo Core** and is licensed under the [Apache License 
 
 The Neo name, logos, domains, and hosted service are not licensed as trademarks by Apache-2.0. The root `package.json` remains `private` so this composite preview is not accidentally published to npm. GitHub distribution and the Apache-2.0 license are unaffected.
 
+The official Neo Cloud deployment bundle and operator scripts are kept in the private repository `apathywen/neo-connect-ettune`. They are not included in this public Core repository. The public local connector and protocol code remain available for self-hosted development.
+
 ## Join the 20-person pilot
 
 Neo is looking for developers who already use MCP with Muse, Codex, Claude, ChatGPT, or Cursor. The first task is a small, repeatable workflow with fictional files. [Join the pilot](https://github.com/apathywen/neo-mcp/issues/new?template=pilot.yml) and tell us which AI client and task you want to try.

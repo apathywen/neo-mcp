@@ -13,11 +13,10 @@ log="$NEO_ARTIFACT_DIR/tests.log"
  npm run test:gateway-ui
  node grants-test.mjs
  ./verify-candidate.command
- ./verify-upgrade.command
 } >"$log" 2>&1
 verify="$PWD/verify-release.command"
 cd "$NEO_ARTIFACT_DIR"
-shasum -a 256 Neo-Mac.zip Neo-Connect.zip > SHA256SUMS
+shasum -a 256 Neo-Mac.zip > SHA256SUMS
 shasum -a 256 -c SHA256SUMS
 "$verify" "$NEO_ARTIFACT_DIR"
 echo "$NEO_ARTIFACT_DIR"

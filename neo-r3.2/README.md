@@ -6,6 +6,8 @@ Neo is a device gateway for AI clients. This release contains the Mac Gateway so
 
 The Neo Core source in this repository is licensed under the [Apache License 2.0](../LICENSE). Neo Cloud relay, managed enrollment, production credentials, quotas, team controls, and support are separate services. The license does not grant access to hosted accounts or service commitments. The Neo name and logos remain product identifiers.
 
+The official hosted deployment bundle and operator scripts are maintained privately in `apathywen/neo-connect-ettune`. This public preview contains the local connector and protocol implementation for self-hosted development.
+
 ## Included
 
 - `gateway/` Mac Gateway and MCP sources
