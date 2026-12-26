@@ -29,6 +29,6 @@ if(args.length){
 }else for(const [device,price,date] of [['studio',86,'2026-01-01'],['office',91,'2026-01-02']]){
   host.begin(device)(sample(price,date),()=>true,Number.MAX_SAFE_INTEGER)
 }
-const server=new McpServer({name:args.length?'neo-mcp-local':'neo-mcp-sample',version:'0.1.0-alpha.2'})
+const server=new McpServer({name:args.length?'neo-mcp-local':'neo-mcp-sample',version:'0.1.0-alpha.3'})
 host.register(server)
 await server.connect(new StdioServerTransport())

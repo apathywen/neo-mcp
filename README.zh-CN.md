@@ -21,6 +21,16 @@ pilot 自动创建两个临时文件夹，读取报价，撤销北仓后确认�
 
 先用 neo_resource_search 查询名称，再用 neo_resource_read 读取指定编号。编号最长有效五分钟，重启后需要重新搜索。查询不完整时不能直接判定某份文件不存在。
 
+### 让本机 AI 客户端试读报价
+
+安装依赖后，在 macOS 或 Linux 运行 `npm run setup`。它会新建 .neo-trial 目录，放入两份虚构报价和 mcp.json 配置，用本地 MCP 客户端读取核验，不改已有 AI 配置。
+
+1. 看到 PASS 后，把 mcp.json 中的 neo-trial 条目合并到支持本地 stdio 的客户端，保留原有其他条目。配置含本机路径，勿上传。
+2. 问「对比 north 和 south 的 quote.txt，哪个仓库的交期在五天以内？」预期为 south，91 元，4 天。交期不代表运输到货承诺。
+3. 运行 `npm run doctor` 核验配置和样本。删除 north 的 .neo-share 后，检查应提示北仓不可用。重新运行 setup 不会恢复授权。重启客户端前需移除该目录的三个参数。检查仅限本地，不能证明手机或第三方 AI 已连通。
+
+这两个目录只放虚构资料。若要停止，移除客户端的 neo-trial 条目并结束该服务器进程。
+
 ### 选用本机样本目录
 
 macOS 或 Linux 用户可参照[目录配置](README.md#try-your-own-sample-folders-macos-and-linux)。在每个独立测试目录创建空文件 `.neo-share`，用 --folder 传入别名和规范绝对路径，重启客户端。支持 1–8 个不同目录，设备字段代表本机目录别名。仅允许读取顶层不超过 32 KiB 的 UTF-8 TXT、MD 和 CSV。扫描上限为每目录 500 项、20 个匹配文件。不会读取隐藏文件、链接或子目录。partial 表示结果不完整。

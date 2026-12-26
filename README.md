@@ -27,6 +27,16 @@ office quote.txt 2026-01-02 Sample quote, USD 91 per unit.
 
 The newer quote costs USD 5 more per unit. The example client collects the sources. You or your assistant can compare them.
 
+## Create a local trial for your AI client
+
+After installing dependencies on macOS or Linux run `npm run setup`. It creates a private `.neo-trial` folder in this checkout, writes two fictional quotes and generates `.neo-trial/mcp.json`. It verifies both quotes with a local MCP client. No external AI settings are changed.
+
+1. After PASS, merge the neo-trial entry into a client supporting local stdio and mcpServers. Keep existing entries. Do not share the generated paths.
+2. Ask “Compare quote.txt from north and south. Which lead time fits five days?” Expect south, CNY 91, four days. This checks the stated lead time only.
+3. Run `npm run doctor` to recheck the generated config and sample access. It does not check your AI account. Removing the north marker blocks subsequent reads and doctor should flag north. Remove its three arguments from the client before restarting. Repeating setup never restores a revoked grant.
+
+Only put fictional files in these folders. Everything eligible becomes readable by the connected client. To stop, remove the neo-trial entry and stop the server. No public signup or hosted access is included.
+
 ## Connect a local MCP client
 
 Use the following stdio entry if your client accepts an mcpServers object. Replace the absolute path first. Use the full path to Node if your client cannot find it. Clients that only support remote HTTP require a different transport.
