@@ -25,7 +25,7 @@ async function connect(account){
  const [a,b]=InMemoryTransport.createLinkedPair()
  await server.connect(a);await client.connect(b)
  clients.push(client)
- return client
+ return {client,control}
 }
 async function call(client,name,args={}){
  const result=await client.callTool({name:`neo_${name}`,arguments:args})
@@ -39,13 +39,15 @@ try{
  const finish=await beginProjectCheck(stateDir,scoped,'test',receiptId,'js_syntax')
  await finish(0)
  const a=await connect('account-a'),b=await connect('account-b')
- const progressA=await call(a,'project_progress')
+ const progressA=await call(a.client,'project_progress')
  assert.equal(progressA.state,'recorded')
  assert.equal(progressA.receiptId,receiptId)
- assert.equal((await call(a,'project_receipt',{receiptId})).status,'verified')
- assert.equal((await call(b,'project_progress')).state,'no_record')
- assert.equal((await call(b,'project_receipt',{receiptId})).status,'not_found')
- console.log('Project receipt isolation passed: same project path, separate grants, only owner can verify current receipt')
+ assert.equal((await call(a.client,'project_receipt',{receiptId})).status,'verified')
+ assert.equal((await call(b.client,'project_progress')).state,'no_record')
+ assert.equal((await call(b.client,'project_receipt',{receiptId})).status,'not_found')
+ const reconnected=await connect('account-a')
+ assert.equal((await call(reconnected.client,'project_receipt',{receiptId})).status,'verified')
+ console.log('Project receipt isolation passed: same project path, separate grants, same-account reconnect and owner-only verification')
 }finally{
  host.close()
  await Promise.all(clients.map(client=>client.close()))
