@@ -1,6 +1,6 @@
 # Neo R3.2
 
-Neo is a device gateway for AI clients. This release contains the Mac Gateway source, iPhone Xcode source, MCP protocol tests, and a local candidate bundle.
+Neo is a device gateway for AI clients. This public Core checkout contains the Mac Gateway source, MCP protocol tests, and a local candidate bundle. The iPhone Xcode project is maintained separately from this checkout.
 
 ## License and service boundary
 
@@ -11,16 +11,16 @@ The official hosted deployment bundle and operator scripts are maintained privat
 ## Included
 
 - `gateway/` Mac Gateway and MCP sources
-- `iphone/` iPhone Xcode project and Swift sources
+- `M10-PLATFORM-REPORT.md` current Windows, Linux, iPhone and cross-network status boundaries
 - `release/` test bundle, simulator app, compatibility report, checksum list, and acceptance record
 
 ## Verification
 
-The local isolation suite passed 60/60. The iPhone real-device acceptance is recorded as passed by the user after on-device verification. The local automation's last phone status read is retained in the acceptance record and is not used to overwrite that user confirmation.
+Run `npm run test:n13` for the current archived-package evidence. The historical acceptance record retains the user's on-device confirmation, while `npm run report:m10` reports whether this checkout can independently reproduce each platform. In the current checkout, the iPhone source is absent and cross-network receipts are not run, so `readyForM10` is false.
 
 Run the source-only checks from `gateway/` with Node.js 22.14 or newer using `npm run test:phone-controls` and `npm run test:protocol`. The cross-platform protocol smoke test is `npm run test:platform-agents`, covering the Windows and Linux adapters with injected, non-shell host adapters. The full `npm run test:gateway` integration check requires the separately installed Neo Mac app executable and local macOS permissions. Use fictional data only. Do not put passwords, access tokens, personal folders, or production files in a shared directory.
 
-The iPhone simulator archive is unsigned and intended for local testing. A real-device build requires Xcode signing and the developer's own Apple account.
+Any iPhone simulator archive or real-device build requires the separately maintained native source, Xcode signing, and the developer's own Apple account.
 
 ## Scope
 
