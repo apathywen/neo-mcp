@@ -1,0 +1,5 @@
+# Security
+
+Only run the fixture server locally over stdio. It uses a fixed demo identity and has no network authentication. Never expose it as a public endpoint. Only use fictional inputs.
+
+For a security issue use GitHub's private vulnerability reporting option if enabled. Otherwise request a private contact from the maintainer without disclosing the issue publicly. Never post credentials, private file contents or logs containing personal data.
