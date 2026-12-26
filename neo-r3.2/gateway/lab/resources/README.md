@@ -107,7 +107,7 @@ neo_document_check 的业务失败回执新增 guidance。autoRetry 与 allowFal
 
 ### R4.1 项目进度（实验）
 
-- neo_project_progress 沿用项目摘要权限，无参数。repository 为 no_repository 时仍可核对 Neo 保存的检查记录。no_record 表示尚未找到检查记录，无法据此判断是否曾在外部运行。recorded 仅指一次记录与过滤后的文件元数据匹配。该查询不会创建或改变会话比较基准。
+- neo_project_progress 沿用项目摘要权限，无参数。repository 为 no_repository 时仍可核对 Neo 保存的检查记录。no_record 表示尚未找到检查记录，无法据此判断是否曾在外部运行。recorded 仅指一次记录与过滤后的文件元数据匹配，并返回经过格式校验的 `receiptId`，方便手机或其他 AI 在同一授权内关联这条检查。该查询不会创建或改变会话比较基准，格式不合法的编号会被省略。
 - neo_patch_progress 沿用已授权的副本任务范围，只传 requestId。running 时可用同一编号查询。finished 时分别给出 original 和 copy 的 passed、total 和 failedCases，失败编号从 1 开始。固定套件为 12 项。该工具不提交任务、不取消任务、不改源文件。
 - historical、unverified 和 incomplete 均不能作为当前通过证据。只有 Mac 可以查看具体差异。两个新工具不输出路径、分支、代码、原始日志。真实 0.30.0 仍使用已有的 neo_project_status 等工具。
 - 从项目根目录运行 node lab/resources/progress-test.mjs、node lab/resources/summary-test.mjs 和 node lab/resources/patch-test.mjs。前者验证状态和异常输入，后两者使用隔离 MCP 会话。

@@ -7,6 +7,8 @@ const project=projectProgress({...meta,lastCheck:record})
 assert.equal(project.repository,'no_repository')
 assert.equal(project.result,'failed')
 assert(!JSON.stringify(project).includes(secret))
+const receiptId='11111111-1111-4111-8111-111111111111'
+assert.equal(projectProgress({...meta,lastCheck:{...record,id:receiptId}}).receiptId,receiptId)
 for(const change of [{partial:true},{basis:secret},{lastCheck:{...record,status:'unverified'}},{lastCheck:{...record,status:'stale'}},{lastCheck:{...record,result:secret}},{ok:false}]){
  const r=projectProgress({...meta,lastCheck:record,...change})
  assert(!r.result&&!JSON.stringify(r).includes(secret))

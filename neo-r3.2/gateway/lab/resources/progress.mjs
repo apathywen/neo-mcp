@@ -2,6 +2,7 @@ import {difference} from './differences.mjs'
 // Explicit allowlists only. No branch, path, task input, source or raw diagnostics.
 const pick=(v,values)=>values.includes(v)?v:'unknown'
 const outcome=v=>pick(v,['passed','failed'])
+const uuid=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/
 const blocked={ok:false,state:'unavailable',next:'verify_access'}
 export function projectProgress(s){
  if(s?.ok!==true||!['inspected','summary'].includes(s.status))return {...blocked}
@@ -17,7 +18,7 @@ export function projectProgress(s){
  if(e.status==='stale')return {...info,state:'historical',next:'review_changes'}
  if(e.status!=='snapshot_match')return {...info,state:'unverified',next:'check_history'}
  return {...info,state:'recorded',kind:e.kind,check:pick(e.check,['js_syntax','neo_catalog_v1','neo_dispatch_v1']),
-  result,at:e.at,next:'review_scope'}
+  result,at:e.at,next:'review_scope',...(uuid.test(e.id)?{receiptId:e.id}:{})}
 }
 function counts(row){
  if(row?.total!==12||!Number.isInteger(row.passed)||row.passed<0||row.passed>row.total||
