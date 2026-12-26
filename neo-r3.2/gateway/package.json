@@ -12,6 +12,7 @@
     "test:app-sessions": "node app-session-test.mjs",
     "test:app-config": "node connectors/config-adapter-test.mjs",
     "test:session-adapters": "node connectors/session-host-test.mjs",
+    "test:n13": "node n13-bundle-test.mjs",
     "test:connect-ui": "NEO_TEST=connect-ui-test.mjs ./verify.command",
     "test:mcp-remote": "NEO_TEST=mcp-remote-test.mjs ./verify.command",
     "test:grants": "node grants-test.mjs && npm run test:mcp-remote && NEO_TEST_CONFIDENTIAL=1 npm run test:mcp-remote",
