@@ -22,6 +22,7 @@ export function setHome(secret){
  save()
 }
 export const paired=()=>data.phone
+const testLaunch=()=>process.env.NEO_TEST==='mcp-remote-test.mjs'&&process.env.NEO_TEST_LAUNCH==='1'
 import {apps,canonical} from './catalog.mjs'
 export const labels={folder:'用访达打开 Mac 上六个常用文件夹（不读取内容）',maps:'在 Mac 地图搜索地点',webPlan:'将网页任务和控件名称交给 Codex 规划步骤',webControl:'在 Neo 独立 Chrome 填写普通文本并点击网页按钮',research:'将调研主题交给 Codex 联网搜索并分析竞品',douyinLink:'在 Mac 默认浏览器打开抖音首页和搜索链接',xLink:'在 Mac 默认浏览器打开 X 首页、用户和搜索链接',webAI:'将当前网页摘录交给 Codex 总结',web:'操作独立 Chrome 窗口并将网页内容返回到对话',wxChat:'在 Mac 微信选择已有会话（不发送）',textDoc:'在 Mac 新建文本编辑文稿',ai:'使用 Codex 账号',images:'AI 读取已传图片',library:'AI 分析 Mac 图库照片'}
 for(const [name,path] of Object.entries(apps))if(existsSync(path))labels[name]='启动 Mac 上的'+name
@@ -41,11 +42,13 @@ export function appName(text){
 }
 export function launch(id){
  if(!Object.hasOwn(apps,id))throw Error()
+ if(testLaunch())return
  execFileSync('/usr/bin/open',[apps[id]],{timeout:5000,stdio:'ignore'})
 }
 export function verifyLaunch(id){
  const receipt=state=>({state,checkedAt:Date.now()})
  if(!Object.hasOwn(apps,id))return receipt('unknown')
+ if(testLaunch())return receipt('foreground')
  const script=`function run(args){
   ObjC.import('AppKit')
   const ws=$.NSWorkspace.sharedWorkspace

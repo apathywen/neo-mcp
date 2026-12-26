@@ -27,6 +27,7 @@ if [[ "${NEO_TEST:-}" == connect-ui-test.mjs ]]; then
  sed -i '' 's/^const addressV4=.*/const addressV4=undefined/' server.mjs
 fi
 if [[ "${NEO_TEST:-}" == mcp-remote-test.mjs ]]; then
+ export NEO_TEST_LAUNCH=1
  if [[ "${NEO_TEST_RESOURCE:-}" == 1 ]]; then
   sed -i '' 's/^const addressV4=.*/const addressV4=undefined/' server.mjs
  fi

@@ -15,7 +15,10 @@ export async function dispatch(request,reply,{text,app,device,permission,kind},s
  let entry=result.history.at(-1)
  if(!entry||entry.text!==text||entry.from!=='Mac')throw Error('无法核对操作记录')
  const time=entry.time
- const until=Date.now()+(kind==='research'?140000:20000)
+ // A cold isolated Chrome may need longer to launch than a normal Mac action.
+ // Keep the shorter timeout for ordinary actions while avoiding a false
+ // unconfirmed receipt during the first web navigation.
+ const until=Date.now()+(kind==='research'?140000:kind==='web'?30000:20000)
  while(!entry.answer&&!entry.error&&Date.now()<until){
   await new Promise(resolve=>setTimeout(resolve,400))
   const next=await request('state')
