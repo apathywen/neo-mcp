@@ -10,6 +10,7 @@
     "test:agent-kit": "node agent-kit/test.mjs && NEO_TEST=../agent-kit/live-test.mjs ./verify.command",
     "test:platform-agents": "node windows-agent-test.mjs && node linux-agent-test.mjs",
     "test:app-sessions": "node app-session-test.mjs",
+    "test:app-config": "node connectors/config-adapter-test.mjs",
     "test:connect-ui": "NEO_TEST=connect-ui-test.mjs ./verify.command",
     "test:mcp-remote": "NEO_TEST=mcp-remote-test.mjs ./verify.command",
     "test:grants": "node grants-test.mjs && npm run test:mcp-remote && NEO_TEST_CONFIDENTIAL=1 npm run test:mcp-remote",
@@ -24,9 +25,9 @@
     "test:ai-plan": "node ai-plan-test.mjs && node receipts-test.mjs",
     "test:ettune": "node grants-test.mjs && NEO_REMEMBER_TEST=1 NEO_TEST_PROVIDER=muse NEO_TEST_CONFIDENTIAL=1 npm run test:mcp-remote",
     "test:flow": "node agent-flow-test.mjs && node agent-flow-web-test.mjs",
-    "test:apps": "node app-connectors-test.mjs && npm run test:ai-plan && npm run test:phone-controls && npm run test:app-sessions",
+    "test:apps": "node app-connectors-test.mjs && npm run test:ai-plan && npm run test:phone-controls && npm run test:app-sessions && npm run test:app-config",
     "test:protocol": "node connectors/recipe-test.mjs && node connectors/protocol-test.mjs && node connectors/queue-test.mjs && node connectors/process-recovery-test.mjs",
-    "test:connectors": "npm run test:protocol && node connectors/directory-test.mjs && node connectors/test.mjs && node connectors/build.mjs && node connectors/demo-test.mjs"
+    "test:connectors": "npm run test:protocol && node connectors/directory-test.mjs && node connectors/test.mjs && node connectors/build.mjs && node connectors/demo-test.mjs && node connectors/config-adapter-test.mjs"
   },
   "keywords": [],
   "author": "",
