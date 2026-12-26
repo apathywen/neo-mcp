@@ -1,0 +1,37 @@
+name: Preview feedback · 预览反馈
+description: Report a setup issue or share a use case without personal information.
+title: "[Preview] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public feedback only. Never paste credentials, file contents, paths, business details or raw logs.
+        这里只收公开反馈。请勿提交账号、密钥、文件内容、路径、客户信息或完整日志。
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did you get to? · 试用进度
+      options:
+        - Installation blocked · 安装失败
+        - Demo failed · 演示失败
+        - Both quotes visible · 看到了两份报价
+        - Connected a local MCP client · 已接入本地 MCP 客户端
+    validations:
+      required: true
+  - type: dropdown
+    id: duration
+    attributes:
+      label: Time spent · 试用耗时
+      options:
+        - Under 5 minutes
+        - 5 to 10 minutes
+        - Over 10 minutes
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: What did you try and what should happen next? · 场景和建议
+      description: Describe a fictional example, or summarize the issue with your OS and Node version. Use SECURITY.md for private reports.
+    validations:
+      required: true

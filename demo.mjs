@@ -3,10 +3,10 @@ import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js'
 import {fileURLToPath} from 'node:url'
 import {compareSources} from './src/evidence.mjs'
 
-export async function connect(){
+export async function connect(args=[]){
   const client=new Client({name:'neo-demo',version:'1.0.0'})
   await client.connect(new StdioClientTransport({command:process.execPath,
-    args:[fileURLToPath(new URL('./server.mjs',import.meta.url))]}))
+    args:[fileURLToPath(new URL('./server.mjs',import.meta.url)),...args]}))
   return client
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){

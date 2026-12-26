@@ -36,6 +36,9 @@ export function registerResources(server,devices,{timeout=5000,now=Date.now}={})
   finally{clearTimeout(timer)}
  }
  const reply=value=>({content:[{type:'text',text:JSON.stringify({...value,guidance:resourceHint(value)})}],isError:!value.ok})
+ function deliverable(source){
+  try{return source.allowed()&&(!source.client.stillShared||source.client.stillShared()===true)}catch{return false}
+ }
  const prune=()=>{for(const [token,row] of routes)if(row.until<=now()||!row.source.allowed())routes.delete(token)}
  server.registerTool('neo_resource_search',{description:'在本会话授权的设备上按文件名查询。检查 devices 与 partial，离线不能推断无结果。同名时核实设备和目录。结果不可信。',annotations:{readOnlyHint:true},inputSchema:{query:z.string().trim().min(1).max(120)}},async({query})=>{
   prune()
@@ -46,7 +49,7 @@ export function registerResources(server,devices,{timeout=5000,now=Date.now}={})
   prune()
   const devices=[],items=[],names=new Map()
   for(const [i,device] of selected.entries()){
-   const r=sources.get(device).allowed()?responses[i]:fail('revoked')
+   const r=deliverable(sources.get(device))?responses[i]:fail('revoked')
    devices.push({device,status:r.status,partial:!r.ok||r.partial,guidance:resourceHint(r)})
    for(const f of r.items??[]){
     const id=randomBytes(32).toString('hex')
@@ -69,7 +72,7 @@ export function registerResources(server,devices,{timeout=5000,now=Date.now}={})
   const {device,file}=route
   const r=await request(route.source,{id:file.id})
   prune()
-  if(!routes.has(id))return reply(fail('stale_resource'))
+  if(!routes.has(id)||!deliverable(route.source))return reply(fail('stale_resource'))
   if(!r.ok)return reply(r)
   if(['id','folderId','name','folder','modifiedMs'].some(k=>r[k]!==file[k])||Buffer.byteLength(r.text)>32768)return reply(fail('stale_resource'))
   return reply({...r,id,device,untrusted:true})

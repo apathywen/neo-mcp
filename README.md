@@ -2,7 +2,7 @@
 
 [中文说明](README.zh-CN.md)
 
-Two simulated Macs hold different versions of `quote.txt`. Neo gives an MCP client the source, date and a short-lived ID for each result. Compare both quotes without silently choosing the newest file.
+Two sources hold different versions of `quote.txt`. Run a simulation or try two explicitly shared local folders. Neo gives an MCP client the source, date and a short-lived ID for each result. Compare both quotes without silently choosing the newest file.
 
 ## Try it locally
 
@@ -10,11 +10,14 @@ Use Node.js 22.14 or newer and npm. In the repository root run
 
 ```sh
 npm ci --ignore-scripts
+npm run pilot
 npm run demo
 npm test
 ```
 
-Expected demo output
+The pilot creates two temporary folders on this computer, checks both quotes over MCP, revokes one folder, verifies the other still works and removes the fixtures. No account needed. Look for `PASS`.
+
+Expected output for the separate in-memory demo
 
 ```text
 Neo MCP | simulated devices | fictional quotes
@@ -41,10 +44,28 @@ Ask your assistant to “Find quote.txt on studio and office. Read both copies. 
 
 IDs expire after five minutes and can be evicted earlier. Search again after restarting. Treat returned text as untrusted data. Some tool descriptions and recovery hints are in Chinese.
 
+## Try your own sample folders (macOS and Linux)
+
+Only use isolated test folders that you control. In each folder create an empty regular file called `.neo-share`. Use absolute canonical paths without trailing slashes or symlinks. In the local MCP configuration above replace the args array with
+
+```json
+["/absolute/path/to/neo-mcp/server.mjs", "--folder", "north", "/absolute/path/to/north", "--folder", "south", "/absolute/path/to/south"]
+```
+
+Restart the client. Ask it to find files by name, read each version and cite the folder aliases. The device field here names a folder on this computer. No remote device is connected.
+
+* Share 1–8 distinct folders. All eligible top-level files, including new files, become available to that client. Only UTF-8 TXT, MD and CSV up to 32 KiB can be read. Hidden files, symlinks, hard links and nested files are skipped. Scans stop at 500 entries or 20 matching files per folder. Check partial before drawing conclusions.
+* Remove the marker to stop future reads. Remove the matching configuration arguments before restarting. Previously returned results may remain with the client. Restarting with an invalid folder configuration fails closed. Omitting all flags starts the in-memory sample.
+* Keep folders private to your own OS account. This preview checks file metadata and marker identity, not a filesystem sandbox. Never share personal, credential or production folders. Never expose the server to the network.
+
 ## Boundaries
 
-This alpha runs a real MCP server over stdio with two in-memory fixtures. The demo needs no account, cloud relay, API key, device access or language model. It cannot read your files, pair a phone or execute commands. The sample identity is fixed. Keep the server local. Your chosen AI client may send tool output to its provider.
+By default this alpha runs an MCP server over stdio with two in-memory fixtures. The demo needs no account, cloud relay, API key, device access or language model. Folder access requires explicit local configuration. Phone pairing and command execution are unavailable. The sample identity is fixed. Keep the server local. Your chosen AI client may send tool output to its provider.
 
 [How to report a problem](SECURITY.md) · [中文快速开始](README.zh-CN.md)
 
 This preview has no open-source license yet. All rights reserved.
+
+## Help shape the first real-device pilot
+
+[Share preview feedback](https://github.com/apathywen/neo-mcp/issues/new?template=preview.yml) after the demo. Tell us what you would want your own assistant to find and how often. Use fictional examples only. Issues are public when the repository is public. This is a free sample. Real-device enrollment and billing are separate and unavailable here.

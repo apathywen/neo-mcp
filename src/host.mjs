@@ -23,7 +23,7 @@ export function resourceHost(identity,{now=Date.now,timeout=5000}={}){
     return active
    }
    const denied={isError:true,content:[{type:'text',text:'{"ok":false,"status":"scope_denied"}'}]}
-   const checked={async callTool(tool,schema,options){
+   const checked={stillShared:()=>!client.stillShared||client.stillShared()===true,async callTool(tool,schema,options){
     const live=()=>allowed()&&!options?.signal?.aborted
     if(!live()||!['neo_resource_search','neo_resource_read'].includes(tool.name))return denied
     // Never send a keyword as part of the probe.

@@ -1,3 +1,4 @@
+import {bindings} from './src/local.mjs'
 import {randomBytes,randomUUID} from 'node:crypto'
 import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js'
 import {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js'
@@ -17,9 +18,17 @@ function sample(price,date) {
   }}
 }
 const host=resourceHost({account:'sample',agent:'local',session:randomUUID()})
-for(const [device,price,date] of [['studio',86,'2026-01-01'],['office',91,'2026-01-02']]){
+const args=process.argv.slice(2)
+if(args.length){
+  try{
+    for(const {alias,client} of await bindings(args))host.begin(alias)(client,()=>true,Number.MAX_SAFE_INTEGER)
+  }catch{
+    console.error('Folder mode needs unique aliases and canonical absolute paths with an empty .neo-share file. See README.')
+    process.exit(1)
+  }
+}else for(const [device,price,date] of [['studio',86,'2026-01-01'],['office',91,'2026-01-02']]){
   host.begin(device)(sample(price,date),()=>true,Number.MAX_SAFE_INTEGER)
 }
-const server=new McpServer({name:'neo-mcp-sample',version:'0.1.0-alpha.1'})
+const server=new McpServer({name:args.length?'neo-mcp-local':'neo-mcp-sample',version:'0.1.0-alpha.2'})
 host.register(server)
 await server.connect(new StdioServerTransport())
