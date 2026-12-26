@@ -8,6 +8,7 @@
     "test:project": "node project-status-test.mjs && node project-jobs-test.mjs && node project-fixture-test.mjs && node project-suite-test.mjs",
     "test:resources": "node resource-test.mjs && NEO_TEST=resource-live-test.mjs ./verify.command",
     "test:agent-kit": "node agent-kit/test.mjs && NEO_TEST=../agent-kit/live-test.mjs ./verify.command",
+    "test:platform-agents": "node windows-agent-test.mjs && node linux-agent-test.mjs",
     "test:connect-ui": "NEO_TEST=connect-ui-test.mjs ./verify.command",
     "test:mcp-remote": "NEO_TEST=mcp-remote-test.mjs ./verify.command",
     "test:grants": "node grants-test.mjs && npm run test:mcp-remote && NEO_TEST_CONFIDENTIAL=1 npm run test:mcp-remote",
