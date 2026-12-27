@@ -36,6 +36,19 @@ assert.equal(partial.complete,false)
 assert.deepEqual(partial.rows.map(row=>row.status),['read','incomplete'])
 assert(partial.rows[0].untrusted)
 
+const readFailure=await compareSources(clientFor({
+ neo_resource_search:()=>response({ok:true,status:'searched',partial:false,devices:[
+  {device:'north',status:'searched',partial:false},
+  {device:'south',status:'searched',partial:false}
+ ],items:[file('north'),file('south','b'.repeat(64))]}),
+ neo_resource_read:({id})=>id==='a'.repeat(64)
+  ?{isError:true,content:[{type:'text',text:JSON.stringify({ok:false,status:'revoked'})}]}
+  :response(read('south',id,'south'))
+}),{query:'A17',expected:['north','south']})
+assert.equal(readFailure.complete,false)
+assert.deepEqual(readFailure.rows.map(row=>row.status),['unverified','read'])
+assert(!('text' in readFailure.rows[0]))
+
 const complete=await compareSources(clientFor({
  neo_resource_search:()=>response({ok:true,status:'searched',partial:false,devices:[
   {device:'north',status:'searched',partial:false},
