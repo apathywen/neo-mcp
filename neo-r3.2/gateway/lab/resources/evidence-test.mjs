@@ -24,6 +24,17 @@ assert.equal(malformed.searchStatus,'searched')
 assert.equal(malformed.complete,false)
 assert.deepEqual(malformed.rows.map(row=>row.status),['incomplete','incomplete'])
 
+const falseSuccess=await compareSources(clientFor({
+ neo_resource_search:()=>response({ok:true,status:'unavailable',partial:false,devices:[
+  {device:'north',status:'searched',partial:false},
+  {device:'south',status:'searched',partial:false}
+ ],items:[file('north'),file('south','b'.repeat(64))]}),
+ neo_resource_read:({id})=>response(read(id==='a'.repeat(64)?'north':'south',id))
+}),{query:'A17',expected:['north','south']})
+assert.equal(falseSuccess.searchStatus,'unavailable')
+assert.equal(falseSuccess.complete,false)
+assert.deepEqual(falseSuccess.rows.map(row=>row.status),['incomplete','incomplete'])
+
 const partial=await compareSources(clientFor({
  neo_resource_search:()=>response({ok:true,status:'searched',partial:true,devices:[
   {device:'north',status:'searched',partial:false},
