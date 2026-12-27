@@ -14,6 +14,12 @@ It has two jobs.
 authenticated `neo_invoke` call and produces the normal Neo receipt. A blocked
 plan identifies the missing client connection or app grant.
 
+`multi-agent-dispatch.mjs` adds the host-side dispatch adapter. The host
+registers an authenticated handler for each connected AI, grants an app scope,
+and calls `dispatch`. The target receives only a bounded task envelope. The
+adapter returns `dispatch_verified` or `dispatch_failed`, stores one receipt per
+request ID, and replays the same receipt for duplicate requests.
+
 The first catalog includes Codex, ChatGPT, Claude, Cursor, Gemini, Windsurf,
 OpenAI, Anthropic and Google API agents. App capabilities include files,
 project files, WeChat, Douyin, X, Gmail, browser, Photos, Camera, Office,
