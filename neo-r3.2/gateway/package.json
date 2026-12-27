@@ -32,7 +32,8 @@
     "test:flow": "node agent-flow-test.mjs && node agent-flow-web-test.mjs",
     "test:apps": "node app-connectors-test.mjs && npm run test:ai-plan && npm run test:phone-controls && npm run test:app-sessions && npm run test:app-config && npm run test:session-adapters",
     "test:protocol": "node connectors/recipe-test.mjs && node connectors/protocol-test.mjs && node connectors/queue-test.mjs && node connectors/process-recovery-test.mjs",
-    "test:connectors": "npm run test:protocol && node connectors/directory-test.mjs && node connectors/test.mjs && node connectors/build.mjs && node connectors/demo-test.mjs && node connectors/config-adapter-test.mjs && node connectors/session-host-test.mjs"
+    "test:connectors": "npm run test:protocol && node connectors/directory-test.mjs && node connectors/test.mjs && node connectors/build.mjs && node connectors/demo-test.mjs && node connectors/config-adapter-test.mjs && node connectors/session-host-test.mjs",
+    "test:multi-agent": "node multi-agent-catalog-test.mjs"
   },
   "keywords": [],
   "author": "",
