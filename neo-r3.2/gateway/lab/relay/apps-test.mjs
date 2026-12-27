@@ -1,3 +1,4 @@
+import {swiftFixture} from '../../iphone-device-check.mjs'
 import assert from 'node:assert/strict'
 import {mkdtempSync,rmSync,readFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
@@ -46,7 +47,7 @@ try{
   for(const [,script] of readFileSync(file,'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(script)
  }
  const exe=join(work,'AppCommands')
- for(const [cmd,args] of [['swiftc',['-parse-as-library','iPhone/NeoPhone/Gateway.swift','iPhone/NeoPhone/Capabilities.swift','iPhone/Tests/AppCommands.swift','-o',exe]],[exe,[]]]){
+ for(const [cmd,args] of [['swiftc',['-parse-as-library',...swiftFixture('AppCommands'),'-o',exe]],[exe,[]]]){
   const r=spawnSync(cmd,args,{encoding:'utf8',env:{...process.env,DEVELOPER_DIR:'/Applications/Xcode.app/Contents/Developer'}})
   assert.equal(r.status,0,r.stderr)
   if(r.stdout)console.log(r.stdout.trim())

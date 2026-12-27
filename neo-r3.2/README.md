@@ -1,6 +1,6 @@
 # Neo R3.2
 
-Neo is a device gateway for AI clients. This public Core checkout contains the Mac Gateway source, MCP protocol tests, and a local candidate bundle. The iPhone Xcode project is maintained separately from this checkout.
+Neo is a device gateway for AI clients. This public Core checkout contains the Mac Gateway source, MCP protocol tests, and a local candidate bundle. The [iPhone Xcode project](iphone/) is included.
 
 ## License and service boundary
 
@@ -11,16 +11,16 @@ The official hosted deployment bundle and operator scripts are maintained privat
 ## Included
 
 - `gateway/` Mac Gateway and MCP sources
-- `M10-PLATFORM-REPORT.md` current Windows, Linux, iPhone and cross-network status boundaries
+- `gateway/M10-PLATFORM-REPORT.md` current Windows, Linux, iPhone and cross-network status boundaries
 - `release/` test bundle, simulator app, compatibility report, checksum list, and acceptance record
 
 ## Verification
 
-Run `npm run test:n13` for the current archived-package evidence. The historical acceptance record retains the user's on-device confirmation, while `npm run report:m10` reports whether this checkout can independently reproduce each platform. In the current checkout, the iPhone source is absent and cross-network receipts are not run, so `readyForM10` is false.
+From `gateway/`, run `npm run test:n13` to check the archived gateway and native sources. On macOS this includes Swift command and loopback receipt tests. Run `npm run report:m10` for local platform checks. The user's earlier on-device confirmation is recorded separately. Live cross-network receipts and device signing are outside this report, so `readyForM10` remains false.
 
 Run the source-only checks from `gateway/` with Node.js 22.14 or newer using `npm run test:phone-controls` and `npm run test:protocol`. The cross-platform protocol smoke test is `npm run test:platform-agents`, covering the Windows and Linux adapters with injected, non-shell host adapters. The full `npm run test:gateway` integration check requires the separately installed Neo Mac app executable and local macOS permissions. Use fictional data only. Do not put passwords, access tokens, personal folders, or production files in a shared directory.
 
-Any iPhone simulator archive or real-device build requires the separately maintained native source, Xcode signing, and the developer's own Apple account.
+Run `./iphone/build-simulator.command` from this directory with Xcode and the iOS Simulator SDK for an unsigned simulator build. Installation on a physical iPhone requires device signing.
 
 ## Scope
 

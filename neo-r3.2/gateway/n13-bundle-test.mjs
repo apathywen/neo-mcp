@@ -10,9 +10,16 @@ const tests=[
  ['N12 config adapters','connectors/config-adapter-test.mjs'],
  ['N11 session host','connectors/session-host-test.mjs'],
  ['N17 project receipt isolation','lab/resources/project-receipt-isolation-test.mjs'],
+ ['iPhone source tree','iphone-device-check.mjs'],
+ ['N14 comparison evidence','lab/resources/evidence-test.mjs'],
+ ['N15 file continuity','lab/resources/file-resume-test.mjs'],
  ['Windows Agent','windows-agent-test.mjs'],
  ['Linux Agent','linux-agent-test.mjs'],
 ]
+if(process.platform==='darwin')tests.push(
+ ['Swift receipt recovery (loopback)','lab/relay/receipt-test.mjs'],
+ ['Swift app commands (fixtures)','lab/relay/apps-test.mjs']
+)
 const run=(file,cwd)=>new Promise(resolve=>{
  const env={...process.env}
  for(const key of ['NEO_TEST','NEO_TEST_DIR','NEO_REMEMBER_TEST','NEO_TEST_PROVIDER','NEO_TEST_CONFIDENTIAL'])delete env[key]
@@ -26,7 +33,7 @@ const run=(file,cwd)=>new Promise(resolve=>{
 const stage=await mkdtemp(join(tmpdir(),'neo-n13-bundle-'))
 const report={sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:repoRoot,encoding:'utf8'}).trim(),bundle:'git archive HEAD',tests:[],realDevice验收:false}
 try{
- const archive=execFileSync('git',['archive','HEAD','neo-r3.2/gateway'],{cwd:repoRoot,maxBuffer:64*1024*1024})
+ const archive=execFileSync('git',['archive','HEAD','neo-r3.2/gateway','neo-r3.2/iphone'],{cwd:repoRoot,maxBuffer:64*1024*1024})
  execFileSync('tar',['-xf','-'],{cwd:stage,input:archive})
  const gateway=join(stage,'neo-r3.2/gateway')
  await symlink(join(process.cwd(),'node_modules'),join(gateway,'node_modules'),'junction')

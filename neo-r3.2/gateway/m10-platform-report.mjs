@@ -1,8 +1,8 @@
-import {existsSync} from 'node:fs'
+import {phoneRoot} from './iphone-device-check.mjs'
 import {spawn} from 'node:child_process'
-import {join} from 'node:path'
+import {fileURLToPath} from 'node:url'
 
-const root=process.cwd()
+const root=fileURLToPath(new URL('.',import.meta.url))
 const run=file=>new Promise(resolve=>{
  const child=spawn(process.execPath,[file],{cwd:root,env:{...process.env},stdio:['ignore','pipe','pipe']})
  let stdout='',stderr=''
@@ -16,13 +16,10 @@ for(const [platform,file] of [['windows','windows-agent-test.mjs'],['linux','lin
  const result=await run(file)
  report.tests.push({platform,status:result.code===0?'passed':'failed',file,tail:(result.stdout+'\n'+result.stderr).trim().slice(-600)})
 }
-const iphoneRoots=[join(root,'iphone/NeoPhone'),join(root,'../iphone/NeoPhone'),join(root,'iPhone/NeoPhone'),join(root,'../iPhone/NeoPhone')]
-const iphoneRoot=iphoneRoots.find(existsSync)
-if(!iphoneRoot)report.tests.push({platform:'iphone',status:'blocked',file:'iphone-device-check.mjs',reason:'NeoPhone 原生源码不在当前工作树，无法检查 Xcode 工程或签名'})
+if(!phoneRoot())report.tests.push({platform:'iphone',status:'blocked',file:'iphone-device-check.mjs',reason:'未在同一目录找到完整的 NeoPhone 源码、配置和工程文件'})
 else{
  const result=await run('iphone-device-check.mjs')
- const pending=result.stdout.includes('REAL_DEVICE_PENDING')
- report.tests.push({platform:'iphone',status:result.code===0?(pending?'source_ready_signing_pending':'passed'):'failed',file:'iphone-device-check.mjs',tail:(result.stdout+'\n'+result.stderr).trim().slice(-600)})
+ report.tests.push({platform:'iphone',status:result.code===0?'source_ready_signing_pending':'failed',file:'iphone-device-check.mjs',tail:(result.stdout+'\n'+result.stderr).trim().slice(-600)})
 }
 report.tests.push({platform:'cross_network_receipts',status:'not_run',reason:'本轮禁止部署、重启正式服务或修改账号授权'})
 report.readyForM10=report.tests.every(item=>item.status==='passed')

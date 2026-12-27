@@ -1,3 +1,4 @@
+import {swiftFixture} from '../../iphone-device-check.mjs'
 import {receipts} from '../../receipts.mjs'
 import assert from 'node:assert/strict'
 import http from 'node:http'
@@ -38,7 +39,7 @@ const server=http.createServer(async(req,res)=>{
 })
 try{
  const exe=join(dir,'check')
- await run('swiftc',['-parse-as-library','iPhone/NeoPhone/Gateway.swift','iPhone/NeoPhone/Capabilities.swift','iPhone/Tests/ReceiptCheck.swift','-o',exe],{env:{...process.env,DEVELOPER_DIR:'/Applications/Xcode.app/Contents/Developer'}})
+ await run('swiftc',['-parse-as-library',...swiftFixture('ReceiptCheck'),'-o',exe],{env:{...process.env,DEVELOPER_DIR:'/Applications/Xcode.app/Contents/Developer'}})
  await new Promise(done=>server.listen(0,'127.0.0.1',done))
  await run(exe,['http://127.0.0.1:'+server.address().port],{timeout:15000})
  assert.deepEqual(paths,['/invoke','/state','/control','/state'])

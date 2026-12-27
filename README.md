@@ -6,7 +6,7 @@ Two sources hold different versions of `quote.txt`. Run a simulation or try two 
 
 ## Neo R3.2 device gateway preview
 
-The current developer preview is in [`neo-r3.2/`](neo-r3.2/). This public Core checkout includes the Mac Gateway source, protocol tests, archived simulator material, and acceptance records. The iPhone Xcode source is maintained outside this Core checkout, so the local M10 report marks iPhone source and signing as pending. A user-confirmed real-device result remains recorded separately and is not presented as a reproducible result of this archive.
+The current developer preview is in [`neo-r3.2/`](neo-r3.2/). This public Core checkout includes the Mac Gateway source, protocol tests, archived simulator material, and acceptance records. The [iPhone Xcode project](neo-r3.2/iphone/) is included. The local M10 check verifies source availability only. A user-confirmed real-device result remains recorded separately and is not presented as a reproducible result of this archive.
 
 Start with [`neo-r3.2/README.md`](neo-r3.2/README.md) and read the release checklist before connecting an AI client.
 

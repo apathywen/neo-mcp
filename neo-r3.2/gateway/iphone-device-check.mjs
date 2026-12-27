@@ -1,19 +1,29 @@
 import assert from 'node:assert/strict'
-import {access,readFile} from 'node:fs/promises'
-import {join} from 'node:path'
-const candidates=[
- join(process.cwd(),'iphone/NeoPhone'),
- join(process.cwd(),'../iphone/NeoPhone'),
- join(process.cwd(),'iPhone/NeoPhone'),
- join(process.cwd(),'../iPhone/NeoPhone')
-]
-let root
-for(const candidate of candidates){try{await access(candidate);root=candidate;break}catch{}}
-assert(root,'NeoPhone source directory not found')
-for(const f of ['Gateway.swift','Phone.swift','Workspace.swift','Capabilities.swift']){await access(join(root,f));const s=await readFile(join(root,f),'utf8');assert(!/BEGIN (RSA|OPENSSH) PRIVATE KEY/i.test(s),f)}
-const projectCandidates=candidates.map(candidate=>join(candidate,'../NeoPhone.xcodeproj/project.pbxproj'))
-let project
-for(const candidate of projectCandidates){try{await access(candidate);project=candidate;break}catch{}}
-assert(project,'NeoPhone Xcode project not found')
-console.log('iPhone device check passed: native sources, project and no embedded credentials')
-console.log('REAL_DEVICE_PENDING: requires unlocked iPhone, trust confirmation and Xcode signing')
+import {statSync,readFileSync} from 'node:fs'
+import {join,resolve} from 'node:path'
+import {fileURLToPath} from 'node:url'
+
+const base=fileURLToPath(new URL('.',import.meta.url))
+const sources=['Gateway','Phone','Workspace','Capabilities','Scanner','ChatHome','Demo'].map(name=>'NeoPhone/'+name+'.swift')
+const required=[...sources,'NeoPhone.xcconfig','NeoPhone.xcodeproj/project.pbxproj']
+
+// A flat test bundle and a split checkout must never fill each other's gaps.
+export function phoneRoot(dir=base){
+ const roots=['../iphone','../iPhone','iphone','iPhone'].map(p=>resolve(dir,p))
+ return roots.find(root=>required.every(file=>statSync(join(root,file),{throwIfNoEntry:false})?.isFile()))
+}
+export function swiftFixture(name){
+ const root=phoneRoot()
+ assert(root,'Incomplete NeoPhone source tree')
+ return ['NeoPhone/Gateway.swift','NeoPhone/Capabilities.swift','Tests/'+name+'.swift'].map(f=>join(root,f))
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ const root=phoneRoot()
+ assert(root,'Missing complete NeoPhone source tree')
+ for(const f of required){
+  const s=readFileSync(join(root,f),'utf8')
+  assert(s.trim()&&!/BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY/i.test(s),f)
+ }
+ console.log('NeoPhone source, configuration and project files present. No private key headers detected in checked files.')
+ console.log('REAL_DEVICE_PENDING: signing and device execution not checked')
+}
