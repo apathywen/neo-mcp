@@ -5,7 +5,22 @@
   "license": "Apache-2.0",
   "description": "Routa Core, a local MCP gateway for approved resources and verifiable receipts",
   "type": "module",
-  "engines": {"node": ">=22.14"},
-  "scripts": {"setup":"node setup.mjs setup","doctor":"node setup.mjs doctor","pilot":"node pilot.mjs","pilot:check":"node pilot-check.mjs","start":"node server.mjs","demo":"node demo.mjs","test":"node --test test.mjs setup-test.mjs"},
-  "dependencies": {"@modelcontextprotocol/sdk":"^1.20.0","zod":"^4.1.0"}
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "setup": "node setup.mjs setup",
+    "doctor": "node setup.mjs doctor",
+    "pilot": "node pilot.mjs",
+    "pilot:check": "node pilot-check.mjs",
+    "start": "node server.mjs",
+    "demo": "node demo.mjs",
+    "test": "node --test test.mjs setup-test.mjs",
+    "check": "node routa-check.mjs",
+    "verify": "npm test && npm run check && npm run pilot"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "zod": "^4.1.0"
+  }
 }

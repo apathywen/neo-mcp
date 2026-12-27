@@ -105,6 +105,15 @@
       <p>Try the fictional two-source pilot, inspect the protocol, and tell us which device or app your agent needs next.</p>
       <div class="actions"><a class="button primary" href="https://github.com/apathywen/routa">Open GitHub <span>↗</span></a><a class="button quiet" href="https://github.com/apathywen/routa/issues/new?template=pilot.yml">Request pilot access</a></div>
     </section>
+    <section class="section shell" id="quickstart">
+      <div class="section-intro"><p class="eyebrow">Five-minute developer preview</p><h2>Install the Core.<br>Keep your paths private.</h2><p>Routa Core runs locally over stdio. The public sample uses fictional files and never changes an AI client's existing configuration.</p></div>
+      <div class="phone-panel quickstart-panel"><div class="phone-panel-head"><span>Quick start</span><span class="panel-state">local first</span></div><pre><code>git clone https://github.com/apathywen/routa.git
+cd routa
+npm ci
+npm run setup
+npm run check
+npm run pilot</code></pre><p class="panel-note">Use only fictional test files for the public preview. Cross-network relay, real-device signing and hosted accounts are separate acceptance steps.</p></div>
+    </section>
   </main>
   <footer class="shell footer"><span class="wordmark"><span class="mark">R</span>routa</span><span>Apache 2.0 Core · Hosted services planned separately</span><a href="https://github.com/apathywen/routa">GitHub ↗</a></footer>
 </body>
