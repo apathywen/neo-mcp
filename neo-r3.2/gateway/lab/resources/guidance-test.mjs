@@ -21,6 +21,11 @@ assert.equal(draftHint({status:'drafts_saved',ok:true,completedSteps:2,results:[
 assert.equal(draftHint({status:'uncertain',completedSteps:1}).phase,'unknown')
 assert.equal(resourceHint({status:'searched',ok:true,partial:true}).phase,'partial')
 assert.equal(resourceHint({status:'revoked'}).phase,'revoked')
+assert.equal(resourceHint({status:'stale_resource'}).next,'search_again')
+assert.equal(resourceHint({status:'transfer_incomplete'}).next,'verify_source')
+assert.equal(resourceHint({status:'resume_unavailable'}).next,'verify_source')
+assert.equal(resourceHint({status:'offline'}).next,'check_connection')
+for(const status of ['stale_resource','transfer_incomplete','resume_unavailable','offline'])assert.equal(resourceHint({status}).autoRetry,false)
 assert.equal(orderHint('login_required').next,'sign_in_locally')
 const directory=await mkdtemp(join(tmpdir(),'neo-hints-'))
 let now=0,readCount=0,writeCount=0,holdRead,holdWrite
