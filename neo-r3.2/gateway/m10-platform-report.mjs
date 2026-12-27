@@ -16,8 +16,9 @@ for(const [platform,file] of [['windows','windows-agent-test.mjs'],['linux','lin
  const result=await run(file)
  report.tests.push({platform,status:result.code===0?'passed':'failed',file,tail:(result.stdout+'\n'+result.stderr).trim().slice(-600)})
 }
-const iphoneRoot=join(root,'iPhone/NeoPhone')
-if(!existsSync(iphoneRoot))report.tests.push({platform:'iphone',status:'blocked',file:'iphone-device-check.mjs',reason:'iPhone/NeoPhone 原生源码不在当前工作树，无法检查 Xcode 工程或签名'})
+const iphoneRoots=[join(root,'iphone/NeoPhone'),join(root,'../iphone/NeoPhone'),join(root,'iPhone/NeoPhone'),join(root,'../iPhone/NeoPhone')]
+const iphoneRoot=iphoneRoots.find(existsSync)
+if(!iphoneRoot)report.tests.push({platform:'iphone',status:'blocked',file:'iphone-device-check.mjs',reason:'NeoPhone 原生源码不在当前工作树，无法检查 Xcode 工程或签名'})
 else{
  const result=await run('iphone-device-check.mjs')
  const pending=result.stdout.includes('REAL_DEVICE_PENDING')
