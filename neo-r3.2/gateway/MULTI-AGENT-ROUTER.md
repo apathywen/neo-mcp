@@ -20,8 +20,10 @@ and calls `dispatch`. The target receives only a bounded task envelope. The
 adapter returns `dispatch_verified` or `dispatch_failed`, stores one receipt per
 request ID, and replays the same receipt for duplicate requests.
 
-The first catalog includes Codex, ChatGPT, Claude, Cursor, Gemini, Windsurf,
-OpenAI, Anthropic and Google API agents. App capabilities include files,
+The catalog includes Codex, ChatGPT, Claude, Cursor, Gemini, Windsurf, Grok,
+Perplexity, DeepSeek, Qwen, Kimi, Mistral, Coze, OpenAI, Anthropic and Google
+API agents. It also lists free or local options such as Ollama, Local Llama,
+LM Studio, Jan, Gemma and Phi. `free_local` means the model runs on the user's own machine. `provider_free_tier` depends on the provider's current limits and is never treated as guaranteed free. App capabilities include files,
 project files, WeChat, Douyin, X, Gmail, browser, Photos, Camera, Office,
 GitHub, Notion, Telegram, Slack and Discord.
 

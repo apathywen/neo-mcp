@@ -7,6 +7,8 @@ test('catalog discovers supported AI clients and app capabilities without creden
   assert.equal(result.ok,true)
   assert(result.clients.some(x=>x.id==='codex'&&x.connected))
   assert(result.clients.some(x=>x.id==='claude'&&x.transport==='mcp'))
+  assert(result.clients.some(x=>x.id==='ollama'&&x.billing==='free_local'))
+  assert(result.clients.some(x=>x.id==='deepseek'&&x.billing==='provider_free_tier'))
   assert(result.apps.some(x=>x.id==='wechat'&&x.platforms.includes('iphone')))
   assert(!JSON.stringify(result).match(/password|secret|cookie|apiKey/i))
 })

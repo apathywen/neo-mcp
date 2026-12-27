@@ -10,7 +10,20 @@ export const aiClients = Object.freeze([
   {id:'windsurf',label:'Windsurf',transport:'mcp',roles:['request','execute','review']},
   {id:'openai-api',label:'OpenAI API agent',transport:'api',roles:['request','execute','review']},
   {id:'anthropic-api',label:'Anthropic API agent',transport:'api',roles:['request','execute','review']},
-  {id:'google-api',label:'Google AI API agent',transport:'api',roles:['request','execute','review']}
+  {id:'google-api',label:'Google AI API agent',transport:'api',roles:['request','execute','review']},
+  {id:'grok',label:'Grok',transport:'api',roles:['request','review']},
+  {id:'perplexity',label:'Perplexity',transport:'api',roles:['request','review']},
+  {id:'deepseek',label:'DeepSeek',transport:'api',billing:'provider_free_tier',roles:['request','execute','review']},
+  {id:'qwen',label:'Qwen',transport:'api',billing:'provider_free_tier',roles:['request','execute','review']},
+  {id:'kimi',label:'Kimi',transport:'api',roles:['request','review']},
+  {id:'mistral',label:'Mistral',transport:'api',roles:['request','execute','review']},
+  {id:'coze',label:'Coze',transport:'api',roles:['request','review']},
+  {id:'ollama',label:'Ollama',transport:'local',billing:'free_local',roles:['request','execute','review']},
+  {id:'llama-local',label:'Local Llama',transport:'local',billing:'free_local',roles:['request','execute','review']},
+  {id:'lmstudio',label:'LM Studio',transport:'local',billing:'free_local',roles:['request','execute','review']},
+  {id:'jan',label:'Jan',transport:'local',billing:'free_local',roles:['request','execute','review']},
+  {id:'gemma-local',label:'Local Gemma',transport:'local',billing:'free_local',roles:['request','execute','review']},
+  {id:'phi-local',label:'Local Phi',transport:'local',billing:'free_local',roles:['request','execute','review']}
 ])
 
 export const appCapabilities = Object.freeze([
