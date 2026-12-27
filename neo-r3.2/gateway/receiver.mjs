@@ -19,7 +19,7 @@ export function generate(base){
   return action('downloadurl',{WFURL:ref(url,'URL'),WFHTTPMethod:'GET'})
  }
  const group=uuid(),branch=uuid()
- action('comment',{WFCommentActionText:'Neo 微信接收器（实验）。运行时仅向自己的 Mac 询问是否打开微信。约 5 分钟后结束，随时可以停止。不读聊天，不发送消息。'})
+ action('comment',{WFCommentActionText:'Routa 微信接收器（实验）。运行时仅向自己的 Mac 询问是否打开微信。约 5 分钟后结束，随时可以停止。不读聊天，不发送消息。'})
  action('repeat.count',{WFControlFlowMode:0,GroupingIdentifier:group,WFRepeatCount:60})
  const response=get('poll')
  const text=action('detect.text',{WFInput:ref(response,'Contents of URL')})
@@ -28,15 +28,15 @@ export function generate(base){
  get('done')
  action('conditional',{GroupingIdentifier:branch,WFControlFlowMode:2})
  action('repeat.count',{GroupingIdentifier:group,WFControlFlowMode:2})
- return {WFWorkflowName:'Neo 微信接收器',WFWorkflowClientVersion:'2600.0',WFWorkflowMinimumClientVersion:900,WFWorkflowTypes:[],WFWorkflowActions:actions}
+ return {WFWorkflowName:'Routa 微信接收器',WFWorkflowClientVersion:'2600.0',WFWorkflowMinimumClientVersion:900,WFWorkflowTypes:[],WFWorkflowActions:actions}
 }
 async function sign(base){
  const dir=await mkdtemp(join(tmpdir(),'neo-ios-'))
  try{
   await writeFile(join(dir,'input.json'),JSON.stringify(generate(base)),{mode:0o600})
   await run('/usr/bin/plutil',['-convert','binary1','-o','unsigned.shortcut','input.json'],{cwd:dir})
-  await run('/usr/bin/shortcuts',['sign','--mode','anyone','-i','unsigned.shortcut','-o','Neo.shortcut'],{cwd:dir,timeout:45000})
-  return await readFile(join(dir,'Neo.shortcut'))
+  await run('/usr/bin/shortcuts',['sign','--mode','anyone','-i','unsigned.shortcut','-o','Routa.shortcut'],{cwd:dir,timeout:45000})
+  return await readFile(join(dir,'Routa.shortcut'))
  }finally{await rm(dir,{recursive:true,force:true})}
 }
 export function receiver(host,digest){
@@ -72,7 +72,7 @@ export function receiver(host,digest){
   last=Date.now()
   if(req.url===path+'/done'){
    if(delivery?.taken){
-    delivery.entry.answer='快捷指令已执行到打开微信之后。Neo 未读取手机屏幕，无法核实前台画面。'
+    delivery.entry.answer='快捷指令已执行到打开微信之后。Routa 未读取手机屏幕，无法核实前台画面。'
     delivery=null
    }
    send('OK',200,'text/plain');return true

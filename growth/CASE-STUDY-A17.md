@@ -8,10 +8,10 @@ A small sourcing team keeps two versions of an A17 sample quote on a Mac. One so
 
 “Find both A17 sample quotes on my Mac, compare the versions, and choose the option that arrives within five days. Show the source and evidence.”
 
-## Neo flow
+## Routa flow
 
 1. The AI discovers two approved files with the same filename.
-2. Neo preserves the source alias, version, modified time, price, and lead time.
+2. Routa preserves the source alias, version, modified time, price, and lead time.
 3. The AI selects the four-day option because the seven-day option misses the deadline.
 4. The receipt records the source and the final status.
 

@@ -114,5 +114,5 @@ export function hub(config,clock=()=>performance.now()){
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const config=JSON.parse(readFileSync(process.argv[2],'utf8'))
- hub(config).listen(Number(process.env.PORT||18750),'127.0.0.1',()=>console.log('Neo Connect 已启动'))
+ hub(config).listen(Number(process.env.PORT||18750),'127.0.0.1',()=>console.log('Routa Connect 已启动'))
 }

@@ -3,7 +3,7 @@ const hint=(phase,next,message)=>({phase,next,message,autoRetry:false})
 const unknown=()=>hint('unknown','verify','结果尚未确认。先核对原任务，避免重复操作。')
 const denied=()=>hint('blocked','check_access','当前连接没有可用权限。请在 Mac 核对这项授权。')
 const checking=()=>hint('running','check_receipt','正在处理。稍后用原编号查询，不要重复提交。')
-const offline=()=>hint('offline','check_connection','设备离线。请核对设备网络和 Neo 的连接状态。')
+const offline=()=>hint('offline','check_connection','设备离线。请核对设备网络和 Routa 的连接状态。')
 const signIn=()=>hint('login_required','sign_in_locally','请本人在原应用登录。不要把密码或验证码交给 AI。')
 const revoked=()=>hint('revoked','check_access','授权已经失效。请核对权限和已完成的操作。')
 function common(status){
@@ -38,7 +38,7 @@ export function orderHint(status){
 export function draftHint(r){
  const status=r?.status
  if(status==='scope_denied'||status==='not_found')return hint('unavailable','check_access','本连接无法查看此请求。请核对账号、授权和任务编号。')
- if(status==='ready'&&r.ok===true&&r.executed===false)return hint('ready','confirm_intent','预检通过，尚未写入。仅根据用户要求保存到 Neo 草稿箱。')
+ if(status==='ready'&&r.ok===true&&r.executed===false)return hint('ready','confirm_intent','预检通过，尚未写入。仅根据用户要求保存到 Routa 草稿箱。')
  if(status==='running'||status==='checking')return checking()
  if(status==='queued')return hint('queued','check_receipt','任务已排队，尚未全部完成。请用原编号查询。')
  if(status==='page_changed'||status==='page_unavailable'||status==='no_page')return hint('blocked','check_page','无法核对原页面。请先确认 Chrome 当前页面和读取权限。')
@@ -49,7 +49,7 @@ export function draftHint(r){
  if(status==='drafts_saved'){
   if(r.ok!==true||r.completedSteps!==2||!Array.isArray(rows)||rows.length!==2||
     !['wechat','gmail'].every((slot,i)=>rows[i]?.step===i+1&&rows[i]?.slot===slot&&rows[i]?.status==='draft_saved'))return unknown()
-  return hint('completed','review_drafts','微信回复和英文邮件已保存在 Mac 的 Neo 草稿箱，均未发送。')
+  return hint('completed','review_drafts','微信回复和英文邮件已保存在 Mac 的 Routa 草稿箱，均未发送。')
  }
  if(['stopped','cancelled','expired'].includes(status)){
   if(!Array.isArray(rows))return unknown()

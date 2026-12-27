@@ -5,7 +5,7 @@ cli="$(command -v codex || true)"
 [[ -n "$cli" ]] || cli="/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex"
 [[ -x "$cli" ]] || { echo '未找到 Codex CLI。'; exit 1; }
 url=https://connect.ettune.io/mcp
-echo '准备连接远程 Neo。请核对浏览器域名为 connect.ettune.io，首次建议保留只读权限。'
+echo '准备连接远程 Routa。请核对浏览器域名为 connect.ettune.io，首次建议保留只读权限。'
 if record=$("$cli" mcp get neo_remote --json 2>/dev/null); then
   print -r -- "$record" | node -e 'const r=JSON.parse(require("fs").readFileSync(0));if(r.transport?.url!==process.argv[1]||r.enabled===false)process.exit(1)' "$url" || { echo '已有不同或停用的 neo_remote 配置，已保留原设置。'; exit 1; }
   "$cli" mcp login neo_remote

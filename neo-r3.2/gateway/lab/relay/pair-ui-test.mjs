@@ -24,7 +24,7 @@ try{
   assert(grants.signIn('test',createHash('sha256').update(token).digest('hex'),true).ok)
   return (op,data)=>new Promise((resolve,reject)=>{
    const req=http.request({host:'127.0.0.1',port,method:'POST',agent:false,path:'/'+op,
-    headers:{Host:'enroll.neo.invalid',Origin:origin,'Content-Type':'application/json','X-Neo-Remote':'1',Cookie:'__Host-neoConnect='+token}},res=>{
+    headers:{Host:'enroll.neo.invalid',Origin:origin,'Content-Type':'application/json','X-Routa-Remote':'1',Cookie:'__Host-neoConnect='+token}},res=>{
      let text=''
      res.on('data',s=>text+=s)
      res.on('end',()=>resolve({http:res.statusCode,...JSON.parse(text)}))

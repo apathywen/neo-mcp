@@ -6,7 +6,7 @@ const host='127.0.0.1:18748'
 const html=readFileSync(new URL('./panel.html',import.meta.url))
 export function panel(onStop){
  const events=[]
- let view={title:'正在连接 Neo…'},pending,retry,closing=false
+ let view={title:'正在连接 Routa…'},pending,retry,closing=false
  const server=http.createServer(async(req,res)=>{
   const reply=(body,status=200,type='application/json')=>{
    res.writeHead(status,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"})
@@ -35,7 +35,7 @@ export function panel(onStop){
    try{
     const ticket=await qr()
     const until=Date.now()+300000
-    view={title:'用微信扫一扫连接 Neo',info:'在手机微信中确认绑定',qr:await QR.toDataURL(ticket.qrcode_img_content,{width:490,margin:4}),until}
+    view={title:'用微信扫一扫连接 Routa',info:'在手机微信中确认绑定',qr:await QR.toDataURL(ticket.qrcode_img_content,{width:490,margin:4}),until}
     const result=await login(ticket,()=>new Promise((resolve,reject)=>{
      view={title:'输入微信显示的配对数字',info:'仅在此 Mac 页面输入，不要发到聊天中。',verify:true,until}
      const timer=setTimeout(()=>{pending=null;reject(Error('expired'))},Math.max(0,until-Date.now()))
@@ -49,9 +49,9 @@ export function panel(onStop){
    }
   }
  }
- function connected(){view={connected:true,title:'微信已连接',info:'在机器人单聊发送「Neo 状态」测试。\nMac 需要保持唤醒和联网。'}}
+ function connected(){view={connected:true,title:'微信已连接',info:'在机器人单聊发送「Routa 状态」测试。\nMac 需要保持唤醒和联网。'}}
  function error(){view={title:'微信连接中断',info:'请停止入口，检查网络或重新绑定。'}}
- let event='等待指令，请在机器人单聊发送「Neo 状态」。'
+ let event='等待指令，请在机器人单聊发送「Routa 状态」。'
  function pulse(){
   view.info=event+'\n最近一次微信同步 '+new Date().toLocaleTimeString('zh-CN',{hour12:false})
  }

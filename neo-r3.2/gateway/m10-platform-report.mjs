@@ -16,7 +16,7 @@ for(const [platform,file] of [['windows','windows-agent-test.mjs'],['linux','lin
  const result=await run(file)
  report.tests.push({platform,status:result.code===0?'passed':'failed',file,tail:(result.stdout+'\n'+result.stderr).trim().slice(-600)})
 }
-if(!phoneRoot())report.tests.push({platform:'iphone',status:'blocked',file:'iphone-device-check.mjs',reason:'未在同一目录找到完整的 NeoPhone 源码、配置和工程文件'})
+if(!phoneRoot())report.tests.push({platform:'iphone',status:'blocked',file:'iphone-device-check.mjs',reason:'未在同一目录找到完整的 RoutaPhone 源码、配置和工程文件'})
 else{
  const result=await run('iphone-device-check.mjs')
  report.tests.push({platform:'iphone',status:result.code===0?'source_ready_signing_pending':'failed',file:'iphone-device-check.mjs',tail:(result.stdout+'\n'+result.stderr).trim().slice(-600)})

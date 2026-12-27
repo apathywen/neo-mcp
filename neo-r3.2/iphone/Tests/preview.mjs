@@ -5,8 +5,8 @@ import assert from 'node:assert/strict'
 export async function runPreview(manage,id){
  const sim=(...args)=>promisify(execFile)('xcrun',['simctl',...args],{encoding:'utf8'})
  const app='io.ettune.neo.phone'
- await sim('install','booted',process.env.HOME+'/Library/Developer/Xcode/DerivedData/NeoPhone-Test/Build/Products/Debug-iphonesimulator/NeoPhone.app')
- await sim('launch','--terminate-running-process','booted',app,'-NeoLocalPreviewTest')
+ await sim('install','booted',process.env.HOME+'/Library/Developer/Xcode/DerivedData/RoutaPhone-Test/Build/Products/Debug-iphonesimulator/RoutaPhone.app')
+ await sim('launch','--terminate-running-process','booted',app,'-RoutaLocalPreviewTest')
  const state=async()=> (await manage({op:'list'})).remote.users.find(u=>u.id===id)?.mobile
  let receiver
  for(let i=0;i<70;i++){

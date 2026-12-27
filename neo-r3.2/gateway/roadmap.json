@@ -3,8 +3,8 @@
 "M10-Android",
 "骨架完成",
 "Android 客户端协议骨架",
-"复用 Neo HTTPS、opaque session 和状态回执，不保存密码、cookie、路径或正文。",
-"neo-r3.2/android/NeoAndroid 已加入 Gateway、SessionStore、Receipt 和最小 Activity。当前机器没有 Android SDK 或 Gradle，尚未构建 APK。",
+"复用 Routa HTTPS、opaque session 和状态回执，不保存密码、cookie、路径或正文。",
+"neo-r3.2/android/RoutaAndroid 已加入 Gateway、SessionStore、Receipt 和最小 Activity。当前机器没有 Android SDK 或 Gradle，尚未构建 APK。",
 "安装 Android Studio、SDK 35 和 Gradle 后构建 Debug APK，再做 Android 真机和跨网回执验收。",
 "Android · Gateway"
 ],
@@ -39,7 +39,7 @@
 "R4.1",
 "已验证",
 "2　从手机查项目进度",
-"独立授权的项目状态查询。查看版本、文件元数据变化和最近一次 Neo 检查。",
+"独立授权的项目状态查询。查看版本、文件元数据变化和最近一次 Routa 检查。",
 "本机和模拟 Muse 已通过。实验版新增项目和副本任务只读进度，原件与副本分别列出通过数及失败用例编号。真实 Muse 待验收。",
 "没有版本库或测试记录时说明缺什么。不能把旧测试当成当前结果。",
 "项目状态"
@@ -301,7 +301,7 @@
 "跨平台验收",
 "Windows Agent、Linux Agent、iPhone 真机和跨网回执",
 "统一设备发现、幂等回执和真机验收清单。",
-"m10-platform-report.mjs 已把 Windows/Linux smoke test、iPhone 原生工程检查和跨网回执分开报告。iPhone 工程位于仓库的 neo-r3.2/iphone/NeoPhone，路径检查可通过并标为 source_ready_signing_pending。已从 Git 归档完成 Xcode 免签模拟器构建，Swift 回环测试验证断线查回执不重发、应用指令与权限过滤。保留用户此前真机验收记录，本轮未签名装机或运行正式跨网回执。",
+"m10-platform-report.mjs 已把 Windows/Linux smoke test、iPhone 原生工程检查和跨网回执分开报告。iPhone 工程位于仓库的 neo-r3.2/iphone/RoutaPhone，路径检查可通过并标为 source_ready_signing_pending。已从 Git 归档完成 Xcode 免签模拟器构建，Swift 回环测试验证断线查回执不重发、应用指令与权限过滤。保留用户此前真机验收记录，本轮未签名装机或运行正式跨网回执。",
 "连接真实 Windows 节点和 iPhone，完成端到端回执。只有所有平台状态为 passed 才可标记 readyForM10。",
 "Windows · iPhone · Connect"
 ],
@@ -319,7 +319,7 @@
 "已验证",
 "集中发布与首次安装清单",
 "检查必需文件、敏感内容和确定性校验清单。",
-"2026-12-27 本机 Neo.app 0.30.0 基线生成临时 Mac 包，QuickJS catalog 与 dispatch 24/24 通过。旧版→候选→旧版→候选的授权、过期、退出和撤权检查通过。verify-release 完成 SHA-256、干净解压、签名和 MCP 版本校验。",
+"2026-12-27 本机 Routa.app 0.30.0 基线生成临时 Mac 包，QuickJS catalog 与 dispatch 24/24 通过。旧版→候选→旧版→候选的授权、过期、退出和撤权检查通过。verify-release 完成 SHA-256、干净解压、签名和 MCP 版本校验。",
 "Mac 正式发布仍需另行授权，当前只生成本地候选包。",
 "Mac · MCP"
 ],
@@ -696,7 +696,7 @@
 "0.27.3",
 "已上线",
 "登记 iPhone 接收设备",
-"在 iPhone 的 Neo 网页登记名称，与 Mac 核对编号，再开启接收。",
+"在 iPhone 的 Routa 网页登记名称，与 Mac 核对编号，再开启接收。",
 "仅绑定当前登录浏览器。保持登录可记住名称。每个账号同时一个接收页面，不自动打开链接。",
 "待真机验收。核对接收和停止状态、丢失心跳、Mac 解除登记和旧任务失效。",
 "手机网页 · Mac"
@@ -714,9 +714,9 @@
 "0.27.5",
 "已上线",
 "iPhone 前台自动预览 GitHub",
-"原生 Neo 0.24.0 开启一次后，Mac 或已授权 Muse 下发 GitHub 首页，手机自动加载并回报。",
+"原生 Routa 0.24.0 开启一次后，Mac 或已授权 Muse 下发 GitHub 首页，手机自动加载并回报。",
 "只读首屏，固定网址，离开前台关闭。Safari 和其他链接仍须点按。",
-"Muse 真机已确认 preview_loaded，仅表示 Neo 加载了首页。",
+"Muse 真机已确认 preview_loaded，仅表示 Routa 加载了首页。",
 "iPhone · Gateway"
 ],
 [

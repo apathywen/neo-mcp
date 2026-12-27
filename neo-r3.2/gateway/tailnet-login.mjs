@@ -2,7 +2,7 @@ import {spawn,execFileSync} from 'node:child_process'
 import {createInterface} from 'node:readline'
 import {homedir} from 'node:os'
 import {join} from 'node:path'
-const socket=join(homedir(),'Library/Application Support/Neo/tailscale/node.sock')
+const socket=join(homedir(),'Library/Application Support/Routa/tailscale/node.sock')
 const child=spawn('/opt/homebrew/opt/tailscale/bin/tailscale',['--socket='+socket,'up','--json','--hostname=neo-gateway','--accept-dns=false','--accept-routes=false','--timeout=10m'],{stdio:['ignore','pipe','pipe']})
 let opened=false
 for(const input of [child.stdout,child.stderr]){
@@ -16,6 +16,6 @@ for(const input of [child.stdout,child.stderr]){
  })
 }
 child.on('close',code=>{
- if(code)console.error('尚未完成登录，请检查连接或重新运行 Neo-Remote.command。')
+ if(code)console.error('尚未完成登录，请检查连接或重新运行 Routa-Remote.command。')
  process.exitCode=code||0
 })

@@ -3,10 +3,10 @@ import {existsSync,readFileSync} from 'node:fs'
 import {homedir} from 'node:os'
 import {join} from 'node:path'
 const origin='http://127.0.0.1:18742'
-const r=await fetch(origin+'/gateway/manage',{method:'POST',headers:{Origin:origin,'X-Neo':'1'},body:JSON.stringify({op:'list'}),redirect:'error',signal:AbortSignal.timeout(5000)})
-if(!r.ok)throw Error('Neo 管理服务不可用')
+const r=await fetch(origin+'/gateway/manage',{method:'POST',headers:{Origin:origin,'X-Routa':'1'},body:JSON.stringify({op:'list'}),redirect:'error',signal:AbortSignal.timeout(5000)})
+if(!r.ok)throw Error('Routa 管理服务不可用')
 const {enabled,remote}=await r.json()
-const file=join(homedir(),'Library/Application Support/Neo/task-receipts-v1.json')
+const file=join(homedir(),'Library/Application Support/Routa/task-receipts-v1.json')
 const rows=existsSync(file)?JSON.parse(readFileSync(file,'utf8')):[]
 const grants=remote.agents.filter(a=>a.until>Date.now()).map(a=>{
  const callback=new URL(a.callback)

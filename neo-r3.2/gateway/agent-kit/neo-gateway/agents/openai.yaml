@@ -1,4 +1,4 @@
 interface:
-  display_name: "Neo Gateway"
-  short_description: "Discover approved Neo actions and run them on your Mac"
+  display_name: "Routa Gateway"
+  short_description: "Discover approved Routa actions and run them on your Mac"
   default_prompt: "Use $neo-gateway to check the available Mac actions without running any."

@@ -9,6 +9,6 @@ print(next((p["udid"] for p in phones if p["state"]=="Booted"),phones[0]["udid"]
 ./build-simulator.command
 xcrun simctl bootstatus "$device" -b
 [[ ! -d "$DEVELOPER_DIR/Applications/Simulator.app" ]] || open "$DEVELOPER_DIR/Applications/Simulator.app" --args -CurrentDeviceUDID "$device"
-app="$HOME/Library/Developer/Xcode/DerivedData/NeoPhone-Test/Build/Products/Debug-iphonesimulator/NeoPhone.app"
+app="$HOME/Library/Developer/Xcode/DerivedData/RoutaPhone-Test/Build/Products/Debug-iphonesimulator/RoutaPhone.app"
 xcrun simctl install "$device" "$app"
-xcrun simctl launch --terminate-running-process "$device" io.ettune.neo.phone -NeoDemo
+xcrun simctl launch --terminate-running-process "$device" io.ettune.neo.phone -RoutaDemo

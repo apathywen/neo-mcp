@@ -8,7 +8,7 @@ const state=await login(ticket,async()=>'1234',async(host,path)=>path.includes('
  {status:'confirmed',ilink_user_id:'owner',ilink_bot_id:'bot',bot_token:'fake'}:{status:'need_verifycode'})
 await assert.rejects(()=>login(ticket,null,async()=>({status:'confirmed',bot_token:'fake'})))
 const now=Date.now()
-const message={message_type:1,message_state:2,from_user_id:'owner',to_user_id:'bot',message_id:'18446744073709551615',create_time_ms:now,context_token:'ctx',item_list:[{type:1,text_item:{text:'Neo 抖音 露营'}}]}
+const message={message_type:1,message_state:2,from_user_id:'owner',to_user_id:'bot',message_id:'18446744073709551615',create_time_ms:now,context_token:'ctx',item_list:[{type:1,text_item:{text:'Routa 抖音 露营'}}]}
 const log=[],saved=[],sent=[],events=[]
 const deps={report:value=>events.push(value),started:now-100000,clock:()=>now,save:s=>saved.push(structuredClone(s)),invoke:async(name,args)=>{
  assert.equal(saved.at(-1).seen.at(-1),message.message_id)
@@ -17,7 +17,7 @@ const deps={report:value=>events.push(value),started:now-100000,clock:()=>now,sa
  assert.equal(p,'sendmessage');assert.equal(t,'fake')
  sent.push(b.msg);return {message_id:'1'}
 }}
-for(const patch of [{from_user_id:'stranger'},{group_id:'group'},{to_user_id:'other'},{message_type:2},{message_state:1},{context_token:''},{message_id:''},{create_time_ms:now-61000},{create_time_ms:now+40000},{item_list:[{type:1,text_item:{text:'打开电脑'}}]},{item_list:[{type:1,text_item:{text:'Neo 状态'},ref_msg:{}}]}]){
+for(const patch of [{from_user_id:'stranger'},{group_id:'group'},{to_user_id:'other'},{message_type:2},{message_state:1},{context_token:''},{message_id:''},{create_time_ms:now-61000},{create_time_ms:now+40000},{item_list:[{type:1,text_item:{text:'打开电脑'}}]},{item_list:[{type:1,text_item:{text:'Routa 状态'},ref_msg:{}}]}]){
  await batch(state,{msgs:[{...message,...patch}]},deps)
 }
 assert.equal(sent.length+log.length,0)
@@ -32,14 +32,14 @@ assert.equal(sent[0].context_token,'ctx')
 assert.equal(saved.at(-1).cursor,'next')
 await batch(structuredClone(saved.at(-1)),{msgs:[message]},deps)
 assert.equal(log.length,1)
-for(const text of ['状态','Neo状态','ＮＥＯ 状态','Neo 状态','neo：状态！']) assert.deepEqual(command(text),['neo_connectors',{}])
-assert.equal(command('Neo 状态\nNeo X AI'),undefined)
-await batch(state,{msgs:[{...message,message_state:undefined,message_id:'4',item_list:[{type:1,text_item:{text:'Neo 帮助'}}]}]},deps)
-assert.match(sent.at(-1).item_list[0].text_item.text,/发送 Neo 状态/)
-assert.deepEqual(command('Neo 微信 文件传输助手'),['neo_wechat_select',{name:'文件传输助手'}])
+for(const text of ['状态','Routa状态','ＮＥＯ 状态','Routa 状态','neo：状态！']) assert.deepEqual(command(text),['neo_connectors',{}])
+assert.equal(command('Routa 状态\nRouta X AI'),undefined)
+await batch(state,{msgs:[{...message,message_state:undefined,message_id:'4',item_list:[{type:1,text_item:{text:'Routa 帮助'}}]}]},deps)
+assert.match(sent.at(-1).item_list[0].text_item.text,/发送 Routa 状态/)
+assert.deepEqual(command('Routa 微信 文件传输助手'),['neo_wechat_select',{name:'文件传输助手'}])
 assert.deepEqual(command('neo 推特 @OpenAI'),['neo_social_open',{platform:'x',device:'mac',handle:'OpenAI'}])
-assert.deepEqual(command('Neo 删除所有文件'),[])
-assert.match(await run(command('Neo X AI'),async()=>({status:'permission_required'})),/授权/)
+assert.deepEqual(command('Routa 删除所有文件'),[])
+assert.match(await run(command('Routa X AI'),async()=>({status:'permission_required'})),/授权/)
 let count=0
 const retry={...message,message_id:'2'}
 const lost={...deps,invoke:async()=>{count++;return {status:'browser_requested'}},send:async()=>{throw Error('timeout')}}
@@ -55,12 +55,12 @@ if(process.argv.includes('--local')){
    assert.equal(name,'neo_connectors')
    return JSON.parse((await client.callTool({name,arguments:args})).content[0].text)
   }}
-  await batch(state,{msgs:[{...message,message_id:'3',item_list:[{type:1,text_item:{text:'Neo 状态'}}]}]},local)
-  assert.match(sent.at(-1).item_list[0].text_item.text,/Neo 已连接 Mac/)
+  await batch(state,{msgs:[{...message,message_id:'3',item_list:[{type:1,text_item:{text:'Routa 状态'}}]}]},local)
+  assert.match(sent.at(-1).item_list[0].text_item.text,/Routa 已连接 Mac/)
   console.log('Simulated Weixin → real Mac MCP status → simulated reply passed')
  }finally{await client.close()}
 }
-for(const [q,name] of [['打开计算器','计算器'],['请帮我打开电脑上的微信','微信'],['打开浏览器','Chrome'],['Neo 打开备忘录','备忘录']]){
+for(const [q,name] of [['打开计算器','计算器'],['请帮我打开电脑上的微信','微信'],['打开浏览器','Chrome'],['Routa 打开备忘录','备忘录']]){
  assert.deepEqual(command(q),['neo_weixin_launch',{name}])
 }
 for(const q of ['打开手机微信','不要打开计算器','请打开计算器并删除文件','打开终端','打开计算器，然后启动微信','打开 /tmp/abc','打开计算器 && echo 1','请帮我在微信给小王发消息'])assert(!command(q)?.length,q)
@@ -73,7 +73,7 @@ assert.match(await run(command('可用应用'),async()=>({enabled:true,mac:{laun
 console.log('Natural-language routing, rejection and app permissions passed')
 const note='打开微信，然后发消息。\n新段落！'
 assert.deepEqual(command('记一下：'+note),['neo_weixin_task',{action:'note',value:note}])
-assert.deepEqual(command('Neo 打开网站 example.com'),['neo_weixin_task',{action:'site',value:'example.com'}])
+assert.deepEqual(command('Routa 打开网站 example.com'),['neo_weixin_task',{action:'site',value:'example.com'}])
 assert.deepEqual(command('在谷歌搜索 水冷服'),['neo_weixin_task',{action:'search',value:'水冷服'}])
 assert.equal(command('网页搜索 露营')[1].value,'露营')
 assert.equal(command('刷新网页')[1].action,'reload')

@@ -1,4 +1,4 @@
-# Neo Mac Gateway R3.2
+# Routa Mac Gateway R3.2
 
 The Gateway exposes discovery, planning, invocation, receipt, resource, project, and draft routes to authorized AI clients. The source is kept in this directory with its relative modules so local tests can run without the original workspace.
 

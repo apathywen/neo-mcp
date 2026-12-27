@@ -22,9 +22,9 @@ export function operation(text,route){
  if(/微信/.test(t)||app==='微信'){
   const lookup=(!app||app==='微信')&&t.match(/^(?:(?:在|用|打开)\s*)?(?:(?:电脑|Mac)上?的?\s*)?微信(?:里|上|中)?[，, ]*(?:搜索|查找|找到|找|打开)(?:联系人)?[：: ]*([^，。；,]{1,40})$/i)
   const chat=lookup||/对话|聊天|会话|联系人|搜索|查找|发消息|发送|消息框|聊天框/.test(flat)
-  if(chat&&phone)return {kind:'unsupported',route,reason:'Neo 不能在 iPhone 微信里选择会话。Mac 微信可尝试按名称选择已有会话，例如「在 Mac 微信打开与文件传输助手的聊天」。'}
+  if(chat&&phone)return {kind:'unsupported',route,reason:'Routa 不能在 iPhone 微信里选择会话。Mac 微信可尝试按名称选择已有会话，例如「在 Mac 微信打开与文件传输助手的聊天」。'}
   if(chat){
-   if(/发送|发消息|发给|回复|群发/.test(t))return error('Neo 不能代发微信消息。')
+   if(/发送|发消息|发给|回复|群发/.test(t))return error('Routa 不能代发微信消息。')
    const name=t.match(/(?:打开|进入|切换到|找到|选择)(?:微信)?(?:与|和)?[「“"]?([^「」“”"，。]{1,40}?)[」”"]?(?:的)?(?:对话框?|聊天框?|会话)$/)?.[1]||t.match(/(?:会话|对话框?|聊天框?|联系人)[：: ]+(.{1,40})$/)?.[1]
    if(!name&&lookup&&!/发送|消息|回复|然后|会话|聊天|对话|联系人|发给|并|一个/.test(lookup[1])&&lookup[1].trim())return result('wxChat','wechat',lookup[1].trim())
    if(!name||/微信|一个|随便|任意|某个/.test(name))return error('请指定 Mac 微信左侧列表里的会话名称，例如「在 Mac 微信打开与文件传输助手的聊天」。')
@@ -41,7 +41,7 @@ export function operation(text,route){
  let op=basic[flat]
  if(typeof op!=='string')op=null
  if(!search&&!url&&!link&&!op)return
- if(app==='Safari')return error('网页自动操作目前使用 Neo 的独立 Chrome 窗口，请将应用改成 Chrome 或不指定。')
+ if(app==='Safari')return error('网页自动操作目前使用 Routa 的独立 Chrome 窗口，请将应用改成 Chrome 或不指定。')
  if(search)return result('web','search',search[1])
  if(url)return result('web','goto',url[1])
  if(link)return result('web','link',link[1])
@@ -78,7 +78,7 @@ export function executor(){
    return '已请求 Mac 地图搜索「'+arg+'」。'
   }
   if(op==='wechat'){
-   if(!process.env.NEO_APP_EXEC)throw Error('请从 Neo.app 启动后再试')
+   if(!process.env.NEO_APP_EXEC)throw Error('请从 Routa.app 启动后再试')
    try{
     const {stdout}=await exec(process.env.NEO_APP_EXEC,['chat',arg],{signal,timeout:18000})
     if(!stdout.includes('SELECTED'))throw Error()
@@ -90,9 +90,9 @@ export function executor(){
    return '已请求访达定位文稿。'
   }
   if(op==='text'){
-   const base=join(process.env.NEO_TEST_DIR||join(homedir(),'Library/Application Support/Neo'),'文稿')
+   const base=join(process.env.NEO_TEST_DIR||join(homedir(),'Library/Application Support/Routa'),'文稿')
    await mkdir(base,{recursive:true})
-   const path=join(await mkdtemp(join(base,'Neo-')),'文稿.txt')
+   const path=join(await mkdtemp(join(base,'Routa-')),'文稿.txt')
    await writeFile(path,arg,{signal,mode:0o600})
    await exec('/usr/bin/open',['-a','TextEdit',path],{signal})
    if(await readFile(path,'utf8')!==arg)throw Error('文稿内容核对失败')
@@ -100,7 +100,7 @@ export function executor(){
   }
   if(!browser?.isConnected()||!page||page.isClosed()){
    if(browser?.isConnected())await browser.close()
-   if(!['blank','goto','search','practice'].includes(op))throw Error('Neo 浏览器中还没有网页。试试「打开 example.com」。')
+   if(!['blank','goto','search','practice'].includes(op))throw Error('Routa 浏览器中还没有网页。试试「打开 example.com」。')
    const {chromium}=await import('playwright-core')
    const b=await chromium.launch({channel:'chrome',headless:false,downloadsPath:undefined})
    if(version!==id){await b.close();return}
@@ -140,7 +140,7 @@ export function executor(){
     throw Error('无法读取控件，请等待页面加载完成后重试。')
    }
   }
-  if(op==='blank')return 'Neo 的独立 Chrome 窗口已打开。可继续说「打开 example.com」或「搜索便携式水冷服」。'
+  if(op==='blank')return 'Routa 的独立 Chrome 窗口已打开。可继续说「打开 example.com」或「搜索便携式水冷服」。'
   if(op==='search'||op==='goto'){
    const target=op==='search'?'https://www.google.com/search?q='+encodeURIComponent(arg):publicURL(arg)
    const res=await p.goto(target,{waitUntil:'domcontentloaded'})

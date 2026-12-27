@@ -88,5 +88,5 @@ try{
  assert.equal((await result).status,'cancelled')
  await rm(join(path,file))
  assert.equal((await execute(request())).status,'source_unavailable')
- console.log('Neo catalog QuickJS suite: real module 12/12, broken 2/12, repair 12/12, access, isolation, timeout, cancellation and missing module passed')
+ console.log('Routa catalog QuickJS suite: real module 12/12, broken 2/12, repair 12/12, access, isolation, timeout, cancellation and missing module passed')
 }finally{await rm(root,{recursive:true,force:true})}

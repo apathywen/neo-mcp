@@ -1,14 +1,14 @@
-# Neo MCP · Which quote did your AI read?
+# Routa MCP · Which quote did your AI read?
 
 [中文说明](README.zh-CN.md)
 
-Two sources hold different versions of `quote.txt`. Run a simulation or try two explicitly shared local folders. Neo gives an MCP client the source, date and a short-lived ID for each result. Compare both quotes without silently choosing the newest file.
+Two sources hold different versions of `quote.txt`. Run a simulation or try two explicitly shared local folders. Routa gives an MCP client the source, date and a short-lived ID for each result. Compare both quotes without silently choosing the newest file.
 
 ## Product site source
 
 The English Routa product landing page source is in [`site/`](site/). It is a static preview for the product domain and labels simulator, signing and cross-network limits conservatively.
 
-## Neo R3.2 device gateway preview
+## Routa R3.2 device gateway preview
 
 The current developer preview is in [`neo-r3.2/`](neo-r3.2/). This public Core checkout includes the Mac Gateway source, protocol tests, archived simulator material, and acceptance records. The [iPhone Xcode project](neo-r3.2/iphone/) is included. The local M10 check verifies source availability only. A user-confirmed real-device result remains recorded separately and is not presented as a reproducible result of this archive.
 
@@ -16,23 +16,23 @@ Start with [`neo-r3.2/README.md`](neo-r3.2/README.md) and read the release check
 
 ## Open-source core and paid services
 
-This repository contains **Neo Core**, the open-source compatibility layer behind the Routa product and is licensed under the [Apache License 2.0](LICENSE). The free core covers the local MCP server, explicit resource selection, revocation, local device tools, and verifiable receipts. You may use, modify, and redistribute it under the license terms.
+This repository contains **Routa Core**, the open-source compatibility layer behind the Routa product and is licensed under the [Apache License 2.0](LICENSE). The free core covers the local MCP server, explicit resource selection, revocation, local device tools, and verifiable receipts. You may use, modify, and redistribute it under the license terms.
 
-**Neo Cloud** is a separate hosted product. Cross-network relay, managed device enrollment, persistent queues, team permissions, usage quotas, hosted storage, support, and service-level commitments may require a paid plan. The license does not grant access to Neo Cloud accounts, production credentials, or hosted service commitments.
+**Routa Cloud** is a separate hosted product. Cross-network relay, managed device enrollment, persistent queues, team permissions, usage quotas, hosted storage, support, and service-level commitments may require a paid plan. The license does not grant access to Routa Cloud accounts, production credentials, or hosted service commitments.
 
-The Neo name, logos, domains, and hosted service are not licensed as trademarks by Apache-2.0. The root `package.json` remains `private` so this composite preview is not accidentally published to npm. GitHub distribution and the Apache-2.0 license are unaffected.
+The Routa name, logos, domains, and hosted service are not licensed as trademarks by Apache-2.0. The root `package.json` remains `private` so this composite preview is not accidentally published to npm. GitHub distribution and the Apache-2.0 license are unaffected.
 
-The official Neo Cloud deployment bundle and operator scripts are kept in the private repository `apathywen/neo-connect-ettune`. They are not included in this public Core repository. The public local connector and protocol code remain available for self-hosted development.
+The official Routa Cloud deployment bundle and operator scripts are kept in the private repository `apathywen/neo-connect-ettune`. They are not included in this public Core repository. The public local connector and protocol code remain available for self-hosted development.
 
 ## Join the 20-person pilot
 
-Neo is looking for developers who already use MCP with Muse, Codex, Claude, ChatGPT, or Cursor. The first task is a small, repeatable workflow with fictional files. [Join the pilot](https://github.com/apathywen/neo-mcp/issues/new?template=pilot.yml) and tell us which AI client and task you want to try.
+Routa is looking for developers who already use MCP with Muse, Codex, Claude, ChatGPT, or Cursor. The first task is a small, repeatable workflow with fictional files. [Join the pilot](https://github.com/apathywen/routa/issues/new?template=pilot.yml) and tell us which AI client and task you want to try.
 
 See the [growth kit](growth/README.md) for the 30-second demo, five-minute quick start, privacy statement, and community post drafts. [Watch the demo video](growth/neo-demo-30s.mp4).
 
 **Positioning**
 
-Neo lets any AI client use approved Mac and iPhone files and apps through MCP, then returns a verifiable receipt.
+Routa lets any AI client use approved Mac and iPhone files and apps through MCP, then returns a verifiable receipt.
 
 
 ## Try it locally
@@ -56,7 +56,7 @@ The pilot creates two temporary folders on this computer, checks both quotes ove
 Expected output for the separate in-memory demo
 
 ```text
-Neo MCP | simulated devices | fictional quotes
+Routa MCP | simulated devices | fictional quotes
 studio quote.txt 2026-01-01 Sample quote, USD 86 per unit.
 office quote.txt 2026-01-02 Sample quote, USD 91 per unit.
 ```
@@ -110,8 +110,12 @@ By default this alpha runs an MCP server over stdio with two in-memory fixtures.
 
 [How to report a problem](SECURITY.md) · [中文快速开始](README.zh-CN.md)
 
-Neo Core is provided under Apache-2.0. The hosted Neo Cloud service and commercial plans are separate from this repository.
+Routa Core is provided under Apache-2.0. The hosted Routa Cloud service and commercial plans are separate from this repository.
 
 ## Help shape the first real-device pilot
 
-[Share preview feedback](https://github.com/apathywen/neo-mcp/issues/new?template=preview.yml) after the demo. Tell us what you would want your own assistant to find and how often. Use fictional examples only. Issues are public when the repository is public. This is a free sample. Real-device enrollment and billing are separate and unavailable here.
+[Share preview feedback](https://github.com/apathywen/routa/issues/new?template=preview.yml) after the demo. Tell us what you would want your own assistant to find and how often. Use fictional examples only. Issues are public when the repository is public. This is a free sample. Real-device enrollment and billing are separate and unavailable here.
+
+## Routa / Routa Core compatibility
+
+Routa is the product brand. The repository and MCP tool identifiers retain `neo_` names for compatibility with existing client configurations. New integrations should describe the product as Routa and may continue using the stable Routa Core protocol names.

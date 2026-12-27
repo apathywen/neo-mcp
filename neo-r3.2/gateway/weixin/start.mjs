@@ -11,7 +11,7 @@ import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js'
 import QR from 'qrcode'
 import {qr,login,listen,command,run} from './bridge.mjs'
 
-const folder=join(homedir(),'Library/Application Support/Neo/Weixin')
+const folder=join(homedir(),'Library/Application Support/Routa/Weixin')
 const file=join(folder,'binding.json')
 const web=process.argv.includes('--panel')
 let ui
@@ -43,8 +43,8 @@ async function start(){
   return
  }
  await client.connect(new StdioClientTransport({command:process.execPath,args:[fileURLToPath(new URL('../mcp.mjs',import.meta.url)),'--weixin']}))
- const status=await run(command('Neo 状态'),invoke)
- if(!status.startsWith('Neo 已连接'))throw Error('neo')
+ const status=await run(command('Routa 状态'),invoke)
+ if(!status.startsWith('Routa 已连接'))throw Error('neo')
  console.log(status)
  if(check)return
  mkdirSync(folder,{recursive:true,mode:0o700})
@@ -54,7 +54,7 @@ async function start(){
   ui.connected()
   return await listen(state,{invoke,save,report:ui.report,pulse:ui.pulse})
  }
- console.log('\nNeo 微信入口 · 实验版\n只响应绑定账号的单聊指令。它会在 Mac 上执行已授权操作，并把简短状态回复给绑定账号。\n指令可能出现在 Neo 共享对话。选择会话可能标记已读。首次扫码可能替换已有机器人绑定。\n输入 start 启用，输入 forget 清除本机绑定，直接回车退出。')
+ console.log('\nRouta 微信入口 · 实验版\n只响应绑定账号的单聊指令。它会在 Mac 上执行已授权操作，并把简短状态回复给绑定账号。\n指令可能出现在 Routa 共享对话。选择会话可能标记已读。首次扫码可能替换已有机器人绑定。\n输入 start 启用，输入 forget 清除本机绑定，直接回车退出。')
  const rl=createInterface({input:process.stdin,output:process.stdout})
  let state
  try{
@@ -74,11 +74,11 @@ async function start(){
    save(state)
   }
  }finally{rl.close()}
- console.log('等待微信单聊。请发 Neo 状态 测试。保持 Mac 唤醒，按 Ctrl+C 停止。')
+ console.log('等待微信单聊。请发 Routa 状态 测试。保持 Mac 唤醒，按 Ctrl+C 停止。')
  await listen(state,{invoke,save})
 }
 try{await start()}catch(e){
  ui?.error()
- console.error(e.code==='EADDRINUSE'?'入口已在运行或本机端口被占用。':e.message==='expired'?'微信登录已过期。重新打开入口，若已有失效绑定，请先输入 forget。':e.message==='neo'?'请先启动 Mac 上的 Neo.app。':'连接失败，请检查网络、Mac 上的 Neo 和微信绑定状态。')
+ console.error(e.code==='EADDRINUSE'?'入口已在运行或本机端口被占用。':e.message==='expired'?'微信登录已过期。重新打开入口，若已有失效绑定，请先输入 forget。':e.message==='neo'?'请先启动 Mac 上的 Routa.app。':'连接失败，请检查网络、Mac 上的 Routa 和微信绑定状态。')
  process.exitCode=1
 }finally{await client.close();if(lock.listening)lock.close()}

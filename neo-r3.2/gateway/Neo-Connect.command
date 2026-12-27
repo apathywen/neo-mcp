@@ -5,7 +5,7 @@ umask 077
 export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
 file="${1:-}"
 if [[ -z "$file" ]]; then
- file="$(osascript -e 'POSIX path of (choose file with prompt "选择你信任的 Neo Connect 服务器生成的 connect.json")')"
+ file="$(osascript -e 'POSIX path of (choose file with prompt "选择你信任的 Routa Connect 服务器生成的 connect.json")')"
 fi
 node --input-type=module - "$file" <<'JS'
 import {validate} from './connect/protocol.mjs'
@@ -24,10 +24,10 @@ try{
  reader.close()
  tty.destroy()
  if(yes.trim()!=='YES')process.exit(0)
- const dir=join(homedir(),'Library/Application Support/Neo')
+ const dir=join(homedir(),'Library/Application Support/Routa')
  mkdirSync(dir,{recursive:true,mode:0o700})
  writeFileSync(join(dir,'connect.json'),JSON.stringify(cfg),{flag:'wx',mode:0o600})
- console.log('导入完成。退出并重新打开 Neo，在 Gateway 查看连接状态。')
+ console.log('导入完成。退出并重新打开 Routa，在 Gateway 查看连接状态。')
 }catch(e){
  console.error(e.code==='EEXIST'?'已有配置，未覆盖。':'导入失败，请检查域名与配置文件。')
  process.exitCode=1

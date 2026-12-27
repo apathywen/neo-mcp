@@ -1,5 +1,5 @@
 // Local prototype only. Trusted provisioning assigns a separate origin and node key per site.
-// Each site has a separate Neo Hub instance, including pending replies, OAuth state and cookies.
+// Each site has a separate Routa Hub instance, including pending replies, OAuth state and cookies.
 import http from 'node:http'
 import {hub} from '../../connect/hub.mjs'
 import {validate} from '../../connect/protocol.mjs'

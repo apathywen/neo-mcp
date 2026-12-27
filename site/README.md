@@ -1,6 +1,6 @@
 # Routa marketing site
 
-Static landing page for the Routa product brand. The open-source compatibility layer remains Neo Core and the repository remains `neo-mcp` so existing MCP clients keep working.
+Static landing page for the Routa product brand. The open-source compatibility layer remains Routa Core and the repository remains `neo-mcp` so existing MCP clients keep working.
 
 Run locally:
 

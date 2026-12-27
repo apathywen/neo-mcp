@@ -1,6 +1,6 @@
 # Multi-agent and app catalog
 
-Neo now has a configuration-only catalog for the next multi-agent layer in
+Routa now has a configuration-only catalog for the next multi-agent layer in
 `multi-agent-catalog.mjs`.
 
 It has two jobs.
@@ -11,7 +11,7 @@ It has two jobs.
   the app scopes required by the task.
 
 `planAgentHandoff` never executes a task. A ready plan still requires an
-authenticated `neo_invoke` call and produces the normal Neo receipt. A blocked
+authenticated `neo_invoke` call and produces the normal Routa receipt. A blocked
 plan identifies the missing client connection or app grant.
 
 `multi-agent-dispatch.mjs` adds the host-side dispatch adapter. The host

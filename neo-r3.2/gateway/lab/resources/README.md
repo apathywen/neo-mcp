@@ -1,6 +1,6 @@
-# Neo R3.2 本地测试包
+# Routa R3.2 本地测试包
 
-Node 22，使用 Neo 已安装的依赖，独立目录可运行 `npm ci --ignore-scripts`。在解压目录运行以下命令。
+Node 22，使用 Routa 已安装的依赖，独立目录可运行 `npm ci --ignore-scripts`。在解压目录运行以下命令。
 
 ```sh
 mkdir -p output
@@ -12,7 +12,7 @@ node resource-fresh-test.mjs
 
 测试通过内存传输模拟两个来源。搜索返回设备、文件夹、修改时间及会话内版本编号，最多保留 512 个编号，5 分钟过期。单台超时或离线时查看 partial 和 devices。所有设备不可用时禁止推断没有匹配结果。旧编号失效必须重新搜索，禁止用同名文件代替。
 
-prepare-pilot.mjs 是供原 Neo 工作区配合现有候选包使用的辅助脚本。此包不含 Mac 应用、真实设备接入、账号密钥或用户文件。
+prepare-pilot.mjs 是供原 Routa 工作区配合现有候选包使用的辅助脚本。此包不含 Mac 应用、真实设备接入、账号密钥或用户文件。
 
 N01 增加 registry.mjs。由已认证的宿主调用 bind，并将 snapshot 的结果交给 registerResources。换绑或退出后旧快照失效，新会话须重建快照。宿主撤权时调用 bind 返回的解除函数，登出时调用 end 并关闭客户端。登记表只驻留内存，尚未接入正式网关。
 
@@ -40,7 +40,7 @@ N11 和 N12 运行 `node lab/resources/order-test.mjs`。orderHost 复用 connec
 
 N13 运行 `node lab/resources/integrated-test.mjs` 检查组合场景。运行 `./lab/resources/package.command` 从解压包复测并生成报告，或使用 `node lab/resources/verify-pack.mjs` 在当前源码目录验证。需 macOS、Node 22、Swift、Python 3、Git 及项目依赖。测试组相互隔离，单组失败不会跳过后面的组，任一失败均返回非零状态。报告不能代替真实账号、设备或跨网验收。
 
-双稿流程使用 `node lab/resources/customer-test.mjs`。可追加新的 JSON 文件路径输出模拟记录。customer.mjs 仅供实验宿主注入账号隔离的配方绑定与获准的页面读取器。预检只识别样例页的 SKU、CNY、DAYS 三个字段，不读取真实 Chrome。写入前重新核对摘录，两次读取之间换页时放弃。草稿只保存到临时 Neo 目录。两个脚本身份没有真实账号，不能用模拟通过率替代 Muse、Codex 的自主决策能力或真实用户验收。进程中止用独立模拟写入器，记录与 Mac 草稿数分开。即时执行在第二份落稿前复查页面摘录。换页、复查超时、过期或授权切换时只保留第一份。对比范围限于可见摘录，无法保证网页与写入之间的原子性。
+双稿流程使用 `node lab/resources/customer-test.mjs`。可追加新的 JSON 文件路径输出模拟记录。customer.mjs 仅供实验宿主注入账号隔离的配方绑定与获准的页面读取器。预检只识别样例页的 SKU、CNY、DAYS 三个字段，不读取真实 Chrome。写入前重新核对摘录，两次读取之间换页时放弃。草稿只保存到临时 Routa 目录。两个脚本身份没有真实账号，不能用模拟通过率替代 Muse、Codex 的自主决策能力或真实用户验收。进程中止用独立模拟写入器，记录与 Mac 草稿数分开。即时执行在第二份落稿前复查页面摘录。换页、复查超时、过期或授权切换时只保留第一份。对比范围限于可见摘录，无法保证网页与写入之间的原子性。
 
 ### AI 02 独立验收
 
@@ -97,17 +97,17 @@ neo_document_check 的业务失败回执新增 guidance。autoRetry 与 allowFal
 
 ### 双来源重连
 
-实验客户端 resumePair(client,receipt,{requested:true,active}) 仅接收可信宿主保存的已核验双来源回执。active 必须确认当前客户端和账号仍与原授权一致，且目标为可信 Neo 服务。用户明确要求时先列出授权版本，按设备和别名唯一匹配，以原顺序、定位、摘录和凭据复核。失败不自动重试、不切换新任务。结果与本地复算不一致时不返回内容。运行 node lab/resources/resume-test.mjs 和 node lab/resources/documents-test.mjs，前者覆盖受控异常，后者包含内存 MCP 重连。
+实验客户端 resumePair(client,receipt,{requested:true,active}) 仅接收可信宿主保存的已核验双来源回执。active 必须确认当前客户端和账号仍与原授权一致，且目标为可信 Routa 服务。用户明确要求时先列出授权版本，按设备和别名唯一匹配，以原顺序、定位、摘录和凭据复核。失败不自动重试、不切换新任务。结果与本地复算不一致时不返回内容。运行 node lab/resources/resume-test.mjs 和 node lab/resources/documents-test.mjs，前者覆盖受控异常，后者包含内存 MCP 重连。
 
 ### 目录撤权验收
 
-运行 node lab/resources/revoke-audit-test.mjs 在临时目录生成两份同名虚构报价，调用 macResource 和 changeFolders，先读两份，再撤销一份、复查两个原编号，最后模拟重新授权。新授权下应取得新编号。该用例不访问已安装的 Neo。
+运行 node lab/resources/revoke-audit-test.mjs 在临时目录生成两份同名虚构报价，调用 macResource 和 changeFolders，先读两份，再撤销一份、复查两个原编号，最后模拟重新授权。新授权下应取得新编号。该用例不访问已安装的 Routa。
 
 通过 node lab/resources/revoke-audit.mjs < fixture.json 离线核对同形的虚构证据。before、after 为两次完整检索结果，removed、retained 为原目录编号，current 为撤权后批准的目录编号数组，initial 为撤权前两次读取结果，attempts 为撤权后原编号与读取结果的数组，每条含 id 和 result。只使用受控测试生成的 JSON，勿提交真实文件或凭据。退出码 0 表示检查均满足，1 表示证据不足或存在不一致，2 表示输入错误。仅输出布尔结果。单个 stale_resource 可能由版本变化触发，需同时验证授权范围及保留目录。该工具只核对所给记录的一致性，不能证明外部客户端实际执行。
 
 ### R4.1 项目进度（实验）
 
-- neo_project_progress 沿用项目摘要权限，无参数。repository 为 no_repository 时仍可核对 Neo 保存的检查记录。no_record 表示尚未找到检查记录，无法据此判断是否曾在外部运行。recorded 仅指一次记录与过滤后的文件元数据匹配，并返回经过格式校验的 `receiptId`，方便手机或其他 AI 在同一授权内关联这条检查。该查询不会创建或改变会话比较基准，格式不合法的编号会被省略。
+- neo_project_progress 沿用项目摘要权限，无参数。repository 为 no_repository 时仍可核对 Routa 保存的检查记录。no_record 表示尚未找到检查记录，无法据此判断是否曾在外部运行。recorded 仅指一次记录与过滤后的文件元数据匹配，并返回经过格式校验的 `receiptId`，方便手机或其他 AI 在同一授权内关联这条检查。该查询不会创建或改变会话比较基准，格式不合法的编号会被省略。
 - `neo_project_receipt({receiptId})` 只核对同一授权内当前文件版本对应的检查。成功时返回 `verified`、检查类型、结果、时间和文件数量，不返回路径、源码或日志。文件变化返回 `stale_receipt`，编号不是当前记录返回 `not_found`，撤权返回 `scope_denied`。它不会重跑测试或恢复旧版本。
 - neo_patch_progress 沿用已授权的副本任务范围，只传 requestId。running 时可用同一编号查询。finished 时分别给出 original 和 copy 的 passed、total 和 failedCases，失败编号从 1 开始。固定套件为 12 项。该工具不提交任务、不取消任务、不改源文件。
 - historical、unverified 和 incomplete 均不能作为当前通过证据。只有 Mac 可以查看具体差异。两个新工具不输出路径、分支、代码、原始日志。真实 0.30.0 仍使用已有的 neo_project_status 等工具。
@@ -161,7 +161,7 @@ neo_patch_progress 在两个已知套件的完整且源版本匹配的最终回�
 
 ## M05c 多账号中转重连与并发
 
-运行 `node lab/relay/reconnect-test.mjs` 和 `node lab/relay/capacity-test.mjs`。两个临时目录隔离账号和草稿，注入回环 HTTP 传输，实际调用 Neo 客户端、账号服务、中转和本地草稿箱。两个账号以同一编号分别存微信、Gmail 虚构草稿。暂扣回执并关闭中转，再从 SQLite 恢复中转，迟到响应应返回 410。检查原会话的回执、错用另一账号会话、重复请求、全新任务和撤销。未打开外部应用或发送消息。另用受控传输验证 8 条回传阻塞期间停止接单，释放后总计 12 条任务各执行一次。未覆盖公网与真实 Mac 进程崩溃。
+运行 `node lab/relay/reconnect-test.mjs` 和 `node lab/relay/capacity-test.mjs`。两个临时目录隔离账号和草稿，注入回环 HTTP 传输，实际调用 Routa 客户端、账号服务、中转和本地草稿箱。两个账号以同一编号分别存微信、Gmail 虚构草稿。暂扣回执并关闭中转，再从 SQLite 恢复中转，迟到响应应返回 410。检查原会话的回执、错用另一账号会话、重复请求、全新任务和撤销。未打开外部应用或发送消息。另用受控传输验证 8 条回传阻塞期间停止接单，释放后总计 12 条任务各执行一次。未覆盖公网与真实 Mac 进程崩溃。
 
 ## M05d Mac 草稿进程中断
 
@@ -185,7 +185,7 @@ neo_patch_progress 在两个已知套件的完整且源版本匹配的最终回�
 
 ### 已授权文件生成草稿
 
-M07a 在隔离 MCP 宿主上按已读文件的续读凭据预检，可选择微信回复、抖音口播稿、Gmail 英文邮件中的一项或多项。执行前重读原文件并核对版本和权限。已用本机 HTTP 中转和临时 Neo 草稿箱回读三份虚构草稿。无外发，未打开第三方应用。
+M07a 在隔离 MCP 宿主上按已读文件的续读凭据预检，可选择微信回复、抖音口播稿、Gmail 英文邮件中的一项或多项。执行前重读原文件并核对版本和权限。已用本机 HTTP 中转和临时 Routa 草稿箱回读三份虚构草稿。无外发，未打开第三方应用。
 
 运行 `node lab/resources/file-drafts-test.mjs`。宿主需为每个登录账号和 AI 绑定同一授权范围的续读函数和草稿适配器，使用独立回执目录。示例文件最多 4096 个字符，每个字段独占一行。
 
@@ -215,7 +215,7 @@ DAYS: 4
 
 ### Local developer demo
 
-Use Node 22.14 and the installed dependencies. From the unpacked project root, run `node lab/resources/file-demo.mjs`. The demo uses loopback HTTP, a synthetic quote and a temporary Neo inbox. It needs no phone, AI account or app credentials. It changes the price after the first save, reopens the receipt store and checks the inbox.
+Use Node 22.14 and the installed dependencies. From the unpacked project root, run `node lab/resources/file-demo.mjs`. The demo uses loopback HTTP, a synthetic quote and a temporary Routa inbox. It needs no phone, AI account or app credentials. It changes the price after the first save, reopens the receipt store and checks the inbox.
 
 Expected result
 

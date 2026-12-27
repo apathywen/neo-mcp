@@ -10,9 +10,9 @@ const cfg={origin:'https://127.0.0.1:28751',key:randomBytes(32).toString('hex')}
 const relay=hub(cfg)
 const server=https.createServer({cert:readFileSync(dir+'/cert.pem'),key:readFileSync(dir+'/test.key')},(req,res)=>relay.emit('request',req,res))
 server.listen(28751,'127.0.0.1')
-const post=async(path,b)=>await (await fetch(root+path,{method:'POST',headers:{Origin:root,'X-Neo':'1'},body:JSON.stringify(b)})).json()
+const post=async(path,b)=>await (await fetch(root+path,{method:'POST',headers:{Origin:root,'X-Routa':'1'},body:JSON.stringify(b)})).json()
 const manage=b=>post('/gateway/manage',b)
-const phone=async(path,b,cookie='')=>fetch(cfg.origin+'/'+path,{method:'POST',headers:{Origin:cfg.origin,'X-Neo-Remote':'1',Cookie:cookie},body:JSON.stringify(b)})
+const phone=async(path,b,cookie='')=>fetch(cfg.origin+'/'+path,{method:'POST',headers:{Origin:cfg.origin,'X-Routa-Remote':'1',Cookie:cookie},body:JSON.stringify(b)})
 let browser
 try{
  const local=await post('/state',{})

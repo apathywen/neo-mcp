@@ -2,7 +2,7 @@ import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 const root='http://127.0.0.1:18742'
-const post=async(path,b)=>await (await fetch(root+'/'+path,{method:'POST',headers:{Origin:root,'X-Neo':'1'},body:JSON.stringify(b)})).json()
+const post=async(path,b)=>await (await fetch(root+'/'+path,{method:'POST',headers:{Origin:root,'X-Routa':'1'},body:JSON.stringify(b)})).json()
 const s=await post('state',{})
 for(const id of ['计算器','textDoc','web','folder'])assert((await post('permission',{session:s.version,id,paired:false,enable:true})).ok)
 const browser=await chromium.launch({channel:'chrome'})
@@ -20,7 +20,7 @@ try{
  assert(url.startsWith('http://127.0.0.1:'))
  const base=new URL(url).origin
  assert.equal((await fetch(base+'/gateway')).status,403)
- assert.equal((await fetch(base+'/state',{method:'POST',headers:{Origin:root,'X-Neo-Remote':'1'},body:'{}'})).status,403)
+ assert.equal((await fetch(base+'/state',{method:'POST',headers:{Origin:root,'X-Routa-Remote':'1'},body:'{}'})).status,403)
  await a.goto(url)
  const login=async()=>{
   await a.fill('#user','neotest')
@@ -64,7 +64,7 @@ try{
  await a.click('#logout')
  await login()
  await a.getByText(/已用 5 \/ 30/).waitFor()
- const call=async(path,b)=>await a.evaluate(async([path,b])=>(await fetch('/'+path,{method:'POST',headers:{'X-Neo-Remote':'1'},body:JSON.stringify(b)})).json(),[path,b])
+ const call=async(path,b)=>await a.evaluate(async([path,b])=>(await fetch('/'+path,{method:'POST',headers:{'X-Routa-Remote':'1'},body:JSON.stringify(b)})).json(),[path,b])
  assert.equal((await call('register',{invite:url.split('#')[1],user:'another',password:'test-password-only'})).status,'invalid_registration')
  assert.equal((await call('invoke',{input:{action:'mac.maps',target:'地图',value:'测试'}})).status,'scope_denied')
  assert.equal((await call('state',{})).usage.used,5)

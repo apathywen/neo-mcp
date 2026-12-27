@@ -41,7 +41,7 @@ reset(true)
 let remainingListeners=ip?3:1
 function restoreOnReady(){
  if(--remainingListeners || !process.env.NEO_APP_EXEC)return
- const path=process.env.HOME+'/Library/Application Support/Neo/upgrade-091.json'
+ const path=process.env.HOME+'/Library/Application Support/Routa/upgrade-091.json'
  if(existsSync(path)){
   const saved=JSON.parse(readFileSync(path,'utf8'))
   if(saved.digest===key&&Date.now()-saved.time<120000&&Array.isArray(saved.entries))(key?ai:personal).restore(saved.entries)
@@ -69,7 +69,7 @@ function server(host,admin){
  const fail=()=>send({error:'连接无效，请在 Mac 上重新生成二维码'},403)
  const target=(req.headers.host||'').toLowerCase()
  if((target!==host && !(host===ip+':8080' && target===alt)) || (req.headers.origin && req.headers.origin.toLowerCase()!=='http://'+target))return fail()
- if(admin&&req.method==='GET'&&req.url==='/roadmap')return send(readFileSync(new URL('./Neo-Roadmap.html',import.meta.url),'utf8'),200,'text/html')
+ if(admin&&req.method==='GET'&&req.url==='/roadmap')return send(readFileSync(new URL('./Routa-Roadmap.html',import.meta.url),'utf8'),200,'text/html')
  if(admin&&req.method==='GET'&&req.url==='/gateway')return send(readFileSync(new URL('./gateway.html',import.meta.url),'utf8'),200,'text/html')
  if(req.method==='GET'&&['/manifest.webmanifest','/neo-180.png','/neo-192.png','/neo-512.png'].includes(req.url)){
   return send(readFileSync(new URL('./mobile'+req.url,import.meta.url)),200,req.url.endsWith('.png')?'image/png':'application/manifest+json')
@@ -115,7 +115,7 @@ function server(host,admin){
   }
   return send(result)
  }
- if(!ip&&['/install-ios','/home/address','/home/issue','/join'].includes(req.url))return send({error:'请连接家庭 Wi-Fi 后重新打开 Neo。'},409)
+ if(!ip&&['/install-ios','/home/address','/home/issue','/join'].includes(req.url))return send({error:'请连接家庭 Wi-Fi 后重新打开 Routa。'},409)
  if(admin&&key&&b.session===expires&&b.paired===true){
   if(req.url==='/home/address'){
    const url='http://'+(b.useIP?lan:alt)+'/#home'
@@ -143,7 +143,7 @@ function server(host,admin){
   return send(await install.issue(ios,b.useName?alt:ip+':8080'))
  }
  if(req.url==='/launch'&&admin){
-  if(typeof b.name!=='string'||!Object.hasOwn(rights(!key),b.name)||!Object.hasOwn(labels,b.name)||!labels[b.name].startsWith('启动'))return send({error:'请先在 Neo 的管理长期授权中允许启动此应用'},403)
+  if(typeof b.name!=='string'||!Object.hasOwn(rights(!key),b.name)||!Object.hasOwn(labels,b.name)||!labels[b.name].startsWith('启动'))return send({error:'请先在 Routa 的管理长期授权中允许启动此应用'},403)
   launch(b.name)
   return send({device,online:online(),task:{text:'已请求启动 '+b.name}})
  }
@@ -171,7 +171,7 @@ function server(host,admin){
  if(admin){
  if(req.url==='/reset')reset()
  else if(req.url==='/request'){
- if(!online())return send({error:'请先在手机上打开 Neo'},409)
+ if(!online())return send({error:'请先在手机上打开 Routa'},409)
  if(task&&!task.reply)return send({error:'上一条请求仍在等待确认'},409)
  if(typeof b.text!=='string'||!b.text.trim()||b.text.length>300)return fail()
  task={id:token(),text:b.text,time:Date.now()}
@@ -191,7 +191,7 @@ function server(host,admin){
  }else if(req.url!=='/state')return fail()
  last=Date.now();send({...store.state(),...permissions(),ai:ai.state(),task})
  }catch{fail()}
- }).listen(Number(host.split(':')[1]),host.split(':')[0],()=>{restoreOnReady();console.log('Neo http://'+host)})
+ }).listen(Number(host.split(':')[1]),host.split(':')[0],()=>{restoreOnReady();console.log('Routa http://'+host)})
 }
 server(local,true);if(ip){server(lan,false);server(ip+':8080',false)}
 

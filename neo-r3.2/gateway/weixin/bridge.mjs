@@ -2,7 +2,7 @@ import {randomUUID,randomBytes} from 'node:crypto'
 import {setTimeout as sleep} from 'node:timers/promises'
 
 const root='https://ilinkai.weixin.qq.com'
-const base_info={channel_version:'2.4.10',bot_agent:'Neo/0.14.0'}
+const base_info={channel_version:'2.4.10',bot_agent:'Routa/0.14.0'}
 export function origin(value=root){
  const u=new URL(value)
  if(u.protocol!=='https:'||u.port||u.username||u.password||!u.hostname.endsWith('.weixin.qq.com'))throw Error('host')
@@ -77,16 +77,16 @@ export async function batch(state,packet,{invoke,save,send=api,started,clock=Dat
    continue
   }
   const plan=command(item.text_item.text)
-  if(!plan){report('收到文本，未识别指令。请发送「Neo 状态」。');continue}
+  if(!plan){report('收到文本，未识别指令。请发送「Routa 状态」。');continue}
   const category=({neo_weixin_app:'应用操作',more:'更多应用',neo_research:'竞品调研',neo_weixin_task:plan[1]?.action==='note'?'保存文稿':'网页操作',neo_weixin_launch:'打开应用',neo_social_open:'平台链接',neo_connectors:'状态查询',apps:'可用应用',neo_wechat_select:'选择会话'})[plan[0]]||'帮助'
   report(category+' · 已收到指令')
   state.seen=[...state.seen.slice(-255),id]
   save(state) // persist before dispatch, never repeat an uncertain operation
   async function respond(){
    let text
-   try{text=await run(plan,invoke)}catch{text='无法确认 Mac 执行结果，请检查 Neo。'}
+   try{text=await run(plan,invoke)}catch{text='无法确认 Mac 执行结果，请检查 Routa。'}
    const msg={from_user_id:'',to_user_id:state.owner,client_id:'neo-'+randomUUID(),message_type:2,message_state:2,context_token:m.context_token,item_list:[{type:1,text_item:{text}}]}
-   const outcome=text.startsWith('已在 Mac 保存')?'已核对文稿':text.startsWith('已在 Mac 的独立')?'网页已加载':text.includes('管理长期授权')?'需要授权':text.startsWith('未执行')?'未执行':text.startsWith('已请求')?'已请求 Mac 执行':text.startsWith('已选中')?'已选中会话':text.startsWith('Neo 已连接')?'查询成功':text.startsWith('未确认')||text.startsWith('无法确认')?'未能核实结果':'已生成回复'
+   const outcome=text.startsWith('已在 Mac 保存')?'已核对文稿':text.startsWith('已在 Mac 的独立')?'网页已加载':text.includes('管理长期授权')?'需要授权':text.startsWith('未执行')?'未执行':text.startsWith('已请求')?'已请求 Mac 执行':text.startsWith('已选中')?'已选中会话':text.startsWith('Routa 已连接')?'查询成功':text.startsWith('未确认')||text.startsWith('无法确认')?'未能核实结果':'已生成回复'
    report(category+' · '+outcome)
    let ack
    try{ack=await send(state.host,'sendmessage',{msg,base_info},state.token)}

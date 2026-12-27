@@ -24,7 +24,7 @@ try{
  const url=new URL((await service.invite(id)).url)
  let cookie=''
  async function post(op,body){
-  const res=await fetch(url.origin+'/'+op,{method:'POST',headers:{Origin:url.origin,'X-Neo-Remote':'1',Cookie:cookie},body:JSON.stringify(body)})
+  const res=await fetch(url.origin+'/'+op,{method:'POST',headers:{Origin:url.origin,'X-Routa-Remote':'1',Cookie:cookie},body:JSON.stringify(body)})
   if(res.headers.has('set-cookie'))cookie=res.headers.get('set-cookie').split(';')[0]
   return res.json()
  }

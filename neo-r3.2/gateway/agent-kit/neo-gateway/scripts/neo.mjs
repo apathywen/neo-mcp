@@ -5,7 +5,7 @@ export async function run(op,input,credential,transport=fetch){
  if(op==='invoke'&&!credential)return fail('credential_required')
  const call=async(path,body={})=>{
   const r=await transport('http://127.0.0.1:18742/gateway/'+path,{
-   method:'POST',headers:{'X-Neo':'1','Content-Type':'application/json'},
+   method:'POST',headers:{'X-Routa':'1','Content-Type':'application/json'},
    body:JSON.stringify({credential,...body}),signal:AbortSignal.timeout(path==='invoke'?32000:5000),redirect:'error'})
   if(!r.ok)throw Error()
   return r.json()

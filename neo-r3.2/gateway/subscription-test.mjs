@@ -14,7 +14,7 @@ try{
  const invitation=await account.invite('owner')
  let cookie='',canceled=false,live=false
  async function post(path,body={}){
-  const response=await fetchLocal(base+'/'+path,{method:'POST',headers:{cookie,Origin:base,'X-Neo-Remote':'1'},body:JSON.stringify(body)})
+  const response=await fetchLocal(base+'/'+path,{method:'POST',headers:{cookie,Origin:base,'X-Routa-Remote':'1'},body:JSON.stringify(body)})
   if(response.headers.get('set-cookie'))cookie=response.headers.get('set-cookie').split(';')[0]
   return response.json()
  }

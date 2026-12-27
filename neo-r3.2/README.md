@@ -1,10 +1,10 @@
-# Neo R3.2
+# Routa R3.2
 
-Neo is a device gateway for AI clients. This public Core checkout contains the Mac Gateway source, MCP protocol tests, and a local candidate bundle. The [iPhone Xcode project](iphone/) is included.
+Routa is a device gateway for AI clients. This public Core checkout contains the Mac Gateway source, MCP protocol tests, and a local candidate bundle. The [iPhone Xcode project](iphone/) is included.
 
 ## License and service boundary
 
-The Neo Core source in this repository is licensed under the [Apache License 2.0](../LICENSE). Neo Cloud relay, managed enrollment, production credentials, quotas, team controls, and support are separate services. The license does not grant access to hosted accounts or service commitments. The Neo name and logos remain product identifiers.
+The Routa Core source in this repository is licensed under the [Apache License 2.0](../LICENSE). Routa Cloud relay, managed enrollment, production credentials, quotas, team controls, and support are separate services. The license does not grant access to hosted accounts or service commitments. The Routa name and logos remain product identifiers.
 
 The official hosted deployment bundle and operator scripts are maintained privately in `apathywen/neo-connect-ettune`. This public preview contains the local connector and protocol implementation for self-hosted development.
 
@@ -18,7 +18,7 @@ The official hosted deployment bundle and operator scripts are maintained privat
 
 From `gateway/`, run `npm run test:n13` to check the archived gateway and native sources. On macOS this includes Swift command and loopback receipt tests. Run `npm run report:m10` for local platform checks. The user's earlier on-device confirmation is recorded separately. Live cross-network receipts and device signing are outside this report, so `readyForM10` remains false.
 
-Run the source-only checks from `gateway/` with Node.js 22.14 or newer using `npm run test:phone-controls` and `npm run test:protocol`. The cross-platform protocol smoke test is `npm run test:platform-agents`, covering the Windows and Linux adapters with injected, non-shell host adapters. The full `npm run test:gateway` integration check requires the separately installed Neo Mac app executable and local macOS permissions. Use fictional data only. Do not put passwords, access tokens, personal folders, or production files in a shared directory.
+Run the source-only checks from `gateway/` with Node.js 22.14 or newer using `npm run test:phone-controls` and `npm run test:protocol`. The cross-platform protocol smoke test is `npm run test:platform-agents`, covering the Windows and Linux adapters with injected, non-shell host adapters. The full `npm run test:gateway` integration check requires the separately installed Routa Mac app executable and local macOS permissions. Use fictional data only. Do not put passwords, access tokens, personal folders, or production files in a shared directory.
 
 Run `./iphone/build-simulator.command` from this directory with Xcode and the iOS Simulator SDK for an unsigned simulator build. Installation on a physical iPhone requires device signing.
 
@@ -28,10 +28,10 @@ This is a developer preview. It does not claim formal support for every applicat
 
 ## Join the 20-person pilot
 
-Neo is looking for developers who already use MCP with Muse, Codex, Claude, ChatGPT, or Cursor. [Join the pilot](https://github.com/apathywen/neo-mcp/issues/new?template=pilot.yml) with a fictional first task.
+Routa is looking for developers who already use MCP with Muse, Codex, Claude, ChatGPT, or Cursor. [Join the pilot](https://github.com/apathywen/routa/issues/new?template=pilot.yml) with a fictional first task.
 
 **Positioning**
 
-Neo lets any AI client use approved Mac and iPhone files and apps through MCP, then returns a verifiable receipt.
+Routa lets any AI client use approved Mac and iPhone files and apps through MCP, then returns a verifiable receipt.
 
 Use the [five-minute quick start](QUICKSTART-5-MIN.md) and the [growth kit](../growth/README.md) when preparing a pilot.

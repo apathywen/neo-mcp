@@ -1,5 +1,5 @@
 {
-  "name": "neo",
+  "name": "routa-gateway",
   "version": "0.30.0",
   "main": "server.mjs",
   "scripts": {
@@ -38,7 +38,7 @@
   "keywords": [],
   "author": "",
   "license": "Apache-2.0",
-  "description": "Neo Core device gateway and MCP tools",
+  "description": "Routa Core device gateway and MCP tools",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
     "jose": "6.3.1",

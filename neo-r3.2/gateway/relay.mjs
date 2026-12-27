@@ -132,7 +132,7 @@ function followupStats(history,owner,today){
  return {today:days.find(x=>x.day===today)?.count||0,activeDays:used.size,streak}
 }
 export function createRelay(getState,execute,chooseFolder=chooseReadingFolder){
- const dir=process.env.NEO_TEST_DIR||join(homedir(),'Library/Application Support/Neo')
+ const dir=process.env.NEO_TEST_DIR||join(homedir(),'Library/Application Support/Routa')
  mkdirSync(dir,{mode:0o700,recursive:true})
  const jobs=projectJobs(dir)
  const path=join(dir,'gateway-v2.json')
@@ -354,7 +354,7 @@ export function createRelay(getState,execute,chooseFolder=chooseReadingFolder){
    if(drafts.filter(x=>x.owner===c.id).length>=30)return finish(fail('draft_limit'))
    const item={owner:c.id,id:reservedDraftId??randomUUID(),version:1,at:Date.now(),target,text:plan.body}
    return finish({ok:true,status:'draft_saved',characters:item.text.length,sent:false,
-    next:'已保存到 Neo 的 Mac 草稿箱。未写入第三方应用，未发送或发布。'},[item,...drafts])
+    next:'已保存到 Routa 的 Mac 草稿箱。未写入第三方应用，未发送或发布。'},[item,...drafts])
   }
   const request=async(path,data)=>{
    if(path==='state')return getState()
@@ -377,7 +377,7 @@ export function createRelay(getState,execute,chooseFolder=chooseReadingFolder){
   if(phoneUI&&receipt.status==='loaded'&&current.allow.includes('mac.read'))output.pageTitle=receipt.title
   if(browser&&receipt.status==='links')output.untrustedPageText=receipt.excerpt
   if(receipt.status==='read')output.untrustedPageText=receipt.excerpt
-  if(receipt.status==='manual_tap_required')output.next='在 iPhone 的 Neo 中点按链接。草稿需要自行粘贴和发送。'
+  if(receipt.status==='manual_tap_required')output.next='在 iPhone 的 Routa 中点按链接。草稿需要自行粘贴和发送。'
   return finish(output)
  }
  function recentLaunches(id){

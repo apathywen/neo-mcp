@@ -1,10 +1,10 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Neo · 对话</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Routa · 对话</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="/neo-180.png">
 <link rel="icon" href="/neo-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Neo">
+<meta name="apple-mobile-web-app-title" content="Routa">
 <meta name="theme-color" content="#fefefd">
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
@@ -73,7 +73,7 @@ header{padding-top:max(14px,env(safe-area-inset-top))}
 <main class="empty"><div id="welcome"><svg style="color:var(--accent)"><use href="#mark"/></svg><h1>今天想做点什么？</h1></div>
 <div id="feed"><div id="thread" role="log"></div></div>
 <div id="dock"><button id="jump" hidden>↓ 新消息</button><div id="menu" hidden></div>
-<form id="ask"><textarea id="question" rows="1" maxlength="2000" placeholder="给 Neo 发消息" aria-label="消息"></textarea>
+<form id="ask"><textarea id="question" rows="1" maxlength="2000" placeholder="给 Routa 发消息" aria-label="消息"></textarea>
 <div id="bar"><button type="button" id="plus" class="icon" aria-label="添加附件或操作"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><span hidden id="mode"></span><div id="choices"><button type="button" id="agent" aria-label="选择 Agent"></button><button type="button" id="device" aria-label="选择设备"></button><button type="button" id="appChoice" aria-label="选择应用"></button></div><button class="primary" id="submitAI" aria-label="发送"></button></div></form><div id="tips"></div></div></main></div>
 <dialog id="webConfirm" aria-labelledby="webTarget">
 <small class="muted" id="webHost"></small><h2 id="webTarget"></h2>
@@ -84,7 +84,7 @@ header{padding-top:max(14px,env(safe-area-inset-top))}
 <dialog id="homeDialog"  aria-labelledby="homeTitle">
 <button id="homeClose" aria-label="关闭" class="icon">✕</button>
 <img id="homeLogo" src="/neo-180.png" alt="">
-<h2 id="homeTitle">把 Neo 加到主屏幕</h2>
+<h2 id="homeTitle">把 Routa 加到主屏幕</h2>
 <img id="homeQR" hidden alt="手机 App 入口二维码"><small id="homeURL"></small>
 <ol id="homeSteps"></ol><div id="homeCode"></div><span id="homeStatus" role="status"></span>
 <div id="homeActions"></div></dialog>
@@ -125,13 +125,13 @@ async function homeGuide(useIP=false){
  if(!admin){
   step('在 iPhone 的 Safari 中点「分享」，选择「添加到主屏幕」。')
   step('打开「作为网页 App 打开」，点「添加」。')
-  step('从主屏幕启动 Neo。如果需要接入码，在 Mac 的「手机 App」中生成。')
+  step('从主屏幕启动 Routa。如果需要接入码，在 Mac 的「手机 App」中生成。')
   status.textContent='Mac 需要保持运行。请使用同一个可信 Wi-Fi。'
   btn(actions,key?'回到对话':'输入接入码',()=>home.close(),'homeDone','primary')
   return
  }
  step('手机连接同一 Wi-Fi，扫码后用 Safari 打开。')
- step('点「分享」→「添加到主屏幕」，再从主屏幕打开 Neo。')
+ step('点「分享」→「添加到主屏幕」，再从主屏幕打开 Routa。')
  step('如需接入码，点下方按钮，在手机上输入。')
  status.textContent='正在生成入口…'
  const data=await api('home/address',{useIP})
@@ -210,7 +210,7 @@ function choose(id){
  }
  const group=text=>box.append(el('div',text,'group'))
  if(id==='agent'){
-  item('auto','自动','设备指令交给 Neo，其余问题由 Codex 回答')
+  item('auto','自动','设备指令交给 Routa，其余问题由 Codex 回答')
   item('codex','Codex','只向 Codex 提问，不启动应用')
   item('direct','仅设备操作','打开网页、微信会话或新建文稿，不调用 AI')
  }else if(id==='device'){
@@ -258,7 +258,7 @@ $('dismiss').onclick=()=>$('picker').close()
 $('picker').onclick=e=>{if(e.target===$('picker'))$('picker').close()}
 
 async function api(path,data={},file){
- const headers={'X-Neo':'1','X-Key':key||''}
+ const headers={'X-Routa':'1','X-Key':key||''}
  if(file)headers['X-Name']=encodeURIComponent(file.name)
  const r=await fetch('/'+path,{method:'POST',headers,body:file||JSON.stringify({...data,key,alt,session:state?.version,paired:!!state?.device}),signal:AbortSignal.timeout(file||path==='download'?90000:8000)})
  if(r.ok&&path==='download')return r.blob()
@@ -317,8 +317,8 @@ async function permit(id,enable){
  if(modal.open)settings()
 }
 function runReceiver(box){
- const link=el('a','运行 Neo-WeChat','primary')
- link.href='shortcuts://run-shortcut?name=Neo-WeChat'
+ const link=el('a','运行 Routa-WeChat','primary')
+ link.href='shortcuts://run-shortcut?name=Routa-WeChat'
  box.append(link)
 }
 function receiverPanel(){
@@ -330,7 +330,7 @@ function receiverPanel(){
  status.id='receiverStatus'
  status.style.cssText='margin:8px 14px;color:#08775b'
  box.append(status)
- const info=el('p','已添加过就不用重装。在 iPhone 的「快捷指令」中点 Neo-WeChat，保持解锁。每次最多约 5 分钟，切换应用也可能中断。','muted')
+ const info=el('p','已添加过就不用重装。在 iPhone 的「快捷指令」中点 Routa-WeChat，保持解锁。每次最多约 5 分钟，切换应用也可能中断。','muted')
  info.style.cssText='margin:12px 14px;line-height:1.65'
  box.append(info)
  if(!admin)runReceiver(box)
@@ -346,7 +346,7 @@ async function installIOS(useName=false){
  clearInterval(installTimer)
  const result=await api('install-ios',{useName:useName===true})
  const dlg=$('picker'),box=$('choicesList')
- $('pickerTitle').textContent='Neo 微信接收器 · 实验版'
+ $('pickerTitle').textContent='Routa 微信接收器 · 实验版'
  box.replaceChildren()
  const status=el('div')
  status.style.cssText='text-align:center;color:#08775b;font-size:14px;padding:6px 0'
@@ -357,7 +357,7 @@ async function installIOS(useName=false){
   info.style.cssText='padding:5px 14px;font-size:14px';box.append(info)
   const controls=el('div',null,'row')
   btn(controls,useName?'切换到 IP 地址':'切换到 .local 地址',()=>installIOS(!useName))
-  const a=el('a','下载到 Mac');a.href=result.url+'/Neo-WeChat.shortcut';a.target='_blank';a.rel='noreferrer';a.style.cssText='white-space:nowrap;margin-right:8px'
+  const a=el('a','下载到 Mac');a.href=result.url+'/Routa-WeChat.shortcut';a.target='_blank';a.rel='noreferrer';a.style.cssText='white-space:nowrap;margin-right:8px'
   controls.append(a);box.append(controls)
   const tick=()=>{
    if(!dlg.open||!status.isConnected){clearInterval(installTimer);return}
@@ -382,9 +382,9 @@ function settings(){
  $('desc').textContent=paired?'关闭 AI 连接后仍可传输文件。解除配对会清空共享记录。':admin?'用同一 Wi-Fi 下的手机相机扫码。连接后进入新的共享对话。':'在 Mac 右上角点「手机 App」生成接入码。首次配对请点「连接手机」。'
  $('join').hidden=admin||paired;$('qr').hidden=!admin||paired
  $('pin').textContent=admin&&!paired?(state?.pin||'请刷新二维码'):''
- $('hint').textContent=paired?'Neo 0.18.0 · '+(admin?state.device:'Mac'):admin?'http://'+state?.lan+' · 单次有效':''
+ $('hint').textContent=paired?'Routa 0.18.0 · '+(admin?state.device:'Mac'):admin?'http://'+state?.lan+' · 单次有效':''
  if(admin&&!state?.lan&&!paired){
-  $('desc').textContent='本机和 Neo Connect 仍可使用。局域网配对请连上家庭 Wi-Fi 后重启 Neo。'
+  $('desc').textContent='本机和 Routa Connect 仍可使用。局域网配对请连上家庭 Wi-Fi 后重启 Routa。'
   $('pin').textContent=$('hint').textContent=''
   $('qr').hidden=true
  }
@@ -473,7 +473,7 @@ function render(s){
  function at(t,fn){events.push({t:t||0,fn})}
  for(const e of s.ai.history)at(e.time,()=>{
   message('',e.text,true)
-  const m=message(e.via||'Neo',null)
+  const m=message(e.via||'Routa',null)
   if(e.attachment)m.append(el('div',e.attachment,'muted'))
   const pending=e.permission&&(e.required||[e.permission]).some(id=>!s.rights[id])
   if(e.steps&&(!e.permission||pending)){
@@ -487,7 +487,7 @@ function render(s){
    m.append(group)
   }
   if(e.permission&&!pending)m.append('已授权 · '+(e.required||[e.permission]).map(id=>s.labels[id]).join('、'))
-  else rich(m,e.answer||e.error||(e.steps?'正在执行计划…':e.via?.includes('网页规划')?'正在识别控件并规划…':e.via==='Neo · Mac'?'正在操作 Mac…':'正在思考…'))
+  else rich(m,e.answer||e.error||(e.steps?'正在执行计划…':e.via?.includes('网页规划')?'正在识别控件并规划…':e.via==='Routa · Mac'?'正在操作 Mac…':'正在思考…'))
   if(e.planId&&e===s.ai.history.at(-1)){
    const box=buttons(m)
    const decide=async confirm=>{
@@ -519,15 +519,15 @@ function render(s){
    },null,'primary')
   }
   if(e.document)btn(buttons(m),'下载文稿 · TXT',()=>{
-   const a=el('a');a.download='Neo-'+e.time+'.txt'
+   const a=el('a');a.download='Routa-'+e.time+'.txt'
    a.href=URL.createObjectURL(new Blob([e.document],{type:'text/plain;charset=utf-8'}))
    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
   },null,'primary')
-  if(e.error&&!e.steps&&e.via==='Neo · Mac')btn(buttons(m),'重试',()=>action('ai/ask',{text:e.text,route:e.route}))
+  if(e.error&&!e.steps&&e.via==='Routa · Mac')btn(buttons(m),'重试',()=>action('ai/ask',{text:e.text,route:e.route}))
   if(e.iosRequest&&admin&&e===s.ai.history.at(-1)){
    const box=buttons(m)
    if(!s.receiverOnline){
-    m.append(el('p','已配对，无需重装。在 iPhone 的「快捷指令」中运行 Neo-WeChat，等接收器上线后再试。','muted'))
+    m.append(el('p','已配对，无需重装。在 iPhone 的「快捷指令」中运行 Routa-WeChat，等接收器上线后再试。','muted'))
     btn(box,'查看接收器状态',receiverPanel)
    }
    else btn(box,'再次请求打开微信',()=>action('ai/ask',{text:'打开手机微信',route:{device:'phone',agent:'direct'}}))
@@ -563,7 +563,7 @@ function render(s){
   if(e.action==='wechat'&&!admin){const link=el('a','打开微信 ↗','primary');link.href='weixin://';buttons(m).append(link)}
   if(e.action==='photos'&&!admin)btn(buttons(m),'选择照片',()=>$('album').click(),null,'primary')
   if(e.action==='camera'||e.action==='file'){
-   if(admin&&e.via==='Neo · 手机')m.append(el('div',s.online?'已发到手机':'等待手机上线','muted'))
+   if(admin&&e.via==='Routa · 手机')m.append(el('div',s.online?'已发到手机':'等待手机上线','muted'))
    else attach(buttons(m),true)
   }
  })
@@ -594,7 +594,7 @@ function render(s){
  })
  events.sort((a,b)=>a.t-b.t).forEach(e=>e.fn())
  if(!s.ai.enabled){
-  const m=message('Neo',admin?'已配对。允许这台手机持续使用你的 Codex 账号提问吗？配对和授权会保留到你主动撤销。':'已连接。请在 Mac 的对话里开启 AI，或点「＋」传文件。')
+  const m=message('Routa',admin?'已配对。允许这台手机持续使用你的 Codex 账号提问吗？配对和授权会保留到你主动撤销。':'已连接。请在 Mac 的对话里开启 AI，或点「＋」传文件。')
   if(admin)btn(buttons(m),'开启 AI 连接',()=>action('ai/access',{enable:true}),'access','primary')
  }
  $('welcome').hidden=!!thread.childElementCount
@@ -610,7 +610,7 @@ function controls(){
  refreshChoices()
  const busy=state?.ai.busy&&mode==='chat'
  q.disabled=offline||!state||(mode==='chat'&&!state.ai.enabled)
- q.placeholder=mode==='note'?'写下要保存在 Mac 的文字':mode==='request'?'给手机发送一条确认请求':q.disabled?'等待连接…':describe()?describe()+' · 点击发送':route.agent==='direct'?'输入设备指令，例如打开计算器':route.agent==='codex'?'向 Codex 提问':'给 Neo 发消息'
+ q.placeholder=mode==='note'?'写下要保存在 Mac 的文字':mode==='request'?'给手机发送一条确认请求':q.disabled?'等待连接…':describe()?describe()+' · 点击发送':route.agent==='direct'?'输入设备指令，例如打开计算器':route.agent==='codex'?'向 Codex 提问':'给 Routa 发消息'
  const send=$('submitAI')
  send.disabled=offline||sending||(!busy&&(q.disabled||(!q.value.trim()&&!(mode==='chat'&&describe()))))
  send.innerHTML=busy?'<span style="font-size:15px">■</span>':icon('M12 20V4M5 11l7-7 7 7')
@@ -762,7 +762,7 @@ for(const input of [$('file'),$('album'),$('photo')])input.onchange=async()=>{
 async function poll(){
  try{if(admin||key)await sync()}
  catch(e){
-  offline=true;controls();$('devices').textContent='连接中断';$('tips').textContent='正在重连，请确认 Mac 已唤醒、Neo 正在运行且连接同一 Wi-Fi。'
+  offline=true;controls();$('devices').textContent='连接中断';$('tips').textContent='正在重连，请确认 Mac 已唤醒、Routa 正在运行且连接同一 Wi-Fi。'
   if(!admin&&e.message.includes('连接无效')){
    webConfirm.close();$('picker').close();route.device='auto';route.app=''
    $('digits').value='';localStorage.removeItem('neo');key=null;thread.replaceChildren();q.value='';state=null;last=''

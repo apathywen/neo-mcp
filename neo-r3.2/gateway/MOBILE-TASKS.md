@@ -2,15 +2,15 @@
 
 ## 登记 iPhone
 
-在 Safari 打开 [Neo](https://connect.ettune.io/)，登录现有账号，展开「登记这台接收设备」，输入「我的 iPhone」，点「登记」。如果已在接收 Mac 任务，可在同一页面直接登记，再点「同时接收 Muse 任务」。核对名称、编号和「Mac 和 Muse 接收中」。底部旧版链接与草稿开关独立。登记是可选的，标识当前浏览器，不识别手机硬件。设备名会经中转传到 Mac，请勿填隐私信息。临时登录只在会话有效期间保留，已保持登录的浏览器可跨 Mac 重启保留。退出账号会清除登记。
+在 Safari 打开 [Routa](https://connect.ettune.io/)，登录现有账号，展开「登记这台接收设备」，输入「我的 iPhone」，点「登记」。如果已在接收 Mac 任务，可在同一页面直接登记，再点「同时接收 Muse 任务」。核对名称、编号和「Mac 和 Muse 接收中」。底部旧版链接与草稿开关独立。登记是可选的，标识当前浏览器，不识别手机硬件。设备名会经中转传到 Mac，请勿填隐私信息。临时登录只在会话有效期间保留，已保持登录的浏览器可跨 Mac 重启保留。退出账号会清除登记。
 
 在 [Mac 网关](http://127.0.0.1:18742/gateway) 对应账号下核对相同的名称和六位编号。手机点接收后，Mac 应显示正在接收的浏览器。每个账号同时只接收一台。离开前台约 18 秒后停止提供新任务，接收窗口内返回可恢复。Mac 点「解除登记」可停止当前收卡并清除名称，保留登录和原有权限。已经送达的链接可能暂时仍可点按。未登记的浏览器仍可手动开启接收。
 
 ## 发送任务
 
-1. 在 iPhone Safari 刷新 [Neo](https://connect.ettune.io/)。使用与 Muse 相同的 Neo 账号。点「接收 Mac 任务」只让 Mac 发卡，点「接收 Mac 和 Muse 任务」同时允许已授权的 Muse 发卡。后一项需要有效的 phone.open 授权。
+1. 在 iPhone Safari 刷新 [Routa](https://connect.ettune.io/)。使用与 Muse 相同的 Routa 账号。点「接收 Mac 任务」只让 Mac 发卡，点「接收 Mac 和 Muse 任务」同时允许已授权的 Muse 发卡。后一项需要有效的 phone.open 授权。
 2. 保持页面在前台。接收窗口最长 10 分钟，一次一张卡，单卡最长 2 分钟。用 Mac 测试时，在 [网关](http://127.0.0.1:18742/gateway) 对应账号下点「发到手机 · GitHub」。用 Muse 测试时，在网关「与 Muse 协作验收」复制任务给 Muse。建议在 Mac 使用 Muse，避免手机切到后台。
-3. 手机上核对来源、目标和编号，点链接，返回 Neo 选「已打开」或「未打开」。也可以直接拒绝。撤回不能关闭已经打开的页面。支持 GitHub、Gmail、ChatGPT 和 Muse 固定链接，由系统决定进入网页或 App。
+3. 手机上核对来源、目标和编号，点链接，返回 Routa 选「已打开」或「未打开」。也可以直接拒绝。撤回不能关闭已经打开的页面。支持 GitHub、Gmail、ChatGPT 和 Muse 固定链接，由系统决定进入网页或 App。
 4. Mac 在账号下显示反馈。Muse 用原 requestId 查询自己的任务。phone_received 表示手机页面收到，link_tapped 表示点过，user_reported_opened 和 user_reported_failed 来自本人反馈。done 仅表示有回执。结果不明时先查原编号，避免重复操作。
 5. 对 Muse 说「查结果」，再对本项目的 Codex 说「查 Muse 验收」。Codex 运行 `node muse-review.mjs` 查看最近 24 小时内最多三张卡，无需复制回执。Muse 可调用 neo_discover 查看 phoneReview。只有新版开始后通过共享入口发的卡才会出现。多个授权时请在网关按账号查看。当前不自动传递聊天、代码或项目权限。点「停止接收」结束本次接收，不会撤销已有授权。
 

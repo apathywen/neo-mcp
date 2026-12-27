@@ -4,7 +4,7 @@ const b=await chromium.launch({channel:'chrome'})
 try{
  const p=await b.newPage({viewport:{width:375,height:812}})
  p.setDefaultTimeout(4000)
- await p.goto(new URL('../Neo-Connectors.html',import.meta.url).href)
+ await p.goto(new URL('../Routa-Connectors.html',import.meta.url).href)
  await p.fill('[type=range]','62')
  await p.click('#work button')
  await p.selectOption('#source','AI')

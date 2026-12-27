@@ -1,12 +1,12 @@
-name: Join the Neo 20-person pilot
-description: Apply to test Neo with a real AI workflow
+name: Join the Routa 20-person pilot
+description: Apply to test Routa with a real AI workflow
 title: "[Pilot] "
 labels: [pilot]
 body:
   - type: markdown
     attributes:
       value: |
-        Neo is a developer preview. The pilot is for 20 people who use an AI client with a Mac and want that AI to access approved files or apps through Neo.
+        Routa is a developer preview. The pilot is for 20 people who use an AI client with a Mac and want that AI to access approved files or apps through Routa.
 
         This issue is public. Do not include passwords, tokens, private file names, customer data, screenshots with personal data, or full logs.
   - type: dropdown

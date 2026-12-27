@@ -1,4 +1,4 @@
-# Neo launch checklist
+# Routa launch checklist
 
 ## Ready in GitHub
 

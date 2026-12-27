@@ -61,7 +61,7 @@ export function fileDraftHost(directory,clock=Date.now){
    if(!plan)return r
    return clock()>=plan.expires?fail('plan_expired'):{ok:true,status:'ready',executed:false,expires:plan.expires}
   }
-  tool('receipt','按原编号逐项核对 outcomes。draft_saved 仅代表 Neo 草稿已保存，not_attempted 未执行，unconfirmed 先核对草稿箱，禁止重跑整组。',request,({requestId})=>lookup(requestId))
+  tool('receipt','按原编号逐项核对 outcomes。draft_saved 仅代表 Routa 草稿已保存，not_attempted 未执行，unconfirmed 先核对草稿箱，禁止重跑整组。',request,({requestId})=>lookup(requestId))
   tool('history','用任一已执行编号查询同一授权下关联的备稿记录。只读历史，不代表草稿仍存在、价格仍有效或已经发送。partial 时无法核实全部记录。',request,({requestId})=>{
    const chain=api.history(requestId)
    if(!chain.ok)return chain
@@ -163,7 +163,7 @@ export function fileDraftHost(directory,clock=Date.now){
    }
    return result
   }
-  tool('execute','仅按用户要求复核原文件版本并保存到 Mac 的 Neo 草稿箱。不会发送。中断后用原编号查回执。',request,({requestId:id})=>{
+  tool('execute','仅按用户要求复核原文件版本并保存到 Mac 的 Routa 草稿箱。不会发送。中断后用原编号查回执。',request,({requestId:id})=>{
    if(!running.has(id))running.set(id,save(id).finally(()=>running.delete(id)))
    return running.get(id)
   })

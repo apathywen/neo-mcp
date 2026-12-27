@@ -1,6 +1,6 @@
-# Neo 0.30.0 集中发布验收单
+# Routa 0.30.0 集中发布验收单
 
-2026-12-26 已上线。Render 免费服务手动部署 bc5f2e3，公网健康接口为 0.30.0，手机首页与候选包一致。Mac 安装版签名验证通过，版本 0.30.0，重连后授权摘要一致，Muse 保留 12 项动作。未新增目录和项目授权。Mac 和 Connect 一起验收，iPhone 通过 Muse 调用，不要求安装新版 Neo iOS。Mac 需保持在线。
+2026-12-26 已上线。Render 免费服务手动部署 bc5f2e3，公网健康接口为 0.30.0，手机首页与候选包一致。Mac 安装版签名验证通过，版本 0.30.0，重连后授权摘要一致，Muse 保留 12 项动作。未新增目录和项目授权。Mac 和 Connect 一起验收，iPhone 通过 Muse 调用，不要求安装新版 Routa iOS。Mac 需保持在线。
 
 ## 文件与验证
 
@@ -33,5 +33,5 @@
 ## 可复用的验收样本
 
 - [Muse 指令与核对答案](output/pilot-VfA6gi/验收.md) 与两个虚构报价目录、一个测试项目已准备好。没有为任何 AI 开启权限。
-- 在 Neo 根目录运行 `./verify-release.command output/candidates/0.30.0-kKEeX93K` 可只读核对包校验、签名和版本。版本检查覆盖程序内声明，不能证明线上运行版本。
+- 在 Routa 根目录运行 `./verify-release.command output/candidates/0.30.0-kKEeX93K` 可只读核对包校验、签名和版本。版本检查覆盖程序内声明，不能证明线上运行版本。
 - 运行 `node prepare-pilot.mjs output/candidates/0.30.0-kKEeX93K` 可重新生成独立样本。首次生成时一份刚写入的样本未返回正文，原因未确定。重新生成通过，随后在同一组样本上连续 50 轮检索、读取和单独撤权通过。遇到 stale_resource 应重新搜索并核对版本，不能用旧正文补全。

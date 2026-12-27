@@ -18,9 +18,9 @@
 - iPhone Xcode 工程和真机前置检查
 - MCP 只读工具、回执协议和隔离测试
 - Windows/Linux Agent 协议测试
-- `Neo-R3.2-test.zip`、`compatibility.md`、`SHA256SUMS`
+- `Routa-R3.2-test.zip`、`compatibility.md`、`SHA256SUMS`
 - 明确标注本地测试与真机验收结果
 
 ## 当前状态
 
-候选包已在本地生成。iPhone 原生工程位于仓库的 `neo-r3.2/iphone/NeoPhone`，M10 检查工程文件和源码是否齐全。实体真机安装、签名和跨网回执仍需单独验收。公开仓库和正式发布需要另行授权，当前不执行 `git push`。
+候选包已在本地生成。iPhone 原生工程位于仓库的 `neo-r3.2/iphone/RoutaPhone`，M10 检查工程文件和源码是否齐全。实体真机安装、签名和跨网回执仍需单独验收。公开仓库和正式发布需要另行授权，当前不执行 `git push`。

@@ -7,7 +7,7 @@ cp connect/*.mjs .scratch/connect/
 mkdir -p .scratch/weixin
 cp weixin/commands.mjs .scratch/weixin/
 node roadmap.mjs
-cp Neo-Roadmap.html agent-flow.mjs receipts.mjs draft-inbox.mjs social.mjs phone-link.mjs office-reader.mjs phone-tools.mjs project-status.mjs project-jobs.mjs project-suite.mjs install.mjs receiver.mjs workflow.mjs web-controls.mjs tools.mjs routing.mjs catalog.mjs permissions.mjs ai.mjs index.html bridge.mjs remote.mjs remote.html relay.mjs direct.mjs gateway.html server.mjs mcp.mjs gateway.mjs remote-test.mjs connect-test.mjs mcp-remote-test.mjs connect-ui-test.mjs gateway-test.mjs gateway-ui-test.mjs plan-test.mjs home-test.mjs test.mjs .scratch/
+cp Routa-Roadmap.html agent-flow.mjs receipts.mjs draft-inbox.mjs social.mjs phone-link.mjs office-reader.mjs phone-tools.mjs project-status.mjs project-jobs.mjs project-suite.mjs install.mjs receiver.mjs workflow.mjs web-controls.mjs tools.mjs routing.mjs catalog.mjs permissions.mjs ai.mjs index.html bridge.mjs remote.mjs remote.html relay.mjs direct.mjs gateway.html server.mjs mcp.mjs gateway.mjs remote-test.mjs connect-test.mjs mcp-remote-test.mjs connect-ui-test.mjs gateway-test.mjs gateway-ui-test.mjs plan-test.mjs home-test.mjs test.mjs .scratch/
 mkdir -p .scratch/mobile
 cp mobile/*.png mobile/manifest.webmanifest .scratch/mobile/
 if [[ "${NEO_TEST:-}" == swift-fixture.mjs ]]; then

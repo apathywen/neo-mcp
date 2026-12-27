@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Neo · Gateway</title><link rel="icon" href="/neo-192.png">
+<title>Routa · Gateway</title><link rel="icon" href="/neo-192.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f8f7;color:#172e27;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
 header{background:white;border-bottom:1px solid #e0e8e4}.wrap{width:min(1040px,93%);margin:auto}
@@ -70,7 +70,7 @@ dialog p{margin:10px 0 15px}input[type=text],textarea{display:block;font:inherit
 <div id="stats" class="stats"></div></section>
 <section id="remoteBox" class="panel"><div class="row"><h2>远程与账号</h2><div><a id="remoteOpen" target="_blank" rel="noreferrer">账号入口 ↗</a> <button class="solid" id="newAccount" disabled>＋ 邀请账号</button></div></div>
 <div id="connectPanel">
- <div class="row"><b id="connectLabel">Neo Connect</b><div>
+ <div class="row"><b id="connectLabel">Routa Connect</b><div>
  <input type="file" id="connectionFile" accept=".json,application/json">
  <button id="connectImport" disabled>导入配置</button>
  <button id="connectToggle" hidden></button>
@@ -79,11 +79,11 @@ dialog p{margin:10px 0 15px}input[type=text],textarea{display:block;font:inherit
 </div>
 <small id="netState"></small>
 <div id="mcpBox" hidden><div class="row"><b>远程 MCP</b><button id="copyMcp">复制地址</button></div>
-<small id="mcpUrl"></small><small>在 AI 客户端添加这个地址，登录 Neo 后选择可执行动作。默认只读。可选择授权 24 小时或长期授权。退出 Ettune 会暂停访问，登录恢复有效授权。暂停 Connect 将清除全部 AI 授权。</small>
+<small id="mcpUrl"></small><small>在 AI 客户端添加这个地址，登录 Routa 后选择可执行动作。默认只读。可选择授权 24 小时或长期授权。退出 Ettune 会暂停访问，登录恢复有效授权。暂停 Connect 将清除全部 AI 授权。</small>
 <div id="grants"></div>
 <details id="collab"><summary>与 Muse 协作验收</summary>
 <small>在手机开启「接收 Mac 和 Muse 任务」。首次把下方任务交给 Muse。最近 24 小时内的三次验收会显示在授权下。回到 Codex 说「查 Muse 验收」即可核对，无需复制回执。点「允许建议」后，该卡可接收一条最多 300 字的建议，经中转保存到 Mac，随回执过期。不会执行其中的指令。</small>
-<textarea id="qaBrief" aria-label="Muse 验收任务" readonly>请参与 Neo 手机验收。先用 neo_discover 和 neo_plan 检查 phone.open 的 GitHub 目标。仅 ready 时带原 requestId 调用一次 neo_invoke。请等我返回并说“查结果”后，用同一编号调用 neo_receipt，不重发。区分排队、收到、点按、本人反馈，不能把 done 当成打开成功。通过 neo_discover 的 phoneReview 核对同一编号。如果这张卡的 feedback 为 allowed，请用 neo_feedback 提交一条简短的复现步骤和建议，勿含私人信息。</textarea>
+<textarea id="qaBrief" aria-label="Muse 验收任务" readonly>请参与 Routa 手机验收。先用 neo_discover 和 neo_plan 检查 phone.open 的 GitHub 目标。仅 ready 时带原 requestId 调用一次 neo_invoke。请等我返回并说“查结果”后，用同一编号调用 neo_receipt，不重发。区分排队、收到、点按、本人反馈，不能把 done 当成打开成功。通过 neo_discover 的 phoneReview 核对同一编号。如果这张卡的 feedback 为 allowed，请用 neo_feedback 提交一条简短的复现步骤和建议，勿含私人信息。</textarea>
 <button id="copyBrief">复制 Muse 验收任务</button><small id="qaHint" role="status"></small></details></div>
 <details><summary style="cursor:pointer;font-size:14px;margin-top:8px">如何从手机跨网络访问？</summary>
 <small>在 Mac 导入自建服务器生成的 connect.json，确认连接后点「邀请账号」。手机扫码注册即可，无需 VPN。请保持 Mac 唤醒。不要把管理端口 18742 转发到公网。</small></details><small>账号仅能访问勾选的动作。每月按成功调用计量，Free 30 次，Pro 测试版 1,000 次。不会真实扣款。</small></section>
@@ -116,7 +116,7 @@ dialog p{margin:10px 0 15px}input[type=text],textarea{display:block;font:inherit
 <a href="https://creator.douyin.com/" target="_blank" rel="noopener noreferrer">打开抖音创作者中心 ↗</a>
 </details>
 <p role="status" id="socialResult"></p></section>
-<section class="panel"><h2>最近调用</h2><div id="events"></div><small>仅保留最近 40 条调用的时间、客户端、动作、目标和结果。操作内容仍会出现在 Neo 共享对话中。</small></section>
+<section class="panel"><h2>最近调用</h2><div id="events"></div><small>仅保留最近 40 条调用的时间、客户端、动作、目标和结果。操作内容仍会出现在 Routa 共享对话中。</small></section>
 </div><aside class="panel"><h2>应用目录</h2><p class="sub">点开动作查看可用应用和授权情况</p><div id="routes"></div>
 <small>客户端权限和设备授权须同时开启。要调整设备授权，请进入对话助手右上角的设备菜单。手机链接需要在手机上点按。</small></aside></div></main>
 <dialog id="projectDiff" aria-labelledby="diffTitle">
@@ -127,7 +127,7 @@ dialog p{margin:10px 0 15px}input[type=text],textarea{display:block;font:inherit
 <dialog id="confirmConnect"><h2 id="connectTitle"></h2>
 <p id="preview"></p><small id="connectWarning"></small>
 <div class="row"><button id="connectCancel">取消</button><button class="solid" id="connectAccept">确认连接</button></div></dialog>
-<dialog id="onboarding"><h2>连接 Neo 设备</h2><p>首次设置只需要授权一次。之后 AI 可以直接按你的指令使用。</p><small>系统级权限仍由 macOS 或 iOS 显示。发送、删除、发布和支付仍会单独确认。</small><div class="row"><button id="onboardingLater">稍后设置</button><button class="solid" id="onboardingStart">全部授权并继续</button></div></dialog>
+<dialog id="onboarding"><h2>连接 Routa 设备</h2><p>首次设置只需要授权一次。之后 AI 可以直接按你的指令使用。</p><small>系统级权限仍由 macOS 或 iOS 显示。发送、删除、发布和支付仍会单独确认。</small><div class="row"><button id="onboardingLater">稍后设置</button><button class="solid" id="onboardingStart">全部授权并继续</button></div></dialog>
 <dialog id="editor"><form id="form"><h2 id="heading">添加客户端</h2><p class="sub">仅授权可信的账号或客户端。不勾选操作时仅允许查询。网页摘录可能包含隐私，选择微信会话可能标记为已读。</p>
 <label>客户端名称<input id="name" type="text" maxlength="36" placeholder="例如 Codex 或 Cursor" required autocomplete="off"></label>
 <div id="scopeBar" role="group" aria-label="批量选择操作">
@@ -146,7 +146,7 @@ dialog p{margin:10px 0 15px}input[type=text],textarea{display:block;font:inherit
 <dialog id="inbox" aria-labelledby="inboxTitle">
 <div class="row"><h2 id="inboxTitle">草稿箱</h2><button id="closeInbox">关闭</button></div>
 <small>仅保存在这台 Mac 上，每个账号最多 30 条。复制前请核对内容与收件人。这里不会自动发送或发布。</small>
-<div id="followup" hidden><b id="followupCount"></b><small>仅统计本人确认发出的客户回复，按北京时间计。Neo 不读取发送记录。</small></div>
+<div id="followup" hidden><b id="followupCount"></b><small>仅统计本人确认发出的客户回复，按北京时间计。Routa 不读取发送记录。</small></div>
 <p id="draftNotice" role="status"></p><div id="draftList"></div>
 </dialog>
 <dialog id="inviteView"><h2 id="qrHeading">一次性账号邀请</h2><p id="inviteText"></p>
@@ -162,17 +162,17 @@ const button=(text,fn)=>{const b=el('button',text);b.onclick=fn;return b}
 const result={draft_saved:'已存草稿，未发送',draft_limit:'草稿箱已满',browser_requested:'已请求浏览器打开',folder_requested:'已请求访达打开',maps_requested:'已请求地图搜索',saved:'已保存',read:'已返回摘录',loaded:'网页已加载',launch_verified:'已核实运行',launch_requested:'已请求启动',selected:'已选择',preview_queued:'等待手机自动预览',preview_loading:'手机正在加载',preview_loaded:'手机报告网页已加载',preview_failed:'手机报告网页加载失败',manual_tap_required:'待手机点按',scope_denied:'未授权此动作',permission_required:'缺少设备授权',offline:'手机离线',disabled:'AI 连接已停用',busy:'设备忙',invalid_input:'输入无效',revoked_during_execution:'已拦截回执',unconfirmed:'结果未确认'}
 const notice=t=>{$('notice').hidden=!t;$('notice').textContent=t||''}
 async function api(b){
- const r=await fetch('/gateway/manage',{method:'POST',headers:{'X-Neo':'1'},body:JSON.stringify(b),signal:AbortSignal.timeout(["pickReadingFolder","pickAIResource","pickRemoteResource","pickProject","pickRemoteProject"].includes(b.op)?125000:6500)})
+ const r=await fetch('/gateway/manage',{method:'POST',headers:{'X-Routa':'1'},body:JSON.stringify(b),signal:AbortSignal.timeout(["pickReadingFolder","pickAIResource","pickRemoteResource","pickProject","pickRemoteProject"].includes(b.op)?125000:6500)})
  const data=await r.json()
- if(!data.ok)throw Error(({no_preview:'暂无预览，或预览已过期。',project_unavailable:'原项目已不可用。',cancelled:'已取消，未更改授权。',duplicate_folder:'这个目录已经授权。',folder_limit:'已授权 8 个目录，请先撤销一个。',folder_failed:'无法使用此目录，请选可访问的普通子文件夹。',native_missing:'请在 Mac 版 Neo 中选择文件夹。',invalid_name:'请填写唯一名称，最多 30 个客户端。',conflict:'配置已被其他窗口修改，请关闭并重新打开。'})[data.status]||'未能读取配置，请刷新页面。')
+ if(!data.ok)throw Error(({no_preview:'暂无预览，或预览已过期。',project_unavailable:'原项目已不可用。',cancelled:'已取消，未更改授权。',duplicate_folder:'这个目录已经授权。',folder_limit:'已授权 8 个目录，请先撤销一个。',folder_failed:'无法使用此目录，请选可访问的普通子文件夹。',native_missing:'请在 Mac 版 Routa 中选择文件夹。',invalid_name:'请填写唯一名称，最多 30 个客户端。',conflict:'配置已被其他窗口修改，请关闭并重新打开。'})[data.status]||'未能读取配置，请刷新页面。')
  return data
 }
 let pendingConnect
 const problem=t=>$('connectNote').textContent=t
 function confirmConnect(action,config){
  pendingConnect={action,config}
- $('connectTitle').textContent=action==='pause'?'暂停 Neo Connect？':'连接到此服务器？'
- $('preview').textContent=config?.origin||state.remote.connectDomain||'Neo Connect'
+ $('connectTitle').textContent=action==='pause'?'暂停 Routa Connect？':'连接到此服务器？'
+ $('preview').textContent=config?.origin||state.remote.connectDomain||'Routa Connect'
  $('connectWarning').textContent=action==='pause'?'清除所有 AI 授权并注销 Connect 会话，恢复后需重新授权。已开始的任务可能继续执行。':'只连接你信任的服务器。中转服务器可读取密码、会话、指令和结果。'+(state.remote.connect==='paused'?'导入成功后会替换原配置。':'')
  $('connectAccept').textContent=action==='pause'?'确认暂停':'信任并连接'
  $('confirmConnect').showModal()
@@ -203,9 +203,9 @@ async function applyConnection(item){
  $('connectImport').disabled=$('connectToggle').disabled=true
  problem(item.action==='import'?'正在验证服务器…':'')
  try{
-  const r=await fetch('/gateway/manage',{method:'POST',headers:{'X-Neo':'1'},body:JSON.stringify({op:'connect',...item}),signal:AbortSignal.timeout(b.op==="pickReadingFolder"?125000:6500)})
+  const r=await fetch('/gateway/manage',{method:'POST',headers:{'X-Routa':'1'},body:JSON.stringify({op:'connect',...item}),signal:AbortSignal.timeout(b.op==="pickReadingFolder"?125000:6500)})
   const data=await r.json()
-  problem(data.ok?'':({key:'密钥不匹配，配置未导入。',protocol:'请使用新版 Neo Connect 服务。',network:'无法连接，请检查域名和 HTTPS 证书。',storage:'无法保存配置。',config:'请选择有效的 HTTPS 配置。'})[data.status]||'配置已变更，请刷新后重试。')
+  problem(data.ok?'':({key:'密钥不匹配，配置未导入。',protocol:'请使用新版 Routa Connect 服务。',network:'无法连接，请检查域名和 HTTPS 证书。',storage:'无法保存配置。',config:'请选择有效的 HTTPS 配置。'})[data.status]||'配置已变更，请刷新后重试。')
  }catch{problem('无法确认结果，请检查 Mac 上的连接状态。')}
  finally{working=false;$('connectImport').disabled=$('connectToggle').disabled=false;refresh()}
 }
@@ -222,7 +222,7 @@ function owners(s){
 async function social(op,fields={}){
  const owner=$('socialOwner').value, out=$('socialResult')
  try{
-  const r=await fetch('/social',{method:'POST',headers:{'X-Neo':'1'},body:JSON.stringify({owner,revision:socialRevision,op,...fields})})
+  const r=await fetch('/social',{method:'POST',headers:{'X-Routa':'1'},body:JSON.stringify({owner,revision:socialRevision,op,...fields})})
   const v=await r.json()
   if(owner!==$('socialOwner').value)return
   if(!v.ok)throw Error(({permission:'请先给对应远程账号开启微信个人控制。',duplicate:'已有相同规则，或联系人身份冲突，请删除旧规则再保存。',conflict:'规则已更新，请刷新。'})[v.status]||'请检查渠道、姓名、关键词及其他必填项。')
@@ -365,7 +365,7 @@ function projectButtons(row,project,save){
  if(mode==='off')row.append(enable('允许 JS 语法检查','syntax'))
  if(mode==='syntax')row.append(enable('允许单行副本预览','preview'))
  if(mode==='preview')row.append(button('允许应用目录回归',()=>{
-  if(confirm('允许在隔离的 QuickJS 中运行项目顶层 catalog.mjs 和单行修改副本？仅运行 Neo 固定的 12 项名称匹配测试。远程请求和测试统计经云中转，不修改原项目。'))save('regression')
+  if(confirm('允许在隔离的 QuickJS 中运行项目顶层 catalog.mjs 和单行修改副本？仅运行 Routa 固定的 12 项名称匹配测试。远程请求和测试统计经云中转，不修改原项目。'))save('regression')
  }))
  if(mode==='regression')row.append(button('关闭应用目录回归',()=>save('preview')))
  if(project.preview){
@@ -392,7 +392,7 @@ function display(s){
  const c=s.remote.connect||'off'
  const labels={off:'未设置',invalid:'配置无效',online:'已连接',paused:'已暂停',connecting:'连接中',offline:'离线 · 自动重连中'}
  const issues={key:'服务器拒绝了密钥，请核对配置。',duplicate:'已有另一台 Mac 在连接，请检查节点。',network:'请检查网络、域名和 HTTPS 证书。',protocol:'请检查中转服务版本。'}
- $('connectLabel').textContent='Neo Connect · '+labels[c]
+ $('connectLabel').textContent='Routa Connect · '+labels[c]
  $('connectInfo').textContent=[s.remote.connectDomain,issues[s.remote.connectIssue]||({off:'从自建服务器导入 connect.json，手机即可跨网访问。',online:'请在手机上验证连接。',paused:'已停用旧邀请和会话，恢复后需重新登录。',invalid:'请先暂停，再导入有效配置。'})[c]].filter(Boolean).join(' · ')
  if(s.remote.grantIssue)$('connectInfo').textContent='无法读取本机 AI 授权，已停止 AI 访问。暂停并恢复 Connect 可清空旧授权，之后需重新连接。'
  $('connectImport').disabled=false
@@ -444,7 +444,7 @@ function display(s){
    if(!qa.tasks.length)row.append(el('small','近 24 小时暂无验收卡'))
    const labels={preview_queued:'等待手机自动预览',preview_loading:'手机正在加载',preview_loaded:'手机报告网页已加载',preview_failed:'手机报告网页加载失败',manual_tap_required:'已排队',phone_received:'已送达',link_tapped:'已点按，等待反馈',user_reported_opened:'本人确认已打开',user_reported_failed:'本人反馈未打开',user_declined:'本人拒绝',phone_expired:'已过期，未确认完成',phone_cancelled:'已取消'}
    for(const t of qa.tasks){
-    row.append(el('small',t.requestId.slice(0,6)+' · '+t.target+' · '+(({left_foreground:'Neo 离开前台',stop_button:'手机点了停止',receiver_stopped:'接收已停止',receiver_detached:'接收设备已断开',grant_inactive:'授权已失效',mac_withdrawn:'Mac 已撤回'})[t.cancelReason]||labels[t.status]||'结果未确认')+' · '+new Date(t.updatedAt).toLocaleString()))
+    row.append(el('small',t.requestId.slice(0,6)+' · '+t.target+' · '+(({left_foreground:'Routa 离开前台',stop_button:'手机点了停止',receiver_stopped:'接收已停止',receiver_detached:'接收设备已断开',grant_inactive:'授权已失效',mac_withdrawn:'Mac 已撤回'})[t.cancelReason]||labels[t.status]||'结果未确认')+' · '+new Date(t.updatedAt).toLocaleString()))
     if(t.note)row.append(el('p','Muse 建议（仅供审阅） · '+t.note))
     else if(['allowed','closed'].includes(t.feedback)){
      const allow=t.feedback==='closed'
@@ -523,7 +523,7 @@ function display(s){
      await refresh()
     }
     const destination=u.receivers?.find(d=>d.key===m?.receiverKey)
-    info.append(el('small',m?.online?(m.autoGitHub?'Neo 原生端 · GitHub 自动预览':destination?destination.name:'未登记的浏览器')+' 正在接收 · 点下方按钮发送链接':'请在手机网页点「接收 Mac 任务」并保持前台'))
+    info.append(el('small',m?.online?(m.autoGitHub?'Routa 原生端 · GitHub 自动预览':destination?destination.name:'未登记的浏览器')+' 正在接收 · 点下方按钮发送链接':'请在手机网页点「接收 Mac 任务」并保持前台'))
     if(t)info.append(el('small',t.source+' → '+t.target+' · '+t.id.slice(0,6)+' · '+labels[t.status]+(['queued','seen','tapped','loading'].includes(t.status)&&t.until?' · '+new Date(t.until).toLocaleTimeString()+' 到期':'')))
     if(m?.offer)for(const target of (m.autoGitHub?['GitHub']:['ChatGPT','GitHub','Gmail','Muse']))
      info.append(button('发到手机 · '+target,()=>sendTask({op:'sendMobile',target,offer:m.offer})))

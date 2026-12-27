@@ -11,7 +11,7 @@ const connect=async(env={})=>{
 const invoke=async(c,action,target,value)=>c.callTool({name:'neo_invoke',arguments:{action,target,value}})
 const data=r=>JSON.parse(r.content[0].text)
 const post=async(path,b={},origin='127.0.0.1:18742')=>{
- const r=await fetch('http://'+origin+'/'+path,{method:'POST',headers:{'X-Neo':'1',Origin:'http://'+origin},body:JSON.stringify(b)})
+ const r=await fetch('http://'+origin+'/'+path,{method:'POST',headers:{'X-Routa':'1',Origin:'http://'+origin},body:JSON.stringify(b)})
  assert(r.ok,path);return r.json()
 }
 try{
@@ -74,7 +74,7 @@ try{
  assert(!JSON.stringify(audit).includes(msg))
  await manage({op:'remove',id})
  assert.equal(data(await invoke(a,'mac.launch','计算器')).status,'unauthorized')
- assert.equal((await fetch('http://'+s.lan+'/gateway/manage',{method:'POST',headers:{'X-Neo':'1'},body:'{"op":"list"}'})).status,403)
+ assert.equal((await fetch('http://'+s.lan+'/gateway/manage',{method:'POST',headers:{'X-Routa':'1'},body:'{"op":"list"}'})).status,403)
  const {key}=await post('join',{pin:s.pin,device:'iPhone'},s.lan)
  const session=await post('state')
  await post('ai/access',{enable:true,session:session.version,paired:true})

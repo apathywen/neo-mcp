@@ -32,7 +32,7 @@ try{
   req.end(JSON.stringify(body))
  })
  const post=(token,op,data={},headers={})=>request(port,'/'+op,{
-  Host:'enroll.neo.invalid',Origin:origin,'Content-Type':'application/json','X-Neo-Remote':'1',
+  Host:'enroll.neo.invalid',Origin:origin,'Content-Type':'application/json','X-Routa-Remote':'1',
   Cookie:'__Host-neoConnect='+token,...headers},data)
  const hello=d=>request(nodePort,'/node/poll',{Host:new URL(d.origin).host,
   Authorization:'Bearer '+d.key,'Content-Type':'application/json'},{hello:true})

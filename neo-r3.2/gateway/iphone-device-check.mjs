@@ -4,8 +4,8 @@ import {join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 const base=fileURLToPath(new URL('.',import.meta.url))
-const sources=['Gateway','Phone','Workspace','Capabilities','Scanner','ChatHome','Demo'].map(name=>'NeoPhone/'+name+'.swift')
-const required=[...sources,'NeoPhone.xcconfig','NeoPhone.xcodeproj/project.pbxproj']
+const sources=['Gateway','Phone','Workspace','Capabilities','Scanner','ChatHome','Demo'].map(name=>'RoutaPhone/'+name+'.swift')
+const required=[...sources,'RoutaPhone.xcconfig','RoutaPhone.xcodeproj/project.pbxproj']
 
 // A flat test bundle and a split checkout must never fill each other's gaps.
 export function phoneRoot(dir=base){
@@ -14,16 +14,16 @@ export function phoneRoot(dir=base){
 }
 export function swiftFixture(name){
  const root=phoneRoot()
- assert(root,'Incomplete NeoPhone source tree')
- return ['NeoPhone/Gateway.swift','NeoPhone/Capabilities.swift','Tests/'+name+'.swift'].map(f=>join(root,f))
+ assert(root,'Incomplete RoutaPhone source tree')
+ return ['RoutaPhone/Gateway.swift','RoutaPhone/Capabilities.swift','Tests/'+name+'.swift'].map(f=>join(root,f))
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const root=phoneRoot()
- assert(root,'Missing complete NeoPhone source tree')
+ assert(root,'Missing complete RoutaPhone source tree')
  for(const f of required){
   const s=readFileSync(join(root,f),'utf8')
   assert(s.trim()&&!/BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY/i.test(s),f)
  }
- console.log('NeoPhone source, configuration and project files present. No private key headers detected in checked files.')
+ console.log('RoutaPhone source, configuration and project files present. No private key headers detected in checked files.')
  console.log('REAL_DEVICE_PENDING: signing and device execution not checked')
 }

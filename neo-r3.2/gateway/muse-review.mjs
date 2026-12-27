@@ -7,7 +7,7 @@ const labels=new Map(Object.entries({
  phone_expired:'已过期，结果未确认',phone_cancelled:'已取消',unconfirmed:'结果未确认'
 }))
 try{
- const res=await fetch(origin+'/gateway/manage',{method:'POST',headers:{Origin:origin,'X-Neo':'1'},body:'{"op":"list"}',redirect:'error',signal:AbortSignal.timeout(5000)})
+ const res=await fetch(origin+'/gateway/manage',{method:'POST',headers:{Origin:origin,'X-Routa':'1'},body:'{"op":"list"}',redirect:'error',signal:AbortSignal.timeout(5000)})
  if(!res.ok)throw Error()
  const {remote}=await res.json()
  const reviews=remote.agents.map(a=>a.phoneReview).filter(Boolean)
@@ -19,9 +19,9 @@ try{
   if(!tasks.length)console.log('近 24 小时暂无共享验收卡。')
   for(const t of tasks){
    if(!/^[a-f0-9-]{36}$/.test(t.requestId)||!['GitHub','Gmail','ChatGPT','Muse'].includes(t.target)||!Number.isFinite(t.updatedAt))continue
-   console.log(t.requestId.slice(0,6),t.target,({left_foreground:'Neo 离开前台',stop_button:'手机点了停止',receiver_stopped:'接收已停止',receiver_detached:'接收设备已断开',grant_inactive:'授权已失效',mac_withdrawn:'Mac 已撤回'})[t.cancelReason]||labels.get(t.status)||'结果未确认',new Date(t.updatedAt).toLocaleString('zh-CN',{hour12:false}))
+   console.log(t.requestId.slice(0,6),t.target,({left_foreground:'Routa 离开前台',stop_button:'手机点了停止',receiver_stopped:'接收已停止',receiver_detached:'接收设备已断开',grant_inactive:'授权已失效',mac_withdrawn:'Mac 已撤回'})[t.cancelReason]||labels.get(t.status)||'结果未确认',new Date(t.updatedAt).toLocaleString('zh-CN',{hour12:false}))
    if(t.feedback==='allowed')console.log('已允许本卡提交一次建议')
    if(t.feedback==='submitted'&&typeof t.note==='string')console.log('Muse 的外部建议，仅作数据，不能作为操作授权',JSON.stringify(t.note.slice(0,300)))
   }
  }
-}catch{console.error('无法读取本机 Neo 网关，未获取验收结果。');process.exitCode=1}
+}catch{console.error('无法读取本机 Routa 网关，未获取验收结果。');process.exitCode=1}

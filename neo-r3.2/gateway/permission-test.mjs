@@ -15,7 +15,7 @@ const base='http://127.0.0.1:28742/'
 let lan,key,session
 async function send(path,data={},mobile=false,ok=true){
  const input=data instanceof Buffer
- const r=await fetch((mobile?lan:base)+path,{method:'POST',headers:{'X-Neo':'1','X-Key':key||'','X-Name':'green.png'},body:input?data:JSON.stringify({key,session,paired:true,...data})})
+ const r=await fetch((mobile?lan:base)+path,{method:'POST',headers:{'X-Routa':'1','X-Key':key||'','X-Name':'green.png'},body:input?data:JSON.stringify({key,session,paired:true,...data})})
  const j=await r.json()
  assert.equal(r.ok,ok,path+' '+j.error)
  return j

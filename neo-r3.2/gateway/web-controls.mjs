@@ -2,7 +2,7 @@ import {randomUUID} from 'node:crypto'
 
 export const practice=`<!doctype html><html lang="zh"><meta charset=utf-8>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
-<title>Neo · 网页操作练习</title>
+<title>Routa · 网页操作练习</title>
 <style>
 body{background:#f5f8f6;color:#163c31;font:17px/1.6 system-ui;margin:10vh auto;width:min(540px,90vw)}
 main{padding:34px;border-radius:26px;background:white}small{color:#08775b}

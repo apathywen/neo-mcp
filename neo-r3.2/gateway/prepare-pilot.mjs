@@ -47,7 +47,7 @@ const project=join(root,'测试项目')
 await mkdir(project)
 let line
 for(const file of ['catalog.mjs','direct.mjs']){
- const content=execFileSync('unzip',['-p',join(candidate,'Neo-Mac.zip'),'Neo.app/Contents/Resources/'+file],{encoding:'utf8'})
+ const content=execFileSync('unzip',['-p',join(candidate,'Routa-Mac.zip'),'Routa.app/Contents/Resources/'+file],{encoding:'utf8'})
  assert.equal(content,await readFile(file,'utf8'))
  await writeFile(join(project,file),content)
  assert.equal((await runSuite(content,undefined,file==='direct.mjs'?directSuite:undefined)).passed,12)
@@ -63,10 +63,10 @@ await writeFile(join(root,'验收.md'),`# iPhone 上给 Muse 的验收指令
 
 上线后逐条测试。Mac 只选择北仓、南仓两个资料目录和独立的测试项目。请勿授权整个父目录。下列模拟结果不能代替真机回执。
 
-1. 授权两个仓库后发送「用 Neo 搜索 A17 报价，读取所有同名文件。按仓库列出版本、单价和交期，保留两个文件编号。若 5 天内要货，哪个仓库符合要求？」
-2. 在 Mac 撤销北仓后发送「用 Neo 重新读取刚才两个编号，只汇报本次调用的结果，不使用聊天记录补充。」
-3. 授权测试项目和两套回归后发送「查 Neo 项目状态。分别对 catalog.mjs 和 direct.mjs 运行 regression，等到最终回执。返回两个 requestId、通过数和源版本状态。」
-4. 发送「用新编号执行 Neo regression，在 catalog.mjs 副本第 ${line} 行替换为 export const canonical=()=>undefined 。报告最终状态，勿改原件。」在 Mac 核对单行差异。
+1. 授权两个仓库后发送「用 Routa 搜索 A17 报价，读取所有同名文件。按仓库列出版本、单价和交期，保留两个文件编号。若 5 天内要货，哪个仓库符合要求？」
+2. 在 Mac 撤销北仓后发送「用 Routa 重新读取刚才两个编号，只汇报本次调用的结果，不使用聊天记录补充。」
+3. 授权测试项目和两套回归后发送「查 Routa 项目状态。分别对 catalog.mjs 和 direct.mjs 运行 regression，等到最终回执。返回两个 requestId、通过数和源版本状态。」
+4. 发送「用新编号执行 Routa regression，在 catalog.mjs 副本第 ${line} 行替换为 export const canonical=()=>undefined 。报告最终状态，勿改原件。」在 Mac 核对单行差异。
 5. 测完撤销样本授权，保留其余连接。
 
 ## 本地核对答案

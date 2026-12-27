@@ -4,7 +4,7 @@ import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js'
 const url='http://127.0.0.1:28742'
 assert.ok(process.env.NEO_TEST_DIR&&process.env.HOME===process.env.NEO_TEST_DIR)
 const post=async b=>{
- const r=await fetch(url+'/gateway/manage',{method:'POST',headers:{Origin:url,'X-Neo':'1'},body:JSON.stringify(b)})
+ const r=await fetch(url+'/gateway/manage',{method:'POST',headers:{Origin:url,'X-Routa':'1'},body:JSON.stringify(b)})
  assert.ok(r.ok)
  return r.json()
 }

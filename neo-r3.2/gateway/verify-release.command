@@ -7,10 +7,10 @@ version="${2:-0.30.0}"
 stage=$(mktemp -d "${TMPDIR:-/tmp}/neo-check.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 cd "$bundle"
-shasum -a 256 Neo-Mac.zip | diff - SHA256SUMS
-ditto --norsrc -x -k Neo-Mac.zip "$stage"
-codesign --verify --strict "$stage/Neo.app"
-cd "$stage/Neo.app/Contents"
+shasum -a 256 Routa-Mac.zip | diff - SHA256SUMS
+ditto --norsrc -x -k Routa-Mac.zip "$stage"
+codesign --verify --strict "$stage/Routa.app"
+cd "$stage/Routa.app/Contents"
 actual=$(plutil -extract CFBundleShortVersionString raw Info.plist)
 [[ "$actual" == "$version" ]] || { echo "Mac 版本不符 $actual / $version"; exit 1; }
 cd Resources

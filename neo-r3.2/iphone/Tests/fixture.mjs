@@ -9,7 +9,7 @@ const root='http://127.0.0.1:28742'
 assert.equal(cfg.origin,'http://127.0.0.1:28750')
 const hubServer=hub(cfg)
 hubServer.listen(28750,'127.0.0.1')
-const post=async(path,b)=>await (await fetch(root+'/'+path,{method:'POST',headers:{Origin:root,'X-Neo':'1'},body:JSON.stringify(b)})).json()
+const post=async(path,b)=>await (await fetch(root+'/'+path,{method:'POST',headers:{Origin:root,'X-Routa':'1'},body:JSON.stringify(b)})).json()
 const manage=b=>post('gateway/manage',b)
 try{
  const s=await post('state',{})
@@ -23,7 +23,7 @@ try{
  assert.equal(view.remote.connect,'online')
  const created=await manage({op:'create',revision:view.revision,name:'Swift',remote:true,phoneAllow:['files'],allow:['mac.launch','phone.open']})
  const invite=await manage({op:'invite',id:created.clients.at(-1).id})
- const registration=await fetch(cfg.origin+'/register',{method:'POST',headers:{Origin:cfg.origin,'X-Neo-Remote':'1'},body:JSON.stringify({invite:invite.url.split('#')[1],user:'testmac',password:'neo-local-test-password'})})
+ const registration=await fetch(cfg.origin+'/register',{method:'POST',headers:{Origin:cfg.origin,'X-Routa-Remote':'1'},body:JSON.stringify({invite:invite.url.split('#')[1],user:'testmac',password:'neo-local-test-password'})})
  assert((await registration.json()).ok)
  if(process.env.NEO_SIM_PREVIEW==='1'){
   const {runPreview}=await import('../iPhone/Tests/preview.mjs')

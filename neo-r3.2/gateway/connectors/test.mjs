@@ -44,5 +44,5 @@ try{
  assert.equal((await manage({op:'draftList',id:account.id})).drafts[0].target,'Gmail')
  await manage({op:'update',id:account.id,allow:[]})
  assert.equal((await ai.invoke(app,'create','禁止')).status,'scope_denied')
- console.log('Connector lab passed: simulated lamp across principals, revoke, remove, concurrent access, real isolated Neo draft store and underlying permission checks')
+ console.log('Connector lab passed: simulated lamp across principals, revoke, remove, concurrent access, real isolated Routa draft store and underlying permission checks')
 }finally{rmSync(dir,{recursive:true,force:true})}

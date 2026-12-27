@@ -1,4 +1,4 @@
-# Neo 0.18 使用与验证
+# Routa 0.18 使用与验证
 
 ## 0.17 · 启动回执与扫码登录
 
@@ -8,33 +8,33 @@
 
 运行 npm run test:connect 验证手机网页、扫码登录和断线恢复，npm run test:gateway 与 npm run test:agent-kit 验证 AI 调用。
 
-## 0.16 · Neo Connect
+## 0.16 · Routa Connect
 
-[自建连接服务和手机验证](CONNECT.md)。启用后优先使用 Neo Connect。未配置时保留原有本机入口与可选的 Tailscale。
+[自建连接服务和手机验证](CONNECT.md)。启用后优先使用 Routa Connect。未配置时保留原有本机入口与可选的 Tailscale。
 
 ## 0.12 · 跨网络入口
 
 在 [Mac 网关](http://127.0.0.1:18742/gateway) 点「邀请账号」，填写备注，选择动作。邀请码 10 分钟有效，使用一次后作废。未设置私网时可点「在本机注册」预览。用户名和密码由受邀者设置，密码至少 12 个字符。注册、登录及任务调用走独立的账号页面，手机无法通过这个入口管理客户端。临时登录最多 24 小时。使用 Ettune 时可选择[在私人设备保持登录](ETTUNE-LOGIN.md)。旧的局域网配对和微信入口不依赖该账号。
 
-跨网络直连需要 Mac 和手机登录同一个 [Tailscale 私有网络](https://tailscale.com/download)，Mac 保持运行，Neo 需连接家庭 Wi-Fi。Mac 运行项目中的 Neo-Remote.command，按 Tailscale 提示完成 HTTPS 和 Serve 设置。脚本只在 8443 端口未被占用时配置私网代理，把账号入口 127.0.0.1:18749 提供给私网，不使用 Funnel。设置后在 Gateway 重新生成邀请并用手机扫码。已注册用户可直接打开「账号入口」的私网地址登录。关闭手机 Wi-Fi、保持 Tailscale 在线，测试「启动 Mac 应用 → 计算器」。控制台显示「已配置」仅说明有配置文件，实际可用性要从外部网络核对。
+跨网络直连需要 Mac 和手机登录同一个 [Tailscale 私有网络](https://tailscale.com/download)，Mac 保持运行，Routa 需连接家庭 Wi-Fi。Mac 运行项目中的 Routa-Remote.command，按 Tailscale 提示完成 HTTPS 和 Serve 设置。脚本只在 8443 端口未被占用时配置私网代理，把账号入口 127.0.0.1:18749 提供给私网，不使用 Funnel。设置后在 Gateway 重新生成邀请并用手机扫码。已注册用户可直接打开「账号入口」的私网地址登录。关闭手机 Wi-Fi、保持 Tailscale 在线，测试「启动 Mac 应用 → 计算器」。控制台显示「已配置」仅说明有配置文件，实际可用性要从外部网络核对。
 
-本机使用独立的 neo-gateway 用户态节点，不接管 Mac 路由或 DNS。Mac 注销或重启后，双击 Neo-Remote.command 重新启动节点。首次连接在浏览器完成登录，如需启用 Serve 与 HTTPS，请注意证书透明度日志会公开节点域名。手机安装 Tailscale 并登录同一私网。若其他 VPN 影响连接，可先切换到 Tailscale 测试。
+本机使用独立的 neo-gateway 用户态节点，不接管 Mac 路由或 DNS。Mac 注销或重启后，双击 Routa-Remote.command 重新启动节点。首次连接在浏览器完成登录，如需启用 Serve 与 HTTPS，请注意证书透明度日志会公开节点域名。手机安装 Tailscale 并登录同一私网。若其他 VPN 影响连接，可先切换到 Tailscale 测试。
 
-运行 `./Neo-Remote.command --status` 查看连接和代理状态。neo 表示匹配账号入口，free 表示未设置，conflict 表示端口或公网配置冲突。`--wait` 最多等待正在进行的登录 10 分钟。运行 `node tailnet-test.mjs` 可离线检查配置判断。
+运行 `./Routa-Remote.command --status` 查看连接和代理状态。neo 表示匹配账号入口，free 表示未设置，conflict 表示端口或公网配置冲突。`--wait` 最多等待正在进行的登录 10 分钟。运行 `node tailnet-test.mjs` 可离线检查配置判断。
 
-停止时运行 ./Neo-Remote.command --off。不要转发管理员端口 18742 或快捷指令端口 8080。若跨网络服务未启用，微信机器人仍可作为单独的远程入口。它与账号网页相互独立，使用原有绑定和操作权限。
+停止时运行 ./Routa-Remote.command --off。不要转发管理员端口 18742 或快捷指令端口 8080。若跨网络服务未启用，微信机器人仍可作为单独的远程入口。它与账号网页相互独立，使用原有绑定和操作权限。
 
 ## 0.13 · 应用与数据传递
 
 在 Mac、已配对手机或绑定的微信单聊中尝试「打开下载文件夹」「在地图搜上海站」「在淘宝搜露营灯」「打开 Shopify」「当前网页保存为文稿」。访达仅支持下载、桌面、文稿、图片、影片、音乐这六个目录，不向调用方返回目录内容。Apple 地图使用系统打开请求，不能确认匹配的地点。购物、内容和办公服务通过网页或手机链接打开，可能需要登录或手动验证。不会代购、下单或发消息。
 
-网页转文稿读取 Neo 独立 Chrome 当前页的正文摘录，在 Mac 的 Neo 文稿目录新建 TXT 并回读核对。摘要以外的网页内容不会自动交给 AI。操作和文稿可能出现在配对双方的共享对话。请勿处理敏感信息。多人共用同一台 Mac 和同一个浏览器会话，只给可信人员开放所需权限。
+网页转文稿读取 Routa 独立 Chrome 当前页的正文摘录，在 Mac 的 Routa 文稿目录新建 TXT 并回读核对。摘要以外的网页内容不会自动交给 AI。操作和文稿可能出现在配对双方的共享对话。请勿处理敏感信息。多人共用同一台 Mac 和同一个浏览器会话，只给可信人员开放所需权限。
 
 ## 0.14 · 账号和订阅测试
 
 Gateway 管理页显示账号权限以及本月用量。计数只适用于新的远程账号入口。成功受理一次记一次，手机链接待点按也算一次，失败和拒绝不计。UTC 自然月重置。Free 每月 30 次，Pro 每月 1000 次，均为测试额度。暂停阻止新操作；撤销会使该账号失去登录资格，不能撤回已执行动作。账号凭据摘要和用量保存在本机的 remote-users.json 中，不是托管式跨设备账号系统。
 
-只支持 Stripe 测试模式。默认未配置时不会发起支付。需要测试时，把含 key 和 price 两个字段的 JSON 对象存放在 ~/Library/Application Support/Neo/stripe-test.json，文件权限设为 600。key 为 Stripe 测试密钥，price 为对应的测试订阅价格 ID，金额和周期由 Stripe 测试商品决定。不要将密钥发到聊天。账号页可发起测试结账、同步订阅、到期取消。只有服务端向 Stripe 校验匹配的测试订阅和有效期后才开放 Pro。续费需手动同步；没有生产收款、发票、退款或 Webhook。撤销本地账号前先取消对应测试订阅。
+只支持 Stripe 测试模式。默认未配置时不会发起支付。需要测试时，把含 key 和 price 两个字段的 JSON 对象存放在 ~/Library/Application Support/Routa/stripe-test.json，文件权限设为 600。key 为 Stripe 测试密钥，price 为对应的测试订阅价格 ID，金额和周期由 Stripe 测试商品决定。不要将密钥发到聊天。账号页可发起测试结账、同步订阅、到期取消。只有服务端向 Stripe 校验匹配的测试订阅和有效期后才开放 Pro。续费需手动同步；没有生产收款、发票、退款或 Webhook。撤销本地账号前先取消对应测试订阅。
 
 ## 回归测试
 

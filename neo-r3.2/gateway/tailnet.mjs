@@ -43,7 +43,7 @@ async function main([bin,socket,mode='',...extra]){
  const args=socket?['--socket='+socket]:[]
  const run=(...cmd)=>execFileSync(bin,[...args,...cmd],{stdio:['ignore','pipe','pipe'],timeout:8000,encoding:'utf8'})
  const status=()=>JSON.parse(run('status','--json'))
- const dir=join(homedir(),'Library/Application Support/Neo')
+ const dir=join(homedir(),'Library/Application Support/Routa')
  const file=join(dir,'tailnet-host')
  let s=status()
  if(mode==='--wait'){
@@ -65,16 +65,16 @@ async function main([bin,socket,mode='',...extra]){
  }
  if(current==='conflict'||(saved&&saved!==domain))throw Error('已有其他地址、服务或公网配置，未修改。请检查 8443 端口。')
  if(mode==='--off'){
-  if(saved!==domain)throw Error('没有匹配的 Neo 私网配置。')
+  if(saved!==domain)throw Error('没有匹配的 Routa 私网配置。')
   if(current==='neo')run('serve','--https=8443','off')
   if(state()!=='free')throw Error('未能确认服务关闭。')
   rmSync(file)
-  console.log('已关闭 Neo 私网入口。')
+  console.log('已关闭 Routa 私网入口。')
   return
  }
  const request=path=>fetch(target+path,{signal:AbortSignal.timeout(3000),redirect:'manual'})
  const page=await request('/')
- if(!page.ok||!(await page.text()).includes('Neo · 远程')||(await request('/gateway')).status!==403)throw Error('账号入口检查失败，请先启动 Neo。')
+ if(!page.ok||!(await page.text()).includes('Routa · 远程')||(await request('/gateway')).status!==403)throw Error('账号入口检查失败，请先启动 Routa。')
  if(current==='free')await enable(bin,args)
  if(state()!=='neo'||domainOf(status())!==domain)throw Error('无法确认私网代理，未保存地址。')
  mkdirSync(dir,{recursive:true})
@@ -84,6 +84,6 @@ async function main([bin,socket,mode='',...extra]){
  console.log('已设置私网代理，请在 Gateway 重新生成邀请，用已连接同一私网的手机扫码验证。')
 }
 if(import.meta.url===pathToFileURL(process.argv[1]).href)main(process.argv.slice(2)).catch(e=>{
- console.error(e.code||e.cmd||e.cause?'请检查 Tailscale 节点与 Neo 账号服务是否运行。':e.message)
+ console.error(e.code||e.cmd||e.cause?'请检查 Tailscale 节点与 Routa 账号服务是否运行。':e.message)
  process.exitCode=1
 })

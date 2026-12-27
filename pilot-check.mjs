@@ -24,7 +24,7 @@ for(const script of ['test',...commands]){
 }
 
 const failed=results.find(result=>result.code!==0)
-console.log('\nNeo pilot check · Neo 私测自检')
+console.log('\nRouta pilot check · Routa 私测自检')
 console.log(`Trial config: ${hasTrial?'reused existing .neo-trial/mcp.json':'created .neo-trial/mcp.json'}`)
 for(const result of results)console.log(`${result.code===0?'PASS':'FAIL'} · npm run ${result.script}`)
 if(failed){

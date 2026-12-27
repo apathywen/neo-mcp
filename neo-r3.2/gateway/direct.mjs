@@ -1,9 +1,9 @@
 export async function dispatch(request,reply,{text,app,device,permission,kind},s){
  s??=await request('state')
  if(!s.ai.enabled||s.ai.busy)return reply({status:s.ai.busy?'busy':'disabled'},true)
- if(device==='phone'&&(!s.device||!s.online))return reply({status:'offline',message:'请在已配对手机上打开 Neo 网页。'},true)
+ if(device==='phone'&&(!s.device||!s.online))return reply({status:'offline',message:'请在已配对手机上打开 Routa 网页。'},true)
  if(kind==='research'&&!s.rights.textDoc)return reply({status:'permission_required',permission:'textDoc'},true)
- if(permission&&!s.rights[permission])return reply({status:'permission_required',permission,message:s.labels[permission]?'在 Mac 的 Neo 右上角打开设备 → 管理长期授权，按需开启「'+s.labels[permission]+'」。':'请更新 Neo'},true)
+ if(permission&&!s.rights[permission])return reply({status:'permission_required',permission,message:s.labels[permission]?'在 Mac 的 Routa 右上角打开设备 → 管理长期授权，按需开启「'+s.labels[permission]+'」。':'请更新 Routa'},true)
  const route={agent:'direct',device,app}
  let result
  try{result=await request('ai/ask',{session:s.version,paired:!!s.device,route,text})}

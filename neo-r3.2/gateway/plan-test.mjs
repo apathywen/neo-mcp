@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 const browser=await chromium.launch({channel:'chrome'})
 try{
  const d=await browser.newPage(),a=await browser.newPage({viewport:{width:390,height:844},userAgent:'iPhone',isMobile:true})
- const state=async()=>await(await fetch('http://127.0.0.1:18742/state',{method:'POST',headers:{'X-Neo':'1'},body:'{}'})).json()
+ const state=async()=>await(await fetch('http://127.0.0.1:18742/state',{method:'POST',headers:{'X-Routa':'1'},body:'{}'})).json()
  const s=await state()
  await d.goto('http://127.0.0.1:18742')
  await a.goto('http://'+s.lan)
@@ -33,7 +33,7 @@ try{
   await a.click('#planRun')
   await d.getByText(/预览 · 晨曦 — 小巧便携/).waitFor()
   assert((await state()).ai.history.at(-1).steps.every(x=>x.status==='done'))
-  const res=await fetch('http://127.0.0.1:18742/ai/plan',{method:'POST',headers:{'X-Neo':'1'},body:JSON.stringify({session:(await state()).version,paired:true,id:entry.planId,confirm:true})})
+  const res=await fetch('http://127.0.0.1:18742/ai/plan',{method:'POST',headers:{'X-Routa':'1'},body:JSON.stringify({session:(await state()).version,paired:true,id:entry.planId,confirm:true})})
   assert.equal(res.status,409)
   console.log('Live Codex planning → phone confirmation → Mac execution, replay rejected')
  }

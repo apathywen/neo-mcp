@@ -96,7 +96,7 @@ export function protocol({directory,templates=defaults,clock=Date.now,queueKey,g
  }
  clean()
  const cleanup=setInterval(()=>{
-  try{clean()}catch{console.warn('Neo recipe receipt cleanup failed')}
+  try{clean()}catch{console.warn('Routa recipe receipt cleanup failed')}
  },600000)
  cleanup.unref()
  function reload(){
@@ -347,7 +347,7 @@ export function protocol({directory,templates=defaults,clock=Date.now,queueKey,g
    const tick=async()=>{
     if(active||closed)return
     active=true
-    try{await drain()}catch{console.warn('Neo draft queue unavailable')}
+    try{await drain()}catch{console.warn('Routa draft queue unavailable')}
     finally{active=false}
    }
    const worker=setInterval(tick,interval)

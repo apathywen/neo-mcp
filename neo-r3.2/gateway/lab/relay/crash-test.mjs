@@ -39,7 +39,7 @@ async function scenario(mode){
   return ready
  }
  async function post(op,body){
-  const res=await fetch(origin+'/'+op,{method:'POST',headers:{Origin:origin,'X-Neo-Remote':'1',Cookie:cookie},body:JSON.stringify(body),signal:AbortSignal.timeout(5000)})
+  const res=await fetch(origin+'/'+op,{method:'POST',headers:{Origin:origin,'X-Routa-Remote':'1',Cookie:cookie},body:JSON.stringify(body),signal:AbortSignal.timeout(5000)})
   if(res.headers.has('set-cookie'))cookie=res.headers.get('set-cookie').split(';')[0]
   return res.json()
  }

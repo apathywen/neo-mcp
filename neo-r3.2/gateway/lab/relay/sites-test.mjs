@@ -9,7 +9,7 @@ const north=fixture('north'),south=fixture('south')
 function send(site,path,body={},extra={},get=false){
  return new Promise((resolve,reject)=>{
   const req=http.request({host:'127.0.0.1',port,path,method:get?'GET':'POST',agent:false,
-   headers:{Host:new URL(site.origin).host,Origin:site.origin,'X-Neo-Remote':'1','Content-Type':'application/json',...extra}},res=>{
+   headers:{Host:new URL(site.origin).host,Origin:site.origin,'X-Routa-Remote':'1','Content-Type':'application/json',...extra}},res=>{
    const parts=[]
    res.on('data',data=>parts.push(data))
    res.on('end',()=>{try{resolve({code:res.statusCode,data:JSON.parse(Buffer.concat(parts))})}catch(e){reject(e)}})

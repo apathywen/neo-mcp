@@ -77,7 +77,7 @@ try{
   if(run.stderr)console.log(run.stderr.trimEnd())
  }
  const passed=rows.filter(row=>row.ok).length
- const body=['# Neo 本地实验包兼容性报告','',new Date().toISOString()+' · '+process.platform+' '+release()+' · '+process.arch+' · Node '+process.version,'',
+ const body=['# Routa 本地实验包兼容性报告','',new Date().toISOString()+' · '+process.platform+' '+release()+' · '+process.arch+' · Node '+process.version,'',
   '本地测试组通过 '+passed+' / '+rows.length+'。详细输出见 tests.log。','',
   '| 范围 | 固定测试 | 结果 |','|---|---|---|',...rows.map(r=>'| '+r.area+' | '+r.test+' | '+r.label+' |'),'',
   '双稿场景明细见 ai-simulation.json。两组脚本调用同一套 MCP 工具，覆盖两组各 10 个正常及 10 个异常场景。进程中止使用独立临时工作进程，任务排队过期使用协议层时钟。未测自然语言自主选工具，人工提示次数留空。','',

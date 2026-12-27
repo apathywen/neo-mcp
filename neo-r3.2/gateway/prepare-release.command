@@ -16,7 +16,7 @@ log="$NEO_ARTIFACT_DIR/tests.log"
 } >"$log" 2>&1
 verify="$PWD/verify-release.command"
 cd "$NEO_ARTIFACT_DIR"
-shasum -a 256 Neo-Mac.zip > SHA256SUMS
+shasum -a 256 Routa-Mac.zip > SHA256SUMS
 shasum -a 256 -c SHA256SUMS
 "$verify" "$NEO_ARTIFACT_DIR"
 echo "$NEO_ARTIFACT_DIR"

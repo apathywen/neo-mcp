@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Neo · 远程</title>
+<title>Routa · 远程</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;width:min(500px,92%);padding:5vh 0;background:#f3f7f5;color:#1a3029;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
 header,.row{display:flex;align-items:center;justify-content:space-between;gap:9px}b{font:700 30px Arial;letter-spacing:-1.5px;color:#08775b}
@@ -131,7 +131,7 @@ body{padding:20px 0 50px}
 #mobileTask a{background:#08775b;color:white;text-decoration:none}#mobileTask button{background:white}
 </style>
 <header><b>neo</b><small id="network"></small></header>
-<section hidden id="scan"><h1>登录 Neo</h1><p>仅在你刚刚从自己的 Mac 扫码时继续。已记住的设备会保持登录。登录会恢复该账号未撤销且仍有效的 AI 授权。</p><label><input type="checkbox" id="rememberScan"> 在这台私人设备上保持登录</label><button id="acceptScan">确认登录</button><button id="usePassword" class="alt">改用密码</button></section>
+<section hidden id="scan"><h1>登录 Routa</h1><p>仅在你刚刚从自己的 Mac 扫码时继续。已记住的设备会保持登录。登录会恢复该账号未撤销且仍有效的 AI 授权。</p><label><input type="checkbox" id="rememberScan"> 在这台私人设备上保持登录</label><button id="acceptScan">确认登录</button><button id="usePassword" class="alt">改用密码</button></section>
 <form hidden id="auth"  method="post" autocomplete="on">
 <h1 id="title">账号登录</h1><p id="intro"></p>
 <label>用户名<input required name="username" id="user" spellcheck="false" autocorrect="off" maxlength="32" minlength="2" autocomplete="username" autocapitalize="off" placeholder="2 至 32 个字母、数字或汉字"></label>
@@ -140,7 +140,7 @@ body{padding:20px 0 50px}
 <small>仅限个人设备。最多记住 8 台，连续一年未使用需重新登录。登录会恢复该账号仍有效的 AI 授权。</small></div>
 <button id="login">登录</button></form>
 <section id="approval" hidden>
-<h1>允许 AI 连接 Neo？</h1>
+<h1>允许 AI 连接 Routa？</h1>
 <small id="callback"></small><p id="owner"></p>
 <p>只确认你刚才发起的连接。默认只读，可查询本账号的应用、设备状态和可用操作。勾选后 AI 可在授权范围内执行，无需逐次确认。全选可能包括读取网页和选择微信会话，后者可能标记已读。</p>
 <div id="scopeBar" role="group" aria-label="批量选择操作">
@@ -212,7 +212,7 @@ body{padding:20px 0 50px}
 </details>
 <details id="advanced"><summary>手动操作 · 应用与浏览器</summary>
 <div id="shortcuts" hidden><div class="row"><h2>一键启动</h2><button id="inspect" type="button" class="link">查运行状态</button><button id="expandApps" type="button" class="link">展开</button></div><small id="appStatus"></small><div id="apps"></div></div>
-<div id="browserBox" hidden><h2>控制 Mac 浏览器</h2><div id="browserKeys"></div><small>仅控制 Neo 的独立 Chrome 窗口。请先在「更多操作」打开网站或搜索。每步成功计 1 次。</small></div>
+<div id="browserBox" hidden><h2>控制 Mac 浏览器</h2><div id="browserKeys"></div><small>仅控制 Routa 的独立 Chrome 窗口。请先在「更多操作」打开网站或搜索。每步成功计 1 次。</small></div>
 <div id="manual"><h2>更多操作</h2>
 <label>操作<select id="action"></select></label><label>目标<select id="target"></select></label>
 <div id="field"><textarea rows="3" maxlength="1500" id="value" aria-label="操作内容"></textarea></div>
@@ -235,7 +235,7 @@ body{padding:20px 0 50px}
 <details><summary>连接 ChatGPT 或 Muse</summary>
 <p>ChatGPT 网页版打开插件目录，点「＋」添加自定义 MCP 服务器，选择 OAuth。</p>
 <small id="endpoint"></small><button class="alt" id="copyEndpoint">复制 MCP 地址</button>
-<p>Muse 可尝试自定义连接器。若不支持 OAuth，请勿提供 Neo 密码或令牌。</p>
+<p>Muse 可尝试自定义连接器。若不支持 OAuth，请勿提供 Routa 密码或令牌。</p>
 <button class="alt" id="copyMuse">复制 Muse 接入说明</button>
 <div class="row"><a href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">打开 ChatGPT</a><a href="https://applink.muse.ai/" target="_blank" rel="noopener noreferrer">打开 Muse</a></div>
 </details></section>
@@ -258,12 +258,12 @@ if(ettune)$('logout').textContent='退出 Ettune'
 const syncReturn=location.search==='?sync=1'
 history.replaceState(null,'','/')
 const names={'draft.create':'写入 Mac 草稿箱（不发送）','social.search':'Mac 搜索抖音或 X（仅打开链接）','mac.browser':'浏览器控制','mac.launch':'启动 Mac 应用','mac.search':'站内搜索','mac.open':'打开网页','mac.read':'读取网页摘录','mac.note':'新建文稿','mac.folder':'打开文件夹','mac.maps':'在地图搜索','mac.clip':'网页摘录转文稿','wechat.select':'选择微信会话（可能标记已读）','phone.open':'手机链接','phone.search':'手机搜索链接','muse.draft':'准备 Muse 草稿'}
-const messages={receiver_conflict:'请在正在接收的标签页登记，或刷新核对设备。',receiver_name:'名称限 1 至 24 字，以文字或数字开头，可含空格、点、下划线和短横线。',receiver_duplicate:'这个设备名已被使用，请换一个名称。',phone_received:'手机已收到，等待点按',link_tapped:'已点链接，等待本人确认',user_reported_opened:'本人确认已打开',user_reported_failed:'本人反馈未打开',user_declined:'手机已拒绝',phone_cancelled:'手机任务已取消',phone_expired:'已过期，未确认结果',draft_saved:'已存入 Neo 的 Mac 草稿箱，未发送或发布。',draft_limit:'草稿箱已满，请在 Mac 清理旧草稿。',browser_requested:'已请求 Mac 默认浏览器打开搜索页，未核实结果。',history_end:'已经到浏览历史的尽头。',load_failed:'网页加载失败，请检查 Mac 网络或改用其他网站。',accessibility_required:'请在 Mac 系统设置的「隐私与安全性 → 辅助功能」中允许 Neo。',timeout:'等待超时，请在 Mac 核对结果后再操作。',already_processed:'此请求已处理，未重复执行。',verification:'网站要求验证，请在 Mac 的 Neo 浏览器完成。',links:'已列出网页链接',read:'已读取当前网页',oauth_expired:'授权请求已失效，请从 AI 客户端重新连接。',expired_qr:'登录码已失效，请在 Mac 重新生成或改用密码。',mac_offline:'Mac 暂未连接，请检查 Neo 是否运行。',uncertain:'未收到执行结果，请先核对 Mac，避免重复操作。',login:'请重新登录',format:'请检查用户名格式和密码长度。',invalid_registration:'邀请无效、过期或用户名已被使用。',login_failed:'登录失败，请核对凭据和授权。',rate_limit:'尝试过于频繁，请稍后再试。',gateway_paused:'网关已暂停。',busy:'设备正忙。',disabled:'请在 Mac 开启 AI 连接。',offline:'请在已配对手机上打开 Neo。',permission_required:'请先在 Mac 的设备菜单授权。',scope_denied:'账号无此权限。',quota:'本月额度已用完。',invalid_input:'请检查输入内容。',checkout:'跳转中',billing_error:'无法验证订阅，请检查测试配置。',pending:'尚未完成测试结账。',sync_required:'请先同步订阅。',no_subscription:'尚未开通订阅。',saved:'已保存并核对文稿。',loaded:'已加载网页。',selected:'已选中微信会话，没有发送消息。',folder_requested:'已请求 Mac 打开文件夹。',maps_requested:'已请求 Mac 地图搜索。',launch_requested:'已请求 Mac 启动应用。',preview_queued:'等待手机自动预览',preview_loading:'手机正在加载',preview_loaded:'手机报告网页已加载',preview_failed:'手机报告网页加载失败',manual_tap_required:'请在已配对手机的 Neo 对话里点按链接。',no_page:'请先打开网页。',unconfirmed:'结果未确认，请在 Mac 检查，避免重复执行。'}
+const messages={receiver_conflict:'请在正在接收的标签页登记，或刷新核对设备。',receiver_name:'名称限 1 至 24 字，以文字或数字开头，可含空格、点、下划线和短横线。',receiver_duplicate:'这个设备名已被使用，请换一个名称。',phone_received:'手机已收到，等待点按',link_tapped:'已点链接，等待本人确认',user_reported_opened:'本人确认已打开',user_reported_failed:'本人反馈未打开',user_declined:'手机已拒绝',phone_cancelled:'手机任务已取消',phone_expired:'已过期，未确认结果',draft_saved:'已存入 Routa 的 Mac 草稿箱，未发送或发布。',draft_limit:'草稿箱已满，请在 Mac 清理旧草稿。',browser_requested:'已请求 Mac 默认浏览器打开搜索页，未核实结果。',history_end:'已经到浏览历史的尽头。',load_failed:'网页加载失败，请检查 Mac 网络或改用其他网站。',accessibility_required:'请在 Mac 系统设置的「隐私与安全性 → 辅助功能」中允许 Routa。',timeout:'等待超时，请在 Mac 核对结果后再操作。',already_processed:'此请求已处理，未重复执行。',verification:'网站要求验证，请在 Mac 的 Routa 浏览器完成。',links:'已列出网页链接',read:'已读取当前网页',oauth_expired:'授权请求已失效，请从 AI 客户端重新连接。',expired_qr:'登录码已失效，请在 Mac 重新生成或改用密码。',mac_offline:'Mac 暂未连接，请检查 Routa 是否运行。',uncertain:'未收到执行结果，请先核对 Mac，避免重复操作。',login:'请重新登录',format:'请检查用户名格式和密码长度。',invalid_registration:'邀请无效、过期或用户名已被使用。',login_failed:'登录失败，请核对凭据和授权。',rate_limit:'尝试过于频繁，请稍后再试。',gateway_paused:'网关已暂停。',busy:'设备正忙。',disabled:'请在 Mac 开启 AI 连接。',offline:'请在已配对手机上打开 Routa。',permission_required:'请先在 Mac 的设备菜单授权。',scope_denied:'账号无此权限。',quota:'本月额度已用完。',invalid_input:'请检查输入内容。',checkout:'跳转中',billing_error:'无法验证订阅，请检查测试配置。',pending:'尚未完成测试结账。',sync_required:'请先同步订阅。',no_subscription:'尚未开通订阅。',saved:'已保存并核对文稿。',loaded:'已加载网页。',selected:'已选中微信会话，没有发送消息。',folder_requested:'已请求 Mac 打开文件夹。',maps_requested:'已请求 Mac 地图搜索。',launch_requested:'已请求 Mac 启动应用。',preview_queued:'等待手机自动预览',preview_loading:'手机正在加载',preview_loaded:'手机报告网页已加载',preview_failed:'手机报告网页加载失败',manual_tap_required:'请在已配对手机的 Routa 对话里点按链接。',no_page:'请先打开网页。',unconfirmed:'结果未确认，请在 Mac 检查，避免重复执行。'}
 $('network').textContent=location.protocol==='https:'?'远程 · HTTPS':'本机预览'
 const show=(message,bad=false)=>{$('message').textContent=message;$('message').className=bad?'error':''}
 const personalNames={volume:'音量',windows:'窗口',files:'文件',clipboard:'剪贴板',screen:'截图'}
 const buttons={volume:{status:'查音量',set:'应用音量',mute:'静音',unmute:'取消静音'},windows:{show:'前置',hide:'隐藏',left:'靠左',right:'靠右',fill:'铺满'},files:{upload:'上传',list:'查文件',reveal:'Mac 打开目录',download:'下载',rename:'改名'},clipboard:{read:'读取 Mac',copy:'复制到手机',write:'写入 Mac'},screen:{screen:'截取一次主屏'}}
-Object.assign(messages,{screen_permission:'请在 Mac 系统设置 → 隐私与安全性 → 屏幕与系统录音，允许 Neo 后重试。',screen_failed:'截图失败，请检查录屏权限及系统版本。',empty_clip:'Mac 没有可读文本',protected_clip:'已跳过受保护的剪贴板',clip_failed:'写入失败',too_large:'内容过大',file_name:'请检查文件名和格式，改名须保留原扩展名',file_exists:'已有同名文件，请改名',folder_full:'交换目录已满 100 项',file_changed:'文件已变化，请重新查询',unsafe_file:'文件超限或为链接，不能读取',not_running:'请先启动应用',no_window:'请先打开普通窗口',window_failed:'应用未接受窗口操作，请退出全屏后重试',volume_failed:'当前音频设备可能不支持调节',native_missing:'需更新 Mac 版 Neo',native_failed:'Mac 未返回结果，请核对权限和执行状态',invalid_input:'请检查输入内容和大小',control_failed:'操作失败，请检查 Mac 权限',listed:'已查询目录',uploaded:'已上传',downloaded:'已收到文件，请在浏览器确认保存',renamed:'已改名',captured:'已收到主屏截图',clip_read:'已读取文本',clip_written:'已写入 Mac',volume_state:'已返回音量',layout_requested:'已提交窗口布局',hide_requested:'已请求隐藏',show_requested:'已请求前置'})
+Object.assign(messages,{screen_permission:'请在 Mac 系统设置 → 隐私与安全性 → 屏幕与系统录音，允许 Routa 后重试。',screen_failed:'截图失败，请检查录屏权限及系统版本。',empty_clip:'Mac 没有可读文本',protected_clip:'已跳过受保护的剪贴板',clip_failed:'写入失败',too_large:'内容过大',file_name:'请检查文件名和格式，改名须保留原扩展名',file_exists:'已有同名文件，请改名',folder_full:'交换目录已满 100 项',file_changed:'文件已变化，请重新查询',unsafe_file:'文件超限或为链接，不能读取',not_running:'请先启动应用',no_window:'请先打开普通窗口',window_failed:'应用未接受窗口操作，请退出全屏后重试',volume_failed:'当前音频设备可能不支持调节',native_missing:'需更新 Mac 版 Routa',native_failed:'Mac 未返回结果，请核对权限和执行状态',invalid_input:'请检查输入内容和大小',control_failed:'操作失败，请检查 Mac 权限',listed:'已查询目录',uploaded:'已上传',downloaded:'已收到文件，请在浏览器确认保存',renamed:'已改名',captured:'已收到主屏截图',clip_read:'已读取文本',clip_written:'已写入 Mac',volume_state:'已返回音量',layout_requested:'已提交窗口布局',hide_requested:'已请求隐藏',show_requested:'已请求前置'})
 Object.assign(messages,{preview_ready:'已收到 Mac 预览',preview_failed:'暂不能预览此格式或文件已加密，可尝试下载。'})
 let readingFolder=null
 let readerSize=18,readerEpoch=0,readerSource=''
@@ -601,7 +601,7 @@ Object.assign(messages,{layout_verified:'已核对窗口的位置和大小',layo
 async function checkReceipt(id){
  // Only query status. Do not replay the original command or retrieve private content.
  try{
-  const res=await fetch('/state',{method:'POST',headers:{'X-Neo-Remote':'1','Content-Type':'application/json'},body:JSON.stringify({watch:id}),signal:AbortSignal.timeout(6000)})
+  const res=await fetch('/state',{method:'POST',headers:{'X-Routa-Remote':'1','Content-Type':'application/json'},body:JSON.stringify({watch:id}),signal:AbortSignal.timeout(6000)})
   const {task}=await res.json()
   if(task?.id!==id)return messages.uncertain
   if(task.phase==='pending')return 'Mac 仍在处理，请稍后查看设备动态，不要重复操作。'
@@ -616,7 +616,7 @@ async function post(path,body={}){
  const job=['invoke','control'].includes(path)&&body.requestId
  let data
  try{
-  const r=await fetch('/'+path,{method:'POST',headers:{'X-Neo-Remote':'1','Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(32000)})
+  const r=await fetch('/'+path,{method:'POST',headers:{'X-Routa-Remote':'1','Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(32000)})
   data=await r.json()
  }catch{throw Error(job?await checkReceipt(job):'连接中断，请检查网络。')}
  if(job&&['already_processed','uncertain'].includes(data.status))throw Error(await checkReceipt(job))
@@ -653,7 +653,7 @@ async function copyText(value,button){
  setTimeout(()=>button.textContent=old,2000)
 }
 $('copyEndpoint').onclick=()=>copyText(endpoint,$('copyEndpoint'))
-$('copyMuse').onclick=()=>copyText('请尝试创建 Neo 自定义连接器。MCP Streamable HTTP 地址为 '+endpoint+'，通过浏览器 OAuth 2.1 和 PKCE S256 连接。仅调用 neo_discover 查看状态，不执行动作。如果不支持此协议，请说明需要的接口和官方回调地址，不要索取密码或令牌。',$('copyMuse'))
+$('copyMuse').onclick=()=>copyText('请尝试创建 Routa 自定义连接器。MCP Streamable HTTP 地址为 '+endpoint+'，通过浏览器 OAuth 2.1 和 PKCE S256 连接。仅调用 neo_discover 查看状态，不执行动作。如果不支持此协议，请说明需要的接口和官方回调地址，不要索取密码或令牌。',$('copyMuse'))
 function card(item){
  if(item?.id===currentCard?.id)return
  currentCard=item;clearTimeout(cardTimer)
@@ -753,7 +753,7 @@ function displayMobile(s){
  hideMobile();mobileKey=key
  const box=$('mobileTask'),title=document.createElement('strong'),note=document.createElement('small')
  title.textContent=t.source+' → '+t.target+' · '+t.id.slice(0,6)
- note.textContent=({queued:'正在确认送达…',seen:'点按后可能打开应用或网页。请返回 Neo 确认结果。',tapped:'已点链接。请按实际打开情况反馈。',opened:'你已确认打开。',failed:'你已反馈未打开。',declined:'已拒绝。',cancelled:'发送方已撤回。',expired:'任务已过期，未确认结果。'})[t.status]
+ note.textContent=({queued:'正在确认送达…',seen:'点按后可能打开应用或网页。请返回 Routa 确认结果。',tapped:'已点链接。请按实际打开情况反馈。',opened:'你已确认打开。',failed:'你已反馈未打开。',declined:'已拒绝。',cancelled:'发送方已撤回。',expired:'任务已过期，未确认结果。'})[t.status]
  box.append(title,note);box.hidden=false
  if(['queued','seen','tapped'].includes(t.status)&&Number.isFinite(t.until)){
   const deadline=document.createElement('small')
@@ -782,7 +782,7 @@ function displayMobile(s){
   a.onclick=e=>{
    if(busy||document.hidden||mobileKey!==key||Date.now()>=t.until||!a.hasAttribute('href')){e.preventDefault();return}
    const body=JSON.stringify({mobile:{tab:mobileTab,action:'tap',id:t.id}})
-   fetch('/state',{method:'POST',keepalive:true,headers:{'X-Neo-Remote':'1','Content-Type':'application/json'},body})
+   fetch('/state',{method:'POST',keepalive:true,headers:{'X-Routa-Remote':'1','Content-Type':'application/json'},body})
     .then(r=>r.json()).then(s=>{if(s.ok&&!document.hidden&&mobileKey===key)displayMobile(s)}).catch(()=>{})
    setTimeout(()=>a.removeAttribute('href'),0)
    note.textContent='正在回报点按，返回后请核对。'
@@ -867,7 +867,7 @@ function login(){
  mask();receipts();$('approval').hidden=true;$('connections').replaceChildren()
  $('desk').hidden=$('subscription').hidden=true;$('auth').hidden=false
  $('value').value='';routes=[];show('');$('apps').replaceChildren();$('reasons').replaceChildren()
- $('title').textContent=invite?'创建远程账号':'登录 Neo'
+ $('title').textContent=invite?'创建远程账号':'登录 Routa'
  $('login').textContent=invite?'接受邀请并注册':'登录'
  $('intro').textContent=invite?'为此 Mac 创建独立账号，请使用独立密码。':'首次登录请在 Mac 的 Gateway 面板生成邀请。'
  if(oauth)$('intro').textContent='登录 Ettune 后确认新连接。已有且未撤销的有效 AI 授权也会恢复。'
@@ -879,7 +879,7 @@ function options(id,items){
  if(items.some(x=>x[0]===old))$(id).value=old
 }
 let allRoutes=[],lastControls='',expanded=false,plan=[],remaining=0,executing=false
-const blockedText={permission_required:'在 Mac 的 Neo 打开「设备与对话 → 管理长期授权」，只开启需要的项目。',offline:'这些是发往手机的动作，需局域网配对并打开手机对话页。远程接收 ChatGPT 和 Muse 请使用下方接收开关。',busy:'Mac 正在执行其他任务，完成后自动恢复。',disabled:'在 Mac 的 Neo 里开启 AI 连接。',unavailable:'请检查 Mac 是否已安装对应应用。'}
+const blockedText={permission_required:'在 Mac 的 Routa 打开「设备与对话 → 管理长期授权」，只开启需要的项目。',offline:'这些是发往手机的动作，需局域网配对并打开手机对话页。远程接收 ChatGPT 和 Muse 请使用下方接收开关。',busy:'Mac 正在执行其他任务，完成后自动恢复。',disabled:'在 Mac 的 Routa 里开启 AI 连接。',unavailable:'请检查 Mac 是否已安装对应应用。'}
 const groupNames={permission_required:'待 Mac 授权',offline:'需要手机配对',busy:'设备忙碌',disabled:'设备操作已关闭',unavailable:'未安装'}
 const priority=['mac.launch','mac.search','mac.open','mac.read','mac.clip','mac.note','wechat.select','mac.folder','mac.maps']
 function available(action,target){return routes.some(r=>r.action===action&&r.targets.some(t=>t.target===target))}
@@ -899,7 +899,7 @@ function targets(){
  $('field').hidden=!item||item.input==='none'
  $('value').placeholder=({text:'输入正文',contact:'完整会话名',query:'输入关键词'})[item?.input]||''
  $('run').disabled=!item||remaining<=0
- $('hint').textContent=remaining<=0?messages.quota:({'draft.create':'只存进 Neo 草稿箱，不进入第三方应用。','social.search':'仅打开默认浏览器，不读取结果。','wechat.select':'可能标记已读，不发送消息。','mac.read':'只读取 Neo 在 Mac 的 Chrome 中打开的网页。','mac.clip':'将 Neo 当前网页摘录保存至文本编辑。','mac.note':'把手机上的内容写入 Mac 文稿。'})[item?.action]||''
+ $('hint').textContent=remaining<=0?messages.quota:({'draft.create':'只存进 Routa 草稿箱，不进入第三方应用。','social.search':'仅打开默认浏览器，不读取结果。','wechat.select':'可能标记已读，不发送消息。','mac.read':'只读取 Routa 在 Mac 的 Chrome 中打开的网页。','mac.clip':'将 Routa 当前网页摘录保存至文本编辑。','mac.note':'把手机上的内容写入 Mac 文稿。'})[item?.action]||''
 }
 let appStates=[]
 $('jumpLog').onclick=()=>$('timeline').scrollIntoView({block:'start',behavior:'smooth'})
@@ -1047,7 +1047,7 @@ function understand(text){
  }
  if(/^(?:截屏|截图|截个图|截一张图|截一下屏|截取主屏|看看(?:电脑|Mac)?屏幕|查看(?:电脑|Mac)?屏幕)$/i.test(short))return local('screen','screen',{},'截取一次 Mac 主屏并传回此页面，画面可能含隐私。')
  if(/^(?:看一下|看看|查看|读取|显示)(?:电脑|Mac)?(?:的)?剪[贴切]板(?:内容)?$/i.test(short))return local('clipboard','read',{},'读取 Mac 剪贴板中的纯文本，内容可能含隐私。')
- if(/^(?:看看|查看|列出|查询)(?:交换目录|交换文件|交换区|交换目录里的文件)$/.test(short))return local('files','list',{},'读取 Neo 交换目录的文件名和大小。')
+ if(/^(?:看看|查看|列出|查询)(?:交换目录|交换文件|交换区|交换目录里的文件)$/.test(short))return local('files','list',{},'读取 Routa 交换目录的文件名和大小。')
  if(/^(?:打开交换目录|打开交换文件夹)$/.test(short))return local('files','reveal')
  if(/^(?:手机互传|互传文件|上传文件|传文件到电脑|写入剪贴板)$/.test(short))return local(short==='写入剪贴板'?'clipboard':'files','panel')
  if((m=short.match(/^(?:打开|启动)\s*(.+?)\s*[，,]?\s*(?:并且|并|然后|再)?(?:把它|将它)?(?:放在|放到|放|移到|靠)(左边|右边|左侧|右侧|左|右)$/))){
@@ -1170,7 +1170,7 @@ async function sendStep(input,step){
   if(checking||received||!requestId||document.hidden)return
   checking=true
   try{
-   const r=await fetch('/state',{method:'POST',headers:{'X-Neo-Remote':'1','Content-Type':'application/json'},body:JSON.stringify({watch:requestId}),signal:AbortSignal.timeout(3500)})
+   const r=await fetch('/state',{method:'POST',headers:{'X-Routa-Remote':'1','Content-Type':'application/json'},body:JSON.stringify({watch:requestId}),signal:AbortSignal.timeout(3500)})
    if((await r.json()).pending?.id===requestId)received=true
   }catch{}finally{checking=false}
  },1100)

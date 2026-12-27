@@ -59,12 +59,12 @@ export function bridge(allow){
   }
   if(admin&&req.url==='/decide'&&note&&note.id===id&&!note.result&&typeof accept==='boolean'){
    if(accept){
-    const folder=process.env.NEO_APP_EXEC?pathToFileURL(homedir()+'/Library/Application Support/Neo/收件箱/'):new URL('./收件箱/',import.meta.url)
-    const name='Neo-'+Date.now()+'.txt'
+    const folder=process.env.NEO_APP_EXEC?pathToFileURL(homedir()+'/Library/Application Support/Routa/收件箱/'):new URL('./收件箱/',import.meta.url)
+    const name='Routa-'+Date.now()+'.txt'
     try{
      mkdirSync(folder,{recursive:true})
      writeFileSync(new URL(name,folder),note.text,{flag:'wx',mode:0o600})
-     note.result='已保存到 '+(process.env.NEO_APP_EXEC?'~/Library/Application Support/Neo/收件箱/':'Neo/收件箱/')+name
+     note.result='已保存到 '+(process.env.NEO_APP_EXEC?'~/Library/Application Support/Routa/收件箱/':'Routa/收件箱/')+name
     }catch{return error('写入失败，请检查收件箱权限')}
    }else note.result='Mac 已拒绝'
    return send({ok:true})

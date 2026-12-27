@@ -5,7 +5,7 @@ import {chromium} from 'playwright-core'
 import {setTimeout as wait} from 'node:timers/promises'
 const cfg=JSON.parse(readFileSync(process.env.NEO_TEST_DIR+'/connect.json'))
 const base=cfg.origin, root='http://127.0.0.1:18742'
-const post=async(path,b)=>await (await fetch(root+'/'+path,{method:'POST',headers:{Origin:root,'X-Neo':'1'},body:JSON.stringify(b)})).json()
+const post=async(path,b)=>await (await fetch(root+'/'+path,{method:'POST',headers:{Origin:root,'X-Routa':'1'},body:JSON.stringify(b)})).json()
 const manage=b=>post('gateway/manage',b)
 const server=hub(cfg)
 server.listen(28750,'127.0.0.1')
@@ -14,7 +14,7 @@ try{
  assert.throws(()=>hub({...cfg,origin:'http://neo.example'}))
  assert.equal((await fetch(base+'/gateway')).status,403)
  assert.equal((await fetch(base+'/node/poll',{method:'POST',body:'{}'})).status,403)
- assert.equal((await fetch(base+'/state',{method:'POST',headers:{Origin:root,'X-Neo-Remote':'1'},body:'{}'})).status,403)
+ assert.equal((await fetch(base+'/state',{method:'POST',headers:{Origin:root,'X-Routa-Remote':'1'},body:'{}'})).status,403)
  const s=await post('state',{})
  assert((await post('permission',{session:s.version,id:'计算器',paired:false,enable:true})).ok)
  let view
@@ -65,7 +65,7 @@ try{
  await a.click('#prepare')
  await a.locator('#message').filter({hasText:/Mac 已确认「计算器」(已在前台|正在运行)/}).waitFor()
  await a.locator('#records strong').filter({hasText:'计算器'}).first().waitFor()
- const call=(path,b)=>a.evaluate(async([path,b])=>(await fetch('/'+path,{method:'POST',headers:{'X-Neo-Remote':'1'},body:JSON.stringify(b)})).json(),[path,b])
+ const call=(path,b)=>a.evaluate(async([path,b])=>(await fetch('/'+path,{method:'POST',headers:{'X-Routa-Remote':'1'},body:JSON.stringify(b)})).json(),[path,b])
  await a.fill('#command','双向测试')
  await a.click('#prepare')
  const probe=a.locator('#probe')
@@ -269,7 +269,7 @@ try{
  assert.equal((await call('state',{})).status,'login')
  assert.equal((await manage({op:'loginQR',id})).ok,false)
  console.log('扫码登录、旧会话失效、登录码防复用通过')
- console.log('Neo Connect 通过 · 手机视口注册、启动 Mac 计算器、越权拒绝、邀请防复用、暂停账号')
+ console.log('Routa Connect 通过 · 手机视口注册、启动 Mac 计算器、越权拒绝、邀请防复用、暂停账号')
 }finally{
  await browser?.close()
  server.close()

@@ -17,7 +17,7 @@ async function runningApps(routes){
  const allowed=routes?.find(r=>r.action==='mac.launch')?.targets.filter(t=>t.status==='ready'&&Object.hasOwn(apps,t.target))||[]
  if(!allowed.length)return
  try{
-  const {stdout}=await promisify(execFile)(process.env.NEO_APP_EXEC||new URL('./Neo.app/Contents/MacOS/Neo',import.meta.url).pathname.split('/').map(decodeURIComponent).join('/'),['app-status',...allowed.map(t=>apps[t.target])],{timeout:3000})
+  const {stdout}=await promisify(execFile)(process.env.NEO_APP_EXEC||new URL('./Routa.app/Contents/MacOS/Routa',import.meta.url).pathname.split('/').map(decodeURIComponent).join('/'),['app-status',...allowed.map(t=>apps[t.target])],{timeout:3000})
   const rows=JSON.parse(stdout)
   return allowed.map(t=>({target:t.target,state:rows[apps[t.target]]||'closed'}))
  }catch{return null}
@@ -33,7 +33,7 @@ const digest=t=>createHash('sha256').update(t).digest('hex')
 const derive=(pass,salt)=>promisify(scrypt)(pass,salt,32,{N:131072,r:8,p:1,maxmem:192*1024*1024})
 const month=()=>new Date().toISOString().slice(0,7)
 const deny=status=>({ok:false,status})
-export function remoteService(gateway,{nodeTransport,dir=process.env.NEO_TEST_DIR||join(homedir(),'Library/Application Support/Neo'),port=process.env.NEO_TEST_DIR?0:18749}={}){
+export function remoteService(gateway,{nodeTransport,dir=process.env.NEO_TEST_DIR||join(homedir(),'Library/Application Support/Routa'),port=process.env.NEO_TEST_DIR?0:18749}={}){
  const social=socialStore(dir)
  const path=join(dir,'remote-users.json')
  const users=existsSync(path)?JSON.parse(readFileSync(path,'utf8')):[]
@@ -176,7 +176,7 @@ export function remoteService(gateway,{nodeTransport,dir=process.env.NEO_TEST_DI
     const item=routes.find(r=>r.action==='muse.draft')?.targets.find(t=>t.target==='Muse')
     if(item){
      Object.assign(item,{status:inboxStatus,delivery:'native_draft'})
-     d.draftReceiver={delivery:'native_draft',target:'Muse',maxLength:1500,description:'发送纯文字到 iPhone Neo，供本人复制或分享，不自动发给联系人。'}
+     d.draftReceiver={delivery:'native_draft',target:'Muse',maxLength:1500,description:'发送纯文字到 iPhone Routa，供本人复制或分享，不自动发给联系人。'}
      if(inbox.canExport(a.id)){
       d.draftReceiver.exports=['pdf','png','txt']
       if(client(a.id)?.phoneAllow?.includes('files'))d.draftReceiver.attachmentHint='仅当用户提供确切文件名时，可单独一行写「附件：报价.pdf」。手机本人点按后从本账号 Mac 手机交换目录取原件，最大 1 MB。AI 不可读取文件或查询是否存在。draft_received 仅确认文字送达。'
@@ -522,14 +522,14 @@ export function remoteService(gateway,{nodeTransport,dir=process.env.NEO_TEST_DI
     if(!offer)return deny('busy')
     const sent=mobile.send(u.id,offer,target,{grant:agent.publicId,requestId:id})
     if(!sent.ok)return sent
-    result=handoff.autoGitHub?{ok:true,action,target,status:'preview_queued',next:'等待 Neo 前台自动预览。查 neo_receipt，preview_loaded 仅表示手机报告网页加载完成。'}:{ok:true,action,target,status:'manual_tap_required',next:'手机已排队。用原 requestId 查询 neo_receipt，点按不代表实际打开。'}
+    result=handoff.autoGitHub?{ok:true,action,target,status:'preview_queued',next:'等待 Routa 前台自动预览。查 neo_receipt，preview_loaded 仅表示手机报告网页加载完成。'}:{ok:true,action,target,status:'manual_tap_required',next:'手机已排队。用原 requestId 查询 neo_receipt，点按不代表实际打开。'}
    }else if(phone&&(action==='phone.open'&&mobileTargets.includes(target)||action==='muse.draft'&&target==='Muse')){
     const d=await discover(u.id,true)
     if(!d.ok||!d.enabled||!d.routes.some(r=>r.action===action&&r.targets.some(t=>t.target===target&&t.status==='ready'))||!listAgents(u.id).some(a=>a.publicId===agent.publicId))return deny('scope_denied')
     if(action==='phone.open'?value!==undefined:typeof value!=='string'||!value.trim()||value.length>1500)return deny('invalid_input')
     if(phone.card?.until>Date.now()&&listAgents(u.id).some(a=>a.publicId===phone.card.agent))return deny('busy')
     phone.card={id:rand(),agent:agent.publicId,action,target,draft:value,until:Date.now()+120000}
-    result={ok:true,action,target,status:'manual_tap_required',next:'已送至 Neo 远程接收队列，需本人点按，未确认打开或发送。'}
+    result={ok:true,action,target,status:'manual_tap_required',next:'已送至 Routa 远程接收队列，需本人点按，未确认打开或发送。'}
    }else result=await gateway.handle('invoke',{input:b.input},u.id,!agent,guard,draftId)
    if(result.action&&result.target)recordEvent(u.id,result.action,result.target,agent?'AI':'网页',result.status,result.launch,{id,ms:Date.now()-started,characters:result.characters,sharedPhone:!!handoff&&handoff.targets.includes(target)})
    if(result.ok){u.used=quota.used+1;u.month=quota.month;save()}
@@ -557,7 +557,7 @@ export function remoteService(gateway,{nodeTransport,dir=process.env.NEO_TEST_DI
   }catch{return reply(deny('failed'),400)}
  })
  server.on('close',()=>{flows.close();ledger.close();link.close?.()})
- server.on('error',()=>{ready=false;console.warn('Neo remote listener unavailable')})
+ server.on('error',()=>{ready=false;console.warn('Routa remote listener unavailable')})
  server.listen(port,'127.0.0.1',()=>{local='http://127.0.0.1:'+server.address().port;ready=true})
  return {manageResource,mobile,forgetReceiver,allowFeedback,sendProbe:probes.send,clearProbes:probes.clear,showExchange:id=>phoneControl({gateway,dir,id,body:{tool:'files',method:'reveal'},valid:()=>true}),rememberAgent:grants.remember,social:b=>social.manage(b,client),info,invite,loginQR,revokeAgent,invalidate,clearTickets:()=>tickets.clear(),server,configure:link.manage}
 }

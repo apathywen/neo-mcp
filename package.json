@@ -1,9 +1,9 @@
 {
-  "name": "neo-mcp-starter",
+  "name": "routa-mcp-starter",
   "version": "0.1.0-alpha.3",
   "private": true,
   "license": "Apache-2.0",
-  "description": "Neo Core, a local MCP gateway for approved resources and verifiable receipts",
+  "description": "Routa Core, a local MCP gateway for approved resources and verifiable receipts",
   "type": "module",
   "engines": {"node": ">=22.14"},
   "scripts": {"setup":"node setup.mjs setup","doctor":"node setup.mjs doctor","pilot":"node pilot.mjs","pilot:check":"node pilot-check.mjs","start":"node server.mjs","demo":"node demo.mjs","test":"node --test test.mjs setup-test.mjs"},

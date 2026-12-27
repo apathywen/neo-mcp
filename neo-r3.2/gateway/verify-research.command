@@ -19,7 +19,7 @@ import {command,run} from './weixin/commands.mjs'
 import {Client} from '@modelcontextprotocol/sdk/client/index.js'
 import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js'
 import assert from 'node:assert/strict'
-const post=async(path,b={})=> (await fetch('http://127.0.0.1:29742/'+path,{method:'POST',headers:{'X-Neo':'1'},body:JSON.stringify(b)})).json()
+const post=async(path,b={})=> (await fetch('http://127.0.0.1:29742/'+path,{method:'POST',headers:{'X-Routa':'1'},body:JSON.stringify(b)})).json()
 const c=new Client({name:'test',version:'1'})
 await c.connect(new StdioClientTransport({command:process.execPath,args:['mcp.mjs','--weixin']}))
 try{

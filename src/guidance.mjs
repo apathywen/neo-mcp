@@ -3,7 +3,7 @@ const hint=(phase,next,message)=>({phase,next,message,autoRetry:false})
 const unknown=()=>hint('unknown','verify','结果尚未确认。先核对原任务，避免重复操作。')
 const denied=()=>hint('blocked','check_access','当前连接没有可用权限。请在 Mac 核对这项授权。')
 const checking=()=>hint('running','check_receipt','正在处理。稍后用原编号查询，不要重复提交。')
-const offline=()=>hint('offline','check_connection','设备离线。请核对设备网络和 Neo 的连接状态。')
+const offline=()=>hint('offline','check_connection','设备离线。请核对设备网络和 Routa 的连接状态。')
 const signIn=()=>hint('login_required','sign_in_locally','请本人在原应用登录。不要把密码或验证码交给 AI。')
 const revoked=()=>hint('revoked','check_access','授权已经失效。请核对权限和已完成的操作。')
 function common(status){

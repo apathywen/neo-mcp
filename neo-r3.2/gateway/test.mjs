@@ -25,7 +25,7 @@ for(const [button,sample] of [['在 Mac 保存文稿','新建文稿：'],['网�
  await d.waitForFunction(()=>!document.querySelector('#question').disabled)
 }
 console.log('Composer shortcuts preserve draft text')
-const post=async(path,data)=>fetch('http://127.0.0.1:18742/'+path,{method:'POST',headers:{'X-Neo':'1'},body:JSON.stringify(data)})
+const post=async(path,data)=>fetch('http://127.0.0.1:18742/'+path,{method:'POST',headers:{'X-Routa':'1'},body:JSON.stringify(data)})
 const privateSession=await (await post('state',{})).json()
 const wx=new Client({name:'wx-test',version:'1'})
 try{
@@ -40,7 +40,7 @@ try{
  console.log('Weixin MCP Calculator launch and revocation passed')
  const task=async(action,value)=>JSON.parse((await wx.callTool({name:'neo_weixin_task',arguments:{action,value}})).content[0].text)
  const grant=async(id,enable)=>assert((await post('permission',{id,enable,paired:false,session:privateSession.version})).ok)
- const note='Neo 测试。打开微信，然后发消息。\n仅保存正文！'
+ const note='Routa 测试。打开微信，然后发消息。\n仅保存正文！'
  assert.equal((await task('note',note)).status,'permission_required')
  await grant('textDoc',true)
  const saved=await task('note',note)
@@ -65,8 +65,8 @@ const im=PNG.sync.read(Buffer.from((await d.locator('#qr').getAttribute('src')).
 const url=jsQR(im.data,im.width,im.height).data
 await p.goto(url)
 await p.getByText('Mac 已连接').waitFor()
-assert.equal((await fetch(url.split('#')[0]+'join',{method:'POST',headers:{'X-Neo':'1'},body:JSON.stringify({code:url.split('#')[1]})})).status,403)
-assert.equal((await c.callTool({name:'neo_request',arguments:{text:'Neo test'}})).isError,false)
+assert.equal((await fetch(url.split('#')[0]+'join',{method:'POST',headers:{'X-Routa':'1'},body:JSON.stringify({code:url.split('#')[1]})})).status,403)
+assert.equal((await c.callTool({name:'neo_request',arguments:{text:'Routa test'}})).isError,false)
 await p.click('#yes')
 await d.getByText(/手机已回复/).waitFor()
 console.log((await c.callTool({name:'neo_status',arguments:{}})).content[0].text)
@@ -88,7 +88,7 @@ for(const enable of [true,false]){
 console.log('Scoped tools and permission revocation passed')
 assert.equal((await invoke('neo_connectors')).phoneWebOnline,true)
 assert.equal((await invoke('neo_wechat_select',{name:'文件传输助手'})).status,'permission_required')
-assert.equal((await social({device:'mac',platform:'x',query:'Neo'})).status,'permission_required')
+assert.equal((await social({device:'mac',platform:'x',query:'Routa'})).status,'permission_required')
 assert.equal((await social({device:'phone',platform:'douyin',handle:'abc'})).status,'invalid')
 const mobile=await social({device:'phone',platform:'x',query:'a & b'})
 assert.equal(mobile.status,'manual_tap_required')
@@ -102,7 +102,7 @@ for(const [text,href] of [['在手机抖音搜索露营','https://www.douyin.com
  await p.locator('a[href="'+href+'"]').waitFor()
  assert.equal(await d.locator('a[href="'+href+'"]').count(),0)
 }
-await p.fill('#question','在 X 搜索 Neo')
+await p.fill('#question','在 X 搜索 Routa')
 await p.click('#submitAI')
 await d.getByText(/请在 Mac 上授权一次.*默认浏览器打开 X/).waitFor()
 assert.equal(await p.getByText('允许并记住').count(),0)
@@ -113,7 +113,7 @@ await d.locator('#thread').getByText('查看接收器状态').click()
 await d.locator('#receiverStatus').waitFor()
 assert.equal(await d.locator('#picker img').count(),0)
 await d.click('#dismiss')
-await p.locator('a[href="shortcuts://run-shortcut?name=Neo-WeChat"]').waitFor()
+await p.locator('a[href="shortcuts://run-shortcut?name=Routa-WeChat"]').waitFor()
 assert.equal(await d.locator('a[href="weixin://"]').count(),0)
 await p.screenshot({path:'phone.png'})
 async function pick(page,id,value){
@@ -144,7 +144,7 @@ await p.waitForFunction(()=>document.querySelector('#question').disabled)
 assert.equal((await social({device:'phone',platform:'x'})).status,'disabled')
 console.log('Offline receiver correctly detected')
 if(process.env.NEO_AI_TEST){
- assert.equal((await fetch(new URL('ai/ask',url),{method:'POST',headers:{'X-Neo':'1'},body:'{}'})).status,403)
+ assert.equal((await fetch(new URL('ai/ask',url),{method:'POST',headers:{'X-Routa':'1'},body:'{}'})).status,403)
  assert(await p.locator('#question').isDisabled())
  await d.click('#access');await p.waitForFunction(()=>!document.querySelector('#question').disabled)
  await pick(p,'agent','codex')
@@ -160,7 +160,7 @@ if(process.env.NEO_AI_TEST){
 }
 d.on('dialog',x=>x.accept());p.on('dialog',x=>x.accept())
 const dest=new URL('/',url)
-assert.equal((await fetch(new URL('upload',dest),{method:'POST',headers:{'X-Neo':'1','X-Name':'bad'},body:'x'})).status,403)
+assert.equal((await fetch(new URL('upload',dest),{method:'POST',headers:{'X-Routa':'1','X-Name':'bad'},body:'x'})).status,403)
 for(const [a,b,name] of [[p,d,'手机.txt'],[d,p,'Mac.txt']]){
  await a.setInputFiles('#file',{name,mimeType:'text/plain',buffer:Buffer.from(name)})
  const item=b.locator('.item').filter({hasText:name})
@@ -179,7 +179,7 @@ await p.getByText(/已保存到/).waitFor()
 const result=JSON.parse((await c.callTool({name:'neo_status',arguments:{}})).content[0].text)
 assert.equal(result.files.length,2)
 const fs=await import('node:fs')
-const filename=result.note.result.split('Neo/')[1]
+const filename=result.note.result.split('Routa/')[1]
 assert.equal(fs.readFileSync(filename,'utf8'),'测试便签')
 fs.unlinkSync(filename)
 assert(await p.evaluate(()=>document.documentElement.scrollWidth<=390))

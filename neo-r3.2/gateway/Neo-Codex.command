@@ -12,7 +12,7 @@ if [[ ! -x "$codex_bin" ]]; then
   exit 1
 fi
 if ! curl -fsS --max-time 2 http://127.0.0.1:18742/ >/dev/null; then
-  echo '请先打开 Neo.app，再运行本入口。'
+  echo '请先打开 Routa.app，再运行本入口。'
   exit 1
 fi
 config="$("$node_bin" -e 'console.log("mcp_servers.neo={command="+JSON.stringify(process.execPath)+",args=["+JSON.stringify(process.cwd()+"/mcp.mjs")+",\"--connectors-only\"]}")')"

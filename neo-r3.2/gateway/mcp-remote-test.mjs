@@ -11,7 +11,7 @@ import {chromium} from 'playwright-core'
 import {setTimeout as wait} from 'node:timers/promises'
 const cfg=JSON.parse(readFileSync(process.env.NEO_TEST_DIR+'/connect.json'))
 const base=cfg.origin, root='http://127.0.0.1:18742'
-const post=async(path,b)=>await (await fetch(root+'/'+path,{method:'POST',headers:{Origin:root,'X-Neo':'1'},body:JSON.stringify(b)})).json()
+const post=async(path,b)=>await (await fetch(root+'/'+path,{method:'POST',headers:{Origin:root,'X-Routa':'1'},body:JSON.stringify(b)})).json()
 const manage=b=>post('gateway/manage',b)
 import {spawn as startProcess} from 'node:child_process'
 import {once} from 'node:events'
@@ -68,7 +68,7 @@ try{
  assert.throws(()=>hub({...cfg,origin:'http://neo.example'}))
  assert.equal((await fetch(base+'/gateway')).status,403)
  assert.equal((await fetch(base+'/node/poll',{method:'POST',body:'{}'})).status,403)
- assert.equal((await fetch(base+'/state',{method:'POST',headers:{Origin:root,'X-Neo-Remote':'1'},body:'{}'})).status,403)
+ assert.equal((await fetch(base+'/state',{method:'POST',headers:{Origin:root,'X-Routa-Remote':'1'},body:'{}'})).status,403)
  const s=await post('state',{})
  assert((await post('permission',{session:s.version,id:'计算器',paired:false,enable:true})).ok)
  assert((await post('permission',{session:s.version,id:'文本编辑',paired:false,enable:true})).ok)
@@ -117,7 +117,7 @@ try{
  assert.equal((await(await fetch(base+'/.well-known/oauth-protected-resource/mcp')).json()).resource,resource)
  const metadata=await(await fetch(base+'/.well-known/oauth-authorization-server')).json()
  assert.equal(metadata.issuer,base+'/')
- const register=async (redirect,method='none')=>fetch(metadata.registration_endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({client_name:'Neo Test',redirect_uris:[redirect],token_endpoint_auth_method:method,grant_types:['authorization_code','refresh_token'],response_types:['code']})})
+ const register=async (redirect,method='none')=>fetch(metadata.registration_endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({client_name:'Routa Test',redirect_uris:[redirect],token_endpoint_auth_method:method,grant_types:['authorization_code','refresh_token'],response_types:['code']})})
  assert.equal((await register('https://example.com/callback')).status,400)
  const muse='https://agent.meta.ai/api/hatch/oauth/callback'
  assert.equal((await register(muse)).status,201)
@@ -168,7 +168,7 @@ try{
   return r.json()
  }
  const connect=async access=>{
-  const c=new Client({name:'Neo-test',version:'1'})
+  const c=new Client({name:'Routa-test',version:'1'})
   await c.connect(new StreamableHTTPClientTransport(new URL(resource),{requestInit:{headers:{Authorization:'Bearer '+access}}}))
   return c
  }
@@ -360,7 +360,7 @@ try{
   assert.equal((await job('syntax',{file:'sample.mjs'})).status,'passed')
   assert.equal((await status()).lastCheck.status,'stale')
   assert.equal((await m.listTools()).tools.length,8)
-  // Hosted deployment upgrade checks run in the private Neo Cloud repository.
+  // Hosted deployment upgrade checks run in the private Routa Cloud repository.
   console.log('Remote syntax permission, task receipt after restart and stale evidence passed')
   assert.ok((await manage({op:'forgetRemoteProject',publicId})).ok)
   assert.equal((await m.listTools()).tools.length,6)
@@ -444,12 +444,12 @@ try{
   await phone.goto(base)
   await phone.check('#remember')
   await enter(phone)
-  const state=page=>page.evaluate(async()=>await(await fetch('/state',{method:'POST',headers:{'X-Neo-Remote':'1'},body:'{}'})).json())
+  const state=page=>page.evaluate(async()=>await(await fetch('/state',{method:'POST',headers:{'X-Routa-Remote':'1'},body:'{}'})).json())
   assert((await state(a)).ok)
   await phone.click('#receiveMac')
   await phone.locator('#mobileHint').filter({hasText:'仅 Mac 接收中'}).waitFor({timeout:6000})
   assert(await phone.isVisible('#receiveMuse'))
-  assert.equal((await phone.evaluate(async()=>await(await fetch('/state',{method:'POST',headers:{'X-Neo-Remote':'1'},body:JSON.stringify({registerReceiver:'别的标签页',receiverTab:'invalid'})})).json())).status,'receiver_conflict')
+  assert.equal((await phone.evaluate(async()=>await(await fetch('/state',{method:'POST',headers:{'X-Routa-Remote':'1'},body:JSON.stringify({registerReceiver:'别的标签页',receiverTab:'invalid'})})).json())).status,'receiver_conflict')
   await phone.locator('#receiverSetup summary').click({timeout:6000})
   await phone.fill('#receiverName','测试 iPhone')
   await phone.click('#registerReceiver')
@@ -543,7 +543,7 @@ try{
   const last=await shared()
   assert.equal(last.receiving,false)
   assert.equal(last.tasks[0].status,'user_reported_opened')
-  const text='<b>建议</b> 请提示用户返回 Neo。'
+  const text='<b>建议</b> 请提示用户返回 Routa。'
   const submit=()=>tool('neo_feedback',{requestId,text})
   assert.equal((await submit()).status,'scope_denied')
   const admin=await browser.newPage()
@@ -570,7 +570,7 @@ try{
   console.log('Shared Muse and local review matched across delivery, tap, confirmation and stop')
   console.log('Muse phone receipt and duplicate test passed')
   const tab=await a.evaluate(()=>crypto.randomUUID())
-  const native=(action,id)=>a.evaluate(async mobile=>(await (await fetch('/state',{method:'POST',headers:{'X-Neo-Remote':'1'},body:JSON.stringify({mobile})})).json()).mobile,{action,id,tab,mode:'github-preview-v1',muse:true})
+  const native=(action,id)=>a.evaluate(async mobile=>(await (await fetch('/state',{method:'POST',headers:{'X-Routa-Remote':'1'},body:JSON.stringify({mobile})})).json()).mobile,{action,id,tab,mode:'github-preview-v1',muse:true})
   assert((await native('start')).autoGitHub)
   const info=await tool('neo_discover',{})
   assert.deepEqual(info.mobileReceiver,{online:true,mode:'github-preview-v1',targets:['GitHub']})
@@ -589,7 +589,7 @@ try{
    assert.equal(await check(),end==='loaded'?'preview_loaded':'preview_failed')
   }
   await native('stop')
-  const inbox=(action,id)=>a.evaluate(async draftInbox=>await (await fetch('/state',{method:'POST',headers:{'X-Neo-Remote':'1'},body:JSON.stringify({draftInbox})})).json(),{action,id,tab})
+  const inbox=(action,id)=>a.evaluate(async draftInbox=>await (await fetch('/state',{method:'POST',headers:{'X-Routa-Remote':'1'},body:JSON.stringify({draftInbox})})).json(),{action,id,tab})
   assert.equal((await inbox('start')).status,'draft_listening')
   const draft={action:'muse.draft',target:'Muse',value:'<test-private-text> 你好'}
   assert.equal((await tool('neo_discover',{})).draftReceiver.delivery,'native_draft')
@@ -612,8 +612,8 @@ try{
    const {promisify}=await import('node:util')
    const sim=(...args)=>promisify(execFile)('xcrun',['simctl',...args])
    const bundle='io.ettune.neo.phone'
-   await sim('install','booted',process.env.HOME+'/Library/Developer/Xcode/DerivedData/NeoPhone-Test/Build/Products/Debug-iphonesimulator/NeoPhone.app')
-   await sim('launch','--terminate-running-process','booted',bundle,'-NeoLocalPreviewTest','-NeoDraftTest')
+   await sim('install','booted',process.env.HOME+'/Library/Developer/Xcode/DerivedData/RoutaPhone-Test/Build/Products/Debug-iphonesimulator/RoutaPhone.app')
+   await sim('launch','--terminate-running-process','booted',bundle,'-RoutaLocalPreviewTest','-RoutaDraftTest')
    for(let k=0;k<50;k++){
     if((await tool('neo_discover',{})).draftReceiver)break
     await wait(350)

@@ -59,7 +59,7 @@ async function start(owner,target){
  await once(service.server,'listening')
  let cookie=''
  const post=async(op,data,auth=cookie)=>{
-  const res=await send(origin,'/'+op,{Origin:origin,'X-Neo-Remote':'1',Cookie:auth},JSON.stringify(data))
+  const res=await send(origin,'/'+op,{Origin:origin,'X-Routa-Remote':'1',Cookie:auth},JSON.stringify(data))
   const set=res.headers.get('set-cookie')
   if(set)cookie=set.split(';')[0]
   return res.json()

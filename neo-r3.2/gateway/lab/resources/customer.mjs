@@ -67,7 +67,7 @@ export function registerCustomer(server,{api,readPage,valid,writable=false,clock
   if(plan)return plan.expires<=clock()?fail('plan_expired'):{ok:true,status:'ready',executed:false,expires:plan.expires}
   return fail('not_found')
  }
- tool('neo_customer_receipt','查询本账号与当前 AI 的双稿回执。仅核实 Neo 本地保存状态，不代表已发送。',idSchema,({requestId})=>receipt(requestId))
+ tool('neo_customer_receipt','查询本账号与当前 AI 的双稿回执。仅核实 Routa 本地保存状态，不代表已发送。',idSchema,({requestId})=>receipt(requestId))
  if(!writable)return
  async function snapshot(){
   if(!allowed())return fail('scope_denied')
@@ -114,7 +114,7 @@ export function registerCustomer(server,{api,readPage,valid,writable=false,clock
    return next.version===plan.version?true:'page_changed'
   })
  }
- tool('neo_customer_execute','仅应用户要求，按预检编号复核页面并将两份草稿保存到 Mac 的 Neo 草稿箱。不发送。断线请查原编号。',idSchema,({requestId:id})=>{
+ tool('neo_customer_execute','仅应用户要求，按预检编号复核页面并将两份草稿保存到 Mac 的 Routa 草稿箱。不发送。断线请查原编号。',idSchema,({requestId:id})=>{
   if(!executing.has(id))executing.set(id,execute(id).finally(()=>executing.delete(id)))
   return executing.get(id)
  },false)

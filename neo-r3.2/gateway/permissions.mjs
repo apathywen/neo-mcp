@@ -3,7 +3,7 @@ import {homedir} from 'node:os'
 import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {execFile,execFileSync} from 'node:child_process'
-const dir=process.env.NEO_TEST_DIR||join(homedir(),'Library/Application Support/Neo')
+const dir=process.env.NEO_TEST_DIR||join(homedir(),'Library/Application Support/Routa')
 mkdirSync(dir,{recursive:true,mode:0o700})
 const path=join(dir,'permissions.json')
 const data=existsSync(path)?JSON.parse(readFileSync(path,'utf8')):{mac:{},phone:null}
@@ -24,7 +24,7 @@ export function setHome(secret){
 export const paired=()=>data.phone
 const testLaunch=()=>process.env.NEO_TEST==='mcp-remote-test.mjs'&&process.env.NEO_TEST_LAUNCH==='1'
 import {apps,canonical} from './catalog.mjs'
-export const labels={folder:'用访达打开 Mac 上六个常用文件夹（不读取内容）',maps:'在 Mac 地图搜索地点',webPlan:'将网页任务和控件名称交给 Codex 规划步骤',webControl:'在 Neo 独立 Chrome 填写普通文本并点击网页按钮',research:'将调研主题交给 Codex 联网搜索并分析竞品',douyinLink:'在 Mac 默认浏览器打开抖音首页和搜索链接',xLink:'在 Mac 默认浏览器打开 X 首页、用户和搜索链接',webAI:'将当前网页摘录交给 Codex 总结',web:'操作独立 Chrome 窗口并将网页内容返回到对话',wxChat:'在 Mac 微信选择已有会话（不发送）',textDoc:'在 Mac 新建文本编辑文稿',ai:'使用 Codex 账号',images:'AI 读取已传图片',library:'AI 分析 Mac 图库照片'}
+export const labels={folder:'用访达打开 Mac 上六个常用文件夹（不读取内容）',maps:'在 Mac 地图搜索地点',webPlan:'将网页任务和控件名称交给 Codex 规划步骤',webControl:'在 Routa 独立 Chrome 填写普通文本并点击网页按钮',research:'将调研主题交给 Codex 联网搜索并分析竞品',douyinLink:'在 Mac 默认浏览器打开抖音首页和搜索链接',xLink:'在 Mac 默认浏览器打开 X 首页、用户和搜索链接',webAI:'将当前网页摘录交给 Codex 总结',web:'操作独立 Chrome 窗口并将网页内容返回到对话',wxChat:'在 Mac 微信选择已有会话（不发送）',textDoc:'在 Mac 新建文本编辑文稿',ai:'使用 Codex 账号',images:'AI 读取已传图片',library:'AI 分析 Mac 图库照片'}
 for(const [name,path] of Object.entries(apps))if(existsSync(path))labels[name]='启动 Mac 上的'+name
 export function rights(privateMode){return privateMode?data.mac:data.phone?.rights||{}}
 export function setRight(privateMode,id,value){
@@ -72,7 +72,7 @@ export function verifyLaunch(id){
  return receipt('unknown')
 }
 export function photo(index,callback){
- return execFile(process.env.NEO_APP_EXEC||new URL('./Neo.app/Contents/MacOS/Neo',import.meta.url).pathname.split('/').map(decodeURIComponent).join('/'),['photo',String(index)],{encoding:'buffer',timeout:90000,maxBuffer:12*1024*1024},(err,data,stderr)=>callback(err?String(stderr||'').trim().split('\n').pop().slice(0,90)||'未能读取图库，请检查照片权限':null,data))
+ return execFile(process.env.NEO_APP_EXEC||new URL('./Routa.app/Contents/MacOS/Routa',import.meta.url).pathname.split('/').map(decodeURIComponent).join('/'),['photo',String(index)],{encoding:'buffer',timeout:90000,maxBuffer:12*1024*1024},(err,data,stderr)=>callback(err?String(stderr||'').trim().split('\n').pop().slice(0,90)||'未能读取图库，请检查照片权限':null,data))
 }
 
 export function openSocial(url){
