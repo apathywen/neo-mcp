@@ -6,7 +6,7 @@ Two sources hold different versions of `quote.txt`. Run a simulation or try two 
 
 ## Product site source
 
-The English product landing page source is in [`site/`](site/). It is a static preview for the planned `neo.im` domain and labels simulator, signing and cross-network limits conservatively.
+The English Routa product landing page source is in [`site/`](site/). It is a static preview for the product domain and labels simulator, signing and cross-network limits conservatively.
 
 ## Neo R3.2 device gateway preview
 
@@ -16,7 +16,7 @@ Start with [`neo-r3.2/README.md`](neo-r3.2/README.md) and read the release check
 
 ## Open-source core and paid services
 
-This repository contains **Neo Core** and is licensed under the [Apache License 2.0](LICENSE). The free core covers the local MCP server, explicit resource selection, revocation, local device tools, and verifiable receipts. You may use, modify, and redistribute it under the license terms.
+This repository contains **Neo Core**, the open-source compatibility layer behind the Routa product and is licensed under the [Apache License 2.0](LICENSE). The free core covers the local MCP server, explicit resource selection, revocation, local device tools, and verifiable receipts. You may use, modify, and redistribute it under the license terms.
 
 **Neo Cloud** is a separate hosted product. Cross-network relay, managed device enrollment, persistent queues, team permissions, usage quotas, hosted storage, support, and service-level commitments may require a paid plan. The license does not grant access to Neo Cloud accounts, production credentials, or hosted service commitments.
 

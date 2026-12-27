@@ -1,6 +1,6 @@
-# Neo marketing site
+# Routa marketing site
 
-Static landing page for the planned `neo.im` domain.
+Static landing page for the Routa product brand. The open-source compatibility layer remains Neo Core and the repository remains `neo-mcp` so existing MCP clients keep working.
 
 Run locally:
 
