@@ -92,4 +92,23 @@ const badResume=await compareSources(clientFor({
 assert(badResume.complete)
 assert(badResume.rows.every(row=>!row.resume))
 
+let searchRound=0
+const readIds=[]
+const freshIds=['d'.repeat(64),'e'.repeat(64)]
+const deviceById=new Map()
+const refreshed=clientFor({
+ neo_resource_search:()=>{
+  const id=freshIds[searchRound++]
+  const southId=id.replace(/^./,'f')
+  deviceById.set(id,'north');deviceById.set(southId,'south')
+  return response({ok:true,status:'searched',partial:false,devices:[{device:'north',status:'searched',partial:false},{device:'south',status:'searched',partial:false}],items:[file('north',id),file('south',southId)]})
+ },
+ neo_resource_read:({id})=>{readIds.push(id);return response(read(deviceById.get(id),id,'fresh'))}
+})
+const first=await compareSources(refreshed,{query:'A17',expected:['north','south']})
+const second=await compareSources(refreshed,{query:'A17',expected:['north','south']})
+assert(first.complete&&second.complete)
+assert(readIds.includes(freshIds[0])&&readIds.includes(freshIds[1]))
+assert.equal(readIds.filter(id=>id===freshIds[0]).length,1)
+
 console.log('Evidence comparison passed: unavailable and malformed searches stay incomplete, partial sources never become complete, verified sources remain citeable')
