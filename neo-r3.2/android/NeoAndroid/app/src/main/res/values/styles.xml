@@ -1,0 +1,1 @@
+<resources><style name="Theme.Neo" parent="android:style/Theme.Material.Light.NoActionBar"><item name="android:fontFamily">sans</item><item name="android:colorAccent">#287C64</item></style></resources>
